@@ -146,6 +146,7 @@ export const es: Copy = {
       "Comprá una pieza, contratá un servicio o conseguí una entrada.",
       "Apoyá al artista directamente.",
     ],
+    howMeta: "Cómo funciona quadreria para artistas y coleccionistas: abrí tu sala, vendé tu obra y recibí encargos, o comprá directo al artista.",
   },
   discover: {
     title: "Descubrir",

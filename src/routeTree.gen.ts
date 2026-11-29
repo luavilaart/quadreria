@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ExampleRoomRouteImport } from './routes/example-room'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as JoinRouteImport } from './routes/join'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedMyTicketsRouteImport } from './routes/_authenticated/my-tickets'
@@ -62,6 +63,11 @@ const EventsRoute = EventsRouteImport.update({
 const ExampleRoomRoute = ExampleRoomRouteImport.update({
   id: '/example-room',
   path: '/example-room',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JoinRoute = JoinRouteImport.update({
@@ -137,6 +143,7 @@ export interface FileRoutesByFullPath {
   '/discover': typeof DiscoverRoute
   '/events': typeof EventsRoute
   '/example-room': typeof ExampleRoomRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/join': typeof JoinRoute
   '/reset-password': typeof ResetPasswordRoute
   '/my-tickets': typeof AuthenticatedMyTicketsRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/discover': typeof DiscoverRoute
   '/events': typeof EventsRoute
   '/example-room': typeof ExampleRoomRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/join': typeof JoinRoute
   '/reset-password': typeof ResetPasswordRoute
   '/my-tickets': typeof AuthenticatedMyTicketsRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/discover': typeof DiscoverRoute
   '/events': typeof EventsRoute
   '/example-room': typeof ExampleRoomRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/join': typeof JoinRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/my-tickets': typeof AuthenticatedMyTicketsRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/discover'
     | '/events'
     | '/example-room'
+    | '/how-it-works'
     | '/join'
     | '/reset-password'
     | '/my-tickets'
@@ -225,6 +235,7 @@ export interface FileRouteTypes {
     | '/discover'
     | '/events'
     | '/example-room'
+    | '/how-it-works'
     | '/join'
     | '/reset-password'
     | '/my-tickets'
@@ -247,6 +258,7 @@ export interface FileRouteTypes {
     | '/discover'
     | '/events'
     | '/example-room'
+    | '/how-it-works'
     | '/join'
     | '/reset-password'
     | '/_authenticated/my-tickets'
@@ -270,6 +282,7 @@ export interface RootRouteChildren {
   DiscoverRoute: typeof DiscoverRoute
   EventsRoute: typeof EventsRoute
   ExampleRoomRoute: typeof ExampleRoomRoute
+  HowItWorksRoute: typeof HowItWorksRoute
   JoinRoute: typeof JoinRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   AHandleRoute: typeof AHandleRoute
@@ -332,6 +345,13 @@ declare module '@tanstack/react-router' {
       path: '/example-room'
       fullPath: '/example-room'
       preLoaderRoute: typeof ExampleRoomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/join': {
@@ -449,6 +469,7 @@ const rootRouteChildren: RootRouteChildren = {
   DiscoverRoute: DiscoverRoute,
   EventsRoute: EventsRoute,
   ExampleRoomRoute: ExampleRoomRoute,
+  HowItWorksRoute: HowItWorksRoute,
   JoinRoute: JoinRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   AHandleRoute: AHandleRoute,

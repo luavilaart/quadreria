@@ -3,6 +3,7 @@ import { en } from "@/i18n/en";
 import { es } from "@/i18n/es";
 import { taxonomyCopy, taxonomyIntro } from "@/i18n/taxonomy";
 import { formatters } from "@/i18n";
+import { howCopy } from "@/i18n/how";
 
 type Tree = Record<string, unknown>;
 const shape = (v: unknown): unknown =>
@@ -43,7 +44,7 @@ describe("i18n copy", () => {
   });
 
   it("all Spanish copy uses vos, not tú (ours and the taxonomy copy)", () => {
-    const all = [...strings(es), ...strings(taxonomyCopy.es), taxonomyIntro("Painting", "Pintura").intro_es];
+    const all = [...strings(es), ...strings(howCopy.es), ...strings(taxonomyCopy.es), taxonomyIntro("Painting", "Pintura").intro_es];
     expect(all.filter((s) => tu.test(s))).toEqual([]);
   });
 

@@ -31,7 +31,7 @@ function About() {
   ];
   return (
     <Page>
-      <HeroVideo label="quadreria" heading={false} />
+      <HeroVideo label="quadreria" heading={false} video="about" />
       <div className="mx-auto max-w-6xl px-5 pt-12 sm:pt-16">
         <header className="max-w-4xl">
           <h1 className="label text-stone">{a.title}</h1>

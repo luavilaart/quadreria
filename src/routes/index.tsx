@@ -1,9 +1,9 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
 import { Page, SectionTitle, SampleBadge } from "@/components/q/Shell";
 import { HeroVideo } from "@/components/q/HeroVideo";
 import { JoinCard } from "@/components/q/JoinCard";
+import { HowCard } from "@/components/q/HowCard";
 import { RoomCard, ServiceCard, EventCard } from "@/components/q/Cards";
 import { galleryQuery } from "@/lib/gallery";
 import { useTaxonomy } from "@/components/q/TaxonomyProvider";
@@ -92,18 +92,6 @@ function Home() {
 
       <Faq title={pc.home.faqTitle} items={pc.home.faq} className="reveal mx-auto mt-16 max-w-3xl px-5" />
     </Page>
-  );
-}
-
-function HowCard({ title, steps, children }: { title: string; steps: string[]; children: ReactNode }) {
-  return (
-    <div className="flex flex-col rounded-2xl border border-line bg-card p-6">
-      <h3 className="text-xl">{title}</h3>
-      <ol className="mt-4 flex-1 space-y-3">
-        {steps.map((s, i) => <li key={s} className="flex gap-3"><span className="font-display text-deep-tomato">{i + 1}</span><span>{s}</span></li>)}
-      </ol>
-      <div className="mt-6">{children}</div>
-    </div>
   );
 }
 

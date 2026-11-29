@@ -88,7 +88,7 @@ export function SiteFooter() {
         <Wordmark className="text-3xl" />
         <p className="mt-2 text-stone">{t.tagline}</p>
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-          {t.footer.map((f, i) => <li key={f}>{i === 0 ? <Link to="/about" className="hover:text-deep-tomato">{f}</Link> : <a href="#" className="hover:text-deep-tomato">{f}</a>}</li>)}
+          {t.footer.map((f, i) => <li key={f}>{i === 0 ? <Link to="/about" className="hover:text-deep-tomato">{f}</Link> : i === 1 ? <Link to="/how-it-works" className="hover:text-deep-tomato">{f}</Link> : <a href="#" className="hover:text-deep-tomato">{f}</a>}</li>)}
         </ul>
         <p className="label mt-10 text-stone">© 2026 quadreria · {t.sampleShown}</p>
       </div>

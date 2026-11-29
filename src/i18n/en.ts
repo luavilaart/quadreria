@@ -119,6 +119,7 @@ export const en = {
     forCollectors: "For Collectors",
     artistSteps: ["Pick a wall color and fill your room.", "Sell work, offer services, host events.", "Get paid. Keep doing your thing."],
     collectorSteps: ["Wander through rooms you like.", "Buy a piece, book a service or grab a ticket.", "Support the artist directly."],
+    howMeta: "How quadreria works for artists and collectors: open a room, sell your work and get hired, or buy straight from the artist.",
   },
   discover: {
     title: "Discover",

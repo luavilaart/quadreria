@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Page } from "@/components/q/Shell";
+import { HeroVideo } from "@/components/q/HeroVideo";
 import { JoinCard } from "@/components/q/JoinCard";
 import { Faq } from "@/components/q/Faq";
 import { pageHead } from "@/lib/head";
@@ -71,6 +72,7 @@ function HowItWorks() {
   ];
   return (
     <Page>
+      <HeroVideo label="quadreria" heading={false} video="about" />
       <div className="mx-auto max-w-6xl px-5 pt-12 sm:pt-16">
         <header className="max-w-3xl">
           <h1 className="label text-stone">{h.kicker}</h1>

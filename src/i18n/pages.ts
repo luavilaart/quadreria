@@ -12,7 +12,7 @@ const en = {
     allArtists: "All artists",
     allServices: "All services",
     galleryKicker: "From the rooms",
-    galleryTitle: "A wall of work",
+    galleryTitle: "A wall of fame",
     galleryNote: "A piece from every room. Tap one to step inside.",
     faqTitle: "Questions, answered",
     faq: [
@@ -92,7 +92,7 @@ const es: typeof en = {
     allArtists: "Todos los artistas",
     allServices: "Todos los servicios",
     galleryKicker: "Desde las salas",
-    galleryTitle: "Un muro de obra",
+    galleryTitle: "Un muro de la fama",
     galleryNote: "Una pieza de cada sala. Tocá una para entrar.",
     faqTitle: "Preguntas frecuentes",
     faq: [

@@ -6,7 +6,7 @@ import { Art } from "./Art";
 const tilts = ["-1.2deg", "0.8deg", "-0.6deg", "1.1deg"];
 
 /**
- * The home "wall of work": images only, a piece from each artist (two when there are few
+ * The home "wall of fame": images only, a piece from each artist (two when there are few
  * artists), hung in uneven columns like a salon wall. Never cropped.
  */
 export function ArtWall({ max = 12 }: { max?: number }) {

@@ -30,7 +30,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-wall/95 text-ink backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-        <Link to="/" className="text-2xl"><Wordmark /></Link>
+        <Link to="/" className="shrink-0 text-2xl"><Wordmark /></Link>
 
         {/* Desktop: the full row. */}
         <nav className="hidden items-center gap-4 text-sm sm:flex">
@@ -54,14 +54,9 @@ export function SiteHeader() {
           )}
         </nav>
 
-        {/* Phone: Log in and Join stay visible; everything else sits behind the menu button. */}
-        <nav className="flex items-center gap-2 text-sm sm:hidden">
-          {!user && (
-            <>
-              <Link to="/auth" search={{ next: "/" }} className={`${linkCls} px-1`}>{c.login}</Link>
-              <Link to="/join" className="btn btn-primary !px-4 !py-2 text-sm">{c.join}</Link>
-            </>
-          )}
+        {/* Phone: only Join stays visible next to the logo; Log in and everything else sit behind the menu button. */}
+        <nav className="flex shrink-0 items-center gap-2 text-sm sm:hidden">
+          {!user && <Link to="/join" className="btn btn-primary !px-4 !py-2 text-sm">{c.join}</Link>}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <QButton aria-label={t.nav.menu} title={t.nav.menu} className="!h-10 !w-10 !p-0"><Menu className="!size-6" /></QButton>
@@ -72,6 +67,7 @@ export function SiteHeader() {
               <DropdownMenuItem asChild className="py-2.5 text-base"><Link to="/about">{t.nav.about}</Link></DropdownMenuItem>
               {user && <DropdownMenuItem asChild className="py-2.5 text-base"><Link to="/studio">{c.studio}</Link></DropdownMenuItem>}
               <DropdownMenuSeparator />
+              {!user && <DropdownMenuItem asChild className="py-2.5 text-base"><Link to="/auth" search={{ next: "/" }}>{c.login}</Link></DropdownMenuItem>}
               <DropdownMenuItem lang={otherLang} className="py-2.5 text-base" onClick={() => setLang(otherLang)}>{t.lang[otherLang]}</DropdownMenuItem>
               {user && <DropdownMenuItem className="py-2.5 text-base" onClick={() => void logout()}>{t.account.logout}</DropdownMenuItem>}
             </DropdownMenuContent>

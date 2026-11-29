@@ -1,7 +1,7 @@
 export type Language = 'en' | 'es';
 export const mediumCatalog = [
  ['painting','pintura','Painting','Pintura',[
- ['oil','oleo','Oil','Óleo'],['acrylic','acrilico','Acrylic','Acrílico'],['watercolor','acuarela','Watercolor','Acuarela'],['gouache','gouache','Gouache','Gouache'],['mural','mural','Murals & muralism','Murales y muralismo'],['street-art-graffiti','arte-urbano-grafiti','Street art & graffiti','Arte urbano y grafiti'],['mixed-media','tecnica-mixta','Mixed media','Técnica mixta']]],
+ ['oil','oleo','Oil','Óleo'],['mural','mural','Muralist','Muralista'],['acrylic','acrilico','Acrylic','Acrílico'],['watercolor','acuarela','Watercolor','Acuarela'],['gouache','gouache','Gouache','Gouache'],['street-art-graffiti','arte-urbano-grafiti','Street art & graffiti','Arte urbano y grafiti'],['mixed-media','tecnica-mixta','Mixed media','Técnica mixta']]],
  ['drawing-illustration','dibujo-ilustracion','Drawing & illustration','Dibujo e ilustración',[
  ['pencil-charcoal','lapiz-carboncillo','Pencil & charcoal','Lápiz y carboncillo'],['ink','tinta','Ink','Tinta'],['illustration','ilustracion','Illustration','Ilustración'],['comics-zines','comics-fanzines','Comics & zines','Cómics y fanzines'],['childrens-books','libros-infantiles',"Children's books",'Libros infantiles'],['printmaking','grabado-serigrafia','Printmaking','Grabado y serigrafía']]],
  ['digital-art-design','arte-digital-diseno','Digital art & design','Arte digital y diseño',[
@@ -19,7 +19,7 @@ export const mediumCatalog = [
  ['body-art','arte-corporal','Body art','Arte corporal',[
  ['tattoo','tatuaje','Tattoo','Tatuaje'],['piercing','piercing','Piercing','Piercing'],['makeup','maquillaje','Makeup','Maquillaje'],['nail-art','arte-unas','Nail art','Arte de uñas']]],
  ['writing','escritura','Writing','Escritura',[
- ['poetry','poesia','Poetry','Poesía'],['fiction','ficcion','Fiction','Ficción'],['essay-nonfiction','ensayo-no-ficcion','Essay & nonfiction','Ensayo y no ficción'],['screenwriting','guion','Screenwriting','Guion']]],
+ ['poetry','poesia','Poetry','Poesía'],['fiction','ficcion','Fiction','Ficción'],['essay-nonfiction','ensayo-no-ficcion','Essay & nonfiction','Ensayo y no ficción'],['screenwriting','guion','Screenwriting','Guion'],['editing-proofreading','edicion-correccion','Editing & proofreading','Edición y corrección']]],
 ] as const;
 export const formatCatalog = [
  ['original','original','Original','Original'],['limited-edition','edicion-limitada','Limited edition','Edición limitada'],['print','impresion','Print','Impresión'],['poster','poster','Poster','Póster'],['sticker','sticker','Sticker','Sticker'],['apparel-merch','ropa-merch','Apparel & merch','Ropa y merch'],['book-zine','libro-fanzine','Book & zine','Libro y fanzine'],['recording','grabacion','Recording','Grabación'],['functional-object','objeto-funcional','Functional object','Objeto funcional'],['digital-download','descarga-digital','Digital download','Descarga digital'],['showcase-only','solo-exhibicion','Showcase only','Solo exhibición'],
@@ -32,9 +32,18 @@ export const taxonomyCopy = {
  es: {mediums:'Medios',specialties:'Especialidades',format:'Formato',styles:'Estilo y tema',main:'Medio principal',all:'Todos',art:'Arte',artists:'Artistas',services:'Servicios',events:'Eventos',price:'Precio',city:'Ciudad',anywhere:'Cualquier lugar',anyPrice:'Cualquier precio',under50:'Menos de $50',under250:'Menos de $250',over250:'$250+',empty:'Todavía no hay nada. Probá otro filtro.',intro:'Explorá obras y conocé artistas independientes que trabajan en',studio:'Estudio',admin:'Taxonomía',suggestions:'Sugerencias',settings:'Ajustes',suggest:'Sugerir',suggested:'Sugerencia enviada a revisión.',pending:'Pendiente',approve:'Aprobar',merge:'Combinar',reject:'Rechazar',save:'Guardar',saved:'Guardado para esta sesión de muestra.',sorting:'Clasificá por la obra final: impresiones digitales, stickers y pósters → Arte digital y diseño; grabados manuales → Dibujo e ilustración / Grabado y serigrafía; escaneos de pinturas → Pintura, formato Impresión.',limits:'Elegí hasta',of:'de',free:'Gratis',pro:'Pro',pieces:'Obras',addPiece:'Añadir obra',title:'Título',edition:'Edición de N',media:'Medios de la obra',image:'Imagen',video:'Video',audio:'Audio',link:'Enlace multimedia',upload:'Elegir archivo',duration:'Duración (segundos)',poster:'Imagen de portada',coming:'Próximamente',showcase:'Solo exhibición',play:'Reproducir',pause:'Pausar',review:'Pendiente de revisión de la primera sala',stub:'Carga de muestra: compresión, almacenamiento y revisión no conectados.',notice:'Notificación de muestra',labelEn:'Nombre en inglés',labelEs:'Nombre en español',slug:'Slug en inglés',slugEs:'Slug en español',introEn:'Introducción en inglés',introEs:'Introducción en español',status:'Estado',active:'Activo',hidden:'Oculto',order:'Orden',add:'Añadir entrada',kind:'Tipo',parent:'Medio',by:'Sugerido por',used:'Artistas que lo usan',selectArtist:'Artista',sample:'Estudio de muestra',sale:'En venta',allWork:'Todas las obras',limitError:'La selección supera los límites de tu plan.',parentError:'Elegí especialidades de tus medios seleccionados.',mainError:'Elegí exactamente un medio principal.',durationError:'Esta carga supera la duración permitida.',pieceError:'Tu sala alcanzó el límite de obras.',linkError:'Usá YouTube, Vimeo, SoundCloud, Spotify o Bandcamp.',required:'Completá ambos nombres y slugs.',rejected:'Sugerencia rechazada.',updated:'Artistas actualizados; notificación de muestra añadida.',name:'Nombre sugerido',remove:'Eliminar',videoLimit:'Segundos de video',audioLimit:'Segundos de audio',login:'Iniciar sesión',join:'Unirse',edit:'Editar',cancel:'Cancelar',byMedium:'Explorar por medio',sortBy:'Ordenar por',sortRecommended:'Recomendados',sortPopular:'Más populares',sortNew:'Lo más nuevo',sortRated:'Mejor valorados',sortPriceAsc:'Precio: de menor a mayor',sortPriceDesc:'Precio: de mayor a menor',listen:'Escuchá y mirá',mediaTab:'Audio y video',addMedia:'Agregá audio o video',emptyMedia:'Todavía no hay audio ni video.',sizeError:'Este archivo supera el tamaño que permite tu plan.',videoSize:'MB de video',audioSize:'MB de audio',unlimited:'Sin límite'}
 };
 
-export const taxonomyIntro = (en:string,es:string)=>({intro_en:`Explore ${en.toLowerCase()} and meet independent artists on quadreria.`,intro_es:`Explorá ${es.toLowerCase()} y conocé artistas independientes en quadreria.`});
+export const taxonomyIntro = (en:string,es:string)=>en==='Muralist'
+ ? {intro_en:'Explore murals and meet independent muralists on quadreria.',intro_es:'Explorá murales y conocé muralistas independientes en quadreria.'}
+ : {intro_en:`Explore ${en.toLowerCase()} and meet independent artists on quadreria.`,intro_es:`Explorá ${es.toLowerCase()} y conocé artistas independientes en quadreria.`};
 
-export const artistSpecialtyCopy = { en: { mural: 'Muralist' }, es: { mural: 'Muralista' } };
+export const artistSpecialtyCopy: Record<Language, Record<string, string>> = {
+ en: { mural: 'Muralist', 'editing-proofreading': 'Editor' },
+ es: { mural: 'Muralista', 'editing-proofreading': 'Editor(a)' },
+};
+export const specialtyPageCopy: Record<Language, Record<string, string>> = {
+ en: { mural: 'Murals & muralists' },
+ es: { mural: 'Murales y muralistas' },
+};
 export const serviceTypeCopy = { en: { types: 'Service types', type: 'Service type', untyped: 'Other service', linked: 'Medium / specialty' }, es: { types: 'Tipos de servicio', type: 'Tipo de servicio', untyped: 'Otro servicio', linked: 'Medio / especialidad' } };
 /** Service types use the same bilingual entry shape; the final value is their canonical taxonomy parent. */
 export const serviceCatalog = [
@@ -59,6 +68,7 @@ export const serviceCatalog = [
  ['custom-pieces-commissions','piezas-personalizadas-encargos','Custom pieces & commissions (ceramics, textile, jewelry)','Piezas personalizadas y encargos','medium:sculpture-objects'],
  ['classes-workshops','clases-talleres','Classes & workshops','Clases y talleres','medium:textile-fiber'],
  ['writing-copywriting-translation','redaccion-copywriting-traduccion','Writing, copywriting & translation','Redacción, copywriting y traducción','medium:writing'],
+ ['editing-proofreading','edicion-correccion-textos','Editing & proofreading','Edición y corrección de textos','medium:writing:editing-proofreading'],
 ] as const;
 export const sampleServiceCopy = {
  en: { video: { title: 'A short film, beautifully edited', note: 'Video editing for a short film or social clip.' }, web: { title: 'A website with your own character', note: 'Web design for an independent artist or small project.' } },

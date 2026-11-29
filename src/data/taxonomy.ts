@@ -1,4 +1,4 @@
-import { mediumCatalog, formatCatalog, styleCatalog, serviceCatalog, artistSpecialtyCopy, taxonomyIntro, type Language } from '@/i18n/taxonomy';
+import { mediumCatalog, formatCatalog, styleCatalog, serviceCatalog, artistSpecialtyCopy, specialtyPageCopy, taxonomyIntro, type Language } from '@/i18n/taxonomy';
 export type TaxonomyKind = 'medium' | 'specialty' | 'format' | 'style' | 'service';
 export type TaxonomyEntry = { id:string; kind:TaxonomyKind; parent_id:string|null; slug:string; slug_es:string; label_en:string; label_es:string; intro_en:string; intro_es:string; sort_order:number; status:'active'|'pending'|'hidden'; suggested_by:string|null; merged_into:string|null };
 export type ArtistMedium = {artist_id:string;medium_id:string;is_main:boolean};
@@ -19,7 +19,8 @@ function entry(kind:TaxonomyKind,row:readonly string[],order:number,parent:strin
 }
 export const taxonomy:TaxonomyEntry[] = mediumCatalog.flatMap(([slug,es,enLabel,esLabel,children],i)=>{const m=entry('medium',[slug,es,enLabel,esLabel],i);return [m,...children.map((r,j)=>entry('specialty',r,j,m.id))];}).concat(formatCatalog.map((r,i)=>entry('format',r,i)),styleCatalog.map((r,i)=>entry('style',r,i)),serviceCatalog.map((r,i)=>entry('service',r,i,r[4])));
 export const label = (e:TaxonomyEntry,lang:Language='en')=>lang==='es'?e.label_es:e.label_en;
-export const artistSpecialtyLabel = (e:TaxonomyEntry,lang:Language='en')=>e.id==='medium:painting:mural'?artistSpecialtyCopy[lang].mural:label(e,lang);
+export const artistSpecialtyLabel = (e:TaxonomyEntry,lang:Language='en')=>e.kind==='specialty'?(artistSpecialtyCopy[lang][e.slug]??label(e,lang)):label(e,lang);
+export const specialtyPageTitle = (e:TaxonomyEntry,lang:Language='en')=>e.kind==='specialty'?(specialtyPageCopy[lang][e.slug]??label(e,lang)):label(e,lang);
 export function taxonomyAncestors(rows:TaxonomyEntry[],id:string):TaxonomyEntry[] { const result:TaxonomyEntry[]=[];let current=rows.find(t=>t.id===id);while(current&&!result.some(t=>t.id===current?.id)){result.push(current);current=rows.find(t=>t.id===current?.parent_id);}return result; }
 export const activeEntries=(rows:TaxonomyEntry[],kind:TaxonomyKind,parent?:string)=>rows.filter(e=>{const chain=taxonomyAncestors(rows,e.id);return e.kind===kind&&(!parent||e.parent_id===parent)&&chain.at(-1)?.parent_id===null&&chain.every(t=>t.status==='active');}).sort((a,b)=>a.sort_order-b.sort_order);
 export function serviceTaxonomy(rows:TaxonomyEntry[],id:string|null|undefined){const chain=id?taxonomyAncestors(rows,id):[];return {medium_id:chain.find(t=>t.kind==='medium')?.id??'',specialty_ids:chain.filter(t=>t.kind==='specialty').map(t=>t.id)};}

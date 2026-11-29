@@ -2,10 +2,15 @@ import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { ArrowLeft, ArrowRight, ImagePlus, Star, Trash2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Camera, Check, Circle, ImagePlus, Star, Trash2, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
-import { uploadImage } from "@/components/q/AccountProvider";
+import { uploadImage, useAccount } from "@/components/q/AccountProvider";
+import { ShareSheet } from "@/components/q/ShareSheet";
+import { compressImage } from "@/lib/compress-image";
+import { listingChecklist, money, payoutPreview, readyToPublish } from "@/lib/marketplace";
+import { usePlan } from "@/lib/plan";
+import { useMarketplaceCopy } from "@/i18n/marketplace";
 import { QButton } from "@/components/q/QButton";
 import { useTaxonomy } from "@/components/q/TaxonomyProvider";
 import { activeEntries, label } from "@/data/taxonomy";
@@ -22,6 +27,11 @@ export const pieceStatuses = ["draft", "available", "sold", "hidden"] as const;
 const currencies = ["USD", "HNL", "GTQ", "MXN", "CAD", "EUR"];
 const num = (v: string) => (v.trim() === "" ? null : Number(v));
 const str = (v: number | null | undefined) => (v === null || v === undefined ? "" : String(v));
+export const pieceConditions = ["", "new", "excellent", "good", "fair"] as const;
+/** Yes / No / Not said, stored as true / false / null. */
+const triToValue = (v: boolean | null | undefined) => (v === true ? "yes" : v === false ? "no" : "");
+const valueToTri = (v: string) => (v === "yes" ? true : v === "no" ? false : null);
+const shapeOf = (r: number) => (r > 1.05 ? "landscape" : r < 0.95 ? "portrait" : "square");
 
 /** Loads an image URL just to read its shape, so the cover keeps its real proportions. */
 function urlRatio(url: string): Promise<number> {
@@ -40,6 +50,9 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
   const t = useT();
   const c = useStudioCopy();
   const p = c.product;
+  const m = useMarketplaceCopy();
+  const plan = usePlan();
+  const { profile } = useAccount();
   const { state, lang } = useTaxonomy();
   const qc = useQueryClient();
   const mediums = activeEntries(state.taxonomy, "medium");
@@ -69,7 +82,13 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
   const [depth, setDepth] = useState(str(piece?.depth_cm));
   const [weight, setWeight] = useState(str(piece?.weight_kg));
   const [shipsFrom, setShipsFrom] = useState(piece?.ships_from || city);
+  const [condition, setCondition] = useState<string>(piece?.condition ?? "");
+  const [signedWhere, setSignedWhere] = useState(piece?.signed_where ?? "");
+  const [framed, setFramed] = useState(triToValue(piece?.framed));
+  const [readyToHang, setReadyToHang] = useState(triToValue(piece?.ready_to_hang));
+  const [certificate, setCertificate] = useState(piece?.certificate ?? false);
   const [status, setStatus] = useState<string>(piece?.status ?? "draft");
+  const [published, setPublished] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   // Existing specialties for this piece.
@@ -86,7 +105,7 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
     let first = images.length === 0;
     for (const file of list) {
       try {
-        const [url, r] = await Promise.all([uploadImage("piece-images", owner, file, t.account.uploadError), imageRatio(file)]);
+        const [url, r] = await Promise.all([compressImage(file).then((small) => uploadImage("piece-images", owner, small, t.account.uploadError)), imageRatio(file)]);
         if (first) { setRatio(r); first = false; }
         setImages((xs) => [...xs, url]);
       } catch (err) { toast.error(err instanceof Error ? err.message : c.error); }
@@ -98,6 +117,7 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
     e.preventDefault();
     const amount = Number(price);
     if (!title.trim() || !mediumId || price.trim() === "" || !Number.isFinite(amount) || amount < 0) { toast.error(c.required); return; }
+    if (status === "available" && !ready) { toast.error(m.checklist.missing); return; }
     setBusy(true);
     try {
       const coverRatio = images[0] && images[0] !== piece?.images[0] ? await urlRatio(images[0]) : ratio;
@@ -111,6 +131,7 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
         sku: sku.trim(), size: size.trim(), year: num(year),
         width_cm: num(width), height_cm: num(height), depth_cm: num(depth), weight_kg: num(weight),
         ships_from: shipsFrom.trim(), city: shipsFrom.trim() || city, status,
+        condition, signed_where: signedWhere.trim(), framed: valueToTri(framed), ready_to_hang: valueToTri(readyToHang), certificate,
       };
       const result = piece
         ? await supabase.from("pieces").update(row).eq("id", piece.id).select("id").single()
@@ -120,7 +141,9 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
       if (error) throw error;
       await refreshStudio(qc);
       toast.success(c.saved);
-      onClose();
+      // First time it goes live: open the share sheet (WhatsApp first) instead of closing.
+      if (status === "available" && piece?.status !== "available") setPublished(result.data.id);
+      else onClose();
     } catch { toast.error(c.error); } finally { setBusy(false); }
   }
 
@@ -134,6 +157,41 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
 
   const formats = activeEntries(state.taxonomy, "format").map((x) => ({ value: x.id, label: label(x, lang) }));
   const specOptions = activeEntries(state.taxonomy, "specialty", mediumId);
+  const isDigital = formatId === "format:digital-download";
+  const checklist = listingChecklist({ images, title, price, size, width, height, shipsFrom, isDigital });
+  const ready = readyToPublish(checklist);
+  const payout = payoutPreview(price, plan);
+  const locale = lang === "es" ? "es-HN" : "en-US";
+  const fileInput = (capture: boolean) => (
+    <input type="file" accept="image/*" multiple={!capture} {...(capture ? { capture: "environment" as const } : {})} className="sr-only"
+      onChange={(e) => { void addImages(e.target.files); e.target.value = ""; }} />
+  );
+
+  if (published) {
+    const url = typeof window === "undefined" ? `/a/${handle}/p/${published}` : `${window.location.origin}/a/${handle}/p/${published}`;
+    return <ShareSheet open onClose={onClose} text={m.share.text(title.trim(), profile?.display_name ?? handle)} url={url} image={images[0]} />;
+  }
+
+  // A new piece starts with one photo; the rest of the form appears once it is chosen.
+  if (!piece && images.length === 0 && uploading === 0) {
+    return (
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <QButton onClick={onClose} className="btn-ghost !py-2"><ArrowLeft />{c.cancel}</QButton>
+          <h2 className="text-2xl">{p.newTitle}</h2>
+        </div>
+        <section className="flex flex-col items-center rounded-2xl border-2 border-dashed border-line bg-card px-5 py-12 text-center">
+          <ImagePlus aria-hidden className="size-10 text-stone" />
+          <h3 className="mt-4 text-2xl">{m.start.title}</h3>
+          <p className="mt-2 max-w-sm text-stone">{m.start.body}</p>
+          <div className="mt-6 flex w-full max-w-xs flex-col gap-3">
+            <label className="btn btn-primary w-full cursor-pointer gap-2"><Camera aria-hidden className="size-5" />{m.start.camera}{fileInput(true)}</label>
+            <label className="btn btn-ghost w-full cursor-pointer gap-2"><ImagePlus aria-hidden className="size-5" />{m.start.gallery}{fileInput(false)}</label>
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={save} className="space-y-6">
@@ -143,6 +201,9 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
       </div>
 
       <Panel title={p.images} hint={p.imagesHint}>
+        {(uploading > 0 || images.length > 0) && (
+          <p className="text-sm text-stone" aria-live="polite">{uploading > 0 ? m.start.uploading(uploading) : m.start.detected(m.start.shapes[shapeOf(ratio)])}</p>
+        )}
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {images.map((url, i) => (
             <li key={url} className="rounded-xl border border-line bg-wall p-2">
@@ -162,7 +223,7 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
             <label className={cn("flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-line text-stone hover:border-ink hover:text-ink", uploading > 0 && "opacity-60")}>
               <ImagePlus aria-hidden className="size-7" />
               <span className="text-sm">{uploading > 0 ? c.saving : p.addImages}</span>
-              <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => { void addImages(e.target.files); e.target.value = ""; }} />
+              {fileInput(false)}
             </label>
           </li>
         </ul>
@@ -179,6 +240,12 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
           <TextField label={p.compareAt} hint={p.compareAtHint} type="number" min={0} step="0.01" value={compareAt} onChange={setCompareAt} />
           <SelectField label={p.currency} value={currency} onChange={setCurrency} options={currencies.map((x) => ({ value: x, label: x }))} />
         </div>
+        {payout && (
+          <div className="rounded-xl bg-wall px-4 py-3" aria-live="polite">
+            <p className="font-medium">{m.payout.line(money(payout.price, currency, locale), money(payout.fee, currency, locale), money(payout.receive, currency, locale))}</p>
+            <p className="mt-1 text-xs text-stone">{m.payout.note(payout.rate)}</p>
+          </div>
+        )}
       </Panel>
 
       <Panel title={p.organize}>
@@ -239,6 +306,32 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
         <TextField label={p.shipsFrom} value={shipsFrom} onChange={setShipsFrom} maxLength={80} />
       </Panel>
 
+      <Panel title={m.details.title} hint={m.details.hint}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <SelectField label={m.details.condition} value={condition} onChange={setCondition} options={pieceConditions.map((x) => ({ value: x, label: m.details.conditions[x] }))} />
+          <TextField label={m.details.signed} hint={m.details.signedHint} value={signedWhere} onChange={setSignedWhere} maxLength={80} />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {([[m.details.framed, framed, setFramed], [m.details.readyToHang, readyToHang, setReadyToHang]] as const).map(([name, value, set]) => (
+            <SelectField key={name} label={name} value={value} onChange={set} options={[{ value: "", label: m.details.unsaid }, { value: "yes", label: m.details.yes }, { value: "no", label: m.details.no }]} />
+          ))}
+        </div>
+        <div className="flex items-center gap-3"><Toggle label={m.details.certificate} checked={certificate} onChange={setCertificate} /><span>{m.details.certificate}</span></div>
+      </Panel>
+
+      <Panel title={m.checklist.title}>
+        <ul className="space-y-2">
+          {checklist.map((item) => (
+            <li key={item.key} className="flex items-center gap-3">
+              {item.ok ? <Check aria-hidden className="size-5 shrink-0 text-ink" /> : <Circle aria-hidden className="size-5 shrink-0 text-stone" />}
+              <span className={cn(!item.ok && "text-stone")}>{m.checklist.items[item.key]}</span>
+              {!item.ok && item.required && <span className="label ml-auto rounded-full border border-deep-tomato px-2 py-0.5 text-deep-tomato">{m.checklist.required}</span>}
+            </li>
+          ))}
+        </ul>
+        {!ready && <p className="text-sm text-stone">{m.checklist.missing}</p>}
+      </Panel>
+
       <Panel title={p.status}>
         <div role="radiogroup" aria-label={p.status} className="grid gap-2 sm:grid-cols-2">
           {pieceStatuses.map((s) => (
@@ -251,7 +344,7 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
         </div>
       </Panel>
 
-      <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-card/95 p-3 backdrop-blur">
+      <div className="sticky bottom-[max(0.5rem,env(safe-area-inset-bottom))] z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-card/95 p-3 backdrop-blur">
         <span className="flex items-center gap-2">
           {piece && <QButton onClick={() => void remove()} className="btn-ghost !py-2 text-deep-tomato"><Trash2 />{c.delete}</QButton>}
           {piece && (piece.status === "available" || piece.status === "sold") && <Link to="/a/$handle/p/$id" params={{ handle, id: piece.id }} className="link text-sm">{p.viewInRoom}</Link>}

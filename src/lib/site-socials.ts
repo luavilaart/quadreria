@@ -1,0 +1,22 @@
+/**
+ * quadreria's own social accounts, shown as icons in the site footer.
+ * An account with no URL is not shown. Paste the full https:// link to turn one on.
+ */
+export type SiteSocial = {
+  id: "instagram" | "tiktok" | "facebook" | "whatsapp";
+  label: string;
+  url: string | null;
+};
+
+export const siteSocials: SiteSocial[] = [
+  { id: "instagram", label: "Instagram", url: null },
+  { id: "tiktok", label: "TikTok", url: null },
+  { id: "facebook", label: "Facebook", url: null },
+  { id: "whatsapp", label: "WhatsApp", url: null },
+];
+
+export const liveSocials = (list: SiteSocial[] = siteSocials) =>
+  list.filter(
+    (s): s is SiteSocial & { url: string } =>
+      typeof s.url === "string" && /^https:\/\//.test(s.url),
+  );

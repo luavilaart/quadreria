@@ -6,6 +6,8 @@ export const es: Copy = {
   tagline: "Contratá al artista, no la chamba.",
   sample: "Datos de muestra",
   sampleShown: "Se muestran datos de muestra",
+  followUs: "Seguí a quadreria",
+  socialLink: (site: string) => `quadreria en ${site} (se abre en otra pestaña)`,
   lang: {
     label: "Idioma",
     es: "Español",

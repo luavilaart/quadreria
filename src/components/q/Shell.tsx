@@ -9,6 +9,8 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { Menu } from "lucide-react";
 import {useTaxonomy} from "./TaxonomyProvider";
 import { useT } from "@/i18n";
+import { liveSocials } from "@/lib/site-socials";
+import { SocialIcon } from "./SocialIcon";
 
 export function SiteHeader() {
   const { lang, setLang, c } = useTaxonomy();
@@ -82,14 +84,26 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   const t = useT();
+  const socials = liveSocials();
   return (
     <footer className="mt-24 border-t border-line">
       <div className="mx-auto max-w-6xl px-5 py-12">
         <Wordmark className="text-3xl" />
         <p className="mt-2 text-stone">{t.tagline}</p>
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-          {t.footer.map((f, i) => <li key={f}>{i === 0 ? <Link to="/about" className="hover:text-deep-tomato">{f}</Link> : <a href="#" className="hover:text-deep-tomato">{f}</a>}</li>)}
+          {t.footer.map((f, i) => <li key={f}>{i === 0 ? <Link to="/about" className="hover:text-deep-tomato">{f}</Link> : i === 1 ? <Link to="/how-it-works" className="hover:text-deep-tomato">{f}</Link> : <a href="#" className="hover:text-deep-tomato">{f}</a>}</li>)}
         </ul>
+        {socials.length > 0 && (
+          <ul aria-label={t.followUs} className="mt-6 flex gap-2">
+            {socials.map((s) => (
+              <li key={s.id}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={t.socialLink(s.label)} title={s.label} className="flex size-11 items-center justify-center rounded-full border border-line transition-colors hover:border-deep-tomato hover:text-deep-tomato">
+                  <SocialIcon id={s.id} className="size-5" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="label mt-10 text-stone">© 2026 quadreria · {t.sampleShown}</p>
       </div>
     </footer>

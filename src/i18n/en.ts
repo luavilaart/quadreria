@@ -6,6 +6,8 @@ export const en = {
   tagline: "Hire the artist, not the gig.",
   sample: "Sample data",
   sampleShown: "Sample data shown throughout",
+  followUs: "Follow quadreria",
+  socialLink: (site: string) => `quadreria on ${site} (opens in a new tab)`,
   lang: { label: "Language", es: "Español", en: "English", short: { es: "ES", en: "EN" } },
   nav: { discover: "Discover", events: "Events", join: "Join", studio: "Studio", about: "About us", menu: "Menu" },
   cityPicker: {

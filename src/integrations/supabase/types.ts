@@ -373,15 +373,18 @@ export type Database = {
       pieces: {
         Row: {
           artist: string
+          certificate: boolean
           city: string
           collection: string
           compare_at_price: number | null
+          condition: string
           created_at: string
           currency: string
           depth_cm: number | null
           description: string
           edition_size: number | null
           format_id: string
+          framed: boolean | null
           height_cm: number | null
           id: string
           images: string[]
@@ -390,9 +393,11 @@ export type Database = {
           price: number
           quantity: number | null
           ratio: number
+          ready_to_hang: boolean | null
           sample: boolean
           shape: number
           ships_from: string
+          signed_where: string
           size: string
           sku: string
           sort_order: number
@@ -407,15 +412,18 @@ export type Database = {
         }
         Insert: {
           artist: string
+          certificate?: boolean
           city?: string
           collection?: string
           compare_at_price?: number | null
+          condition?: string
           created_at?: string
           currency?: string
           depth_cm?: number | null
           description?: string
           edition_size?: number | null
           format_id?: string
+          framed?: boolean | null
           height_cm?: number | null
           id?: string
           images?: string[]
@@ -424,9 +432,11 @@ export type Database = {
           price?: number
           quantity?: number | null
           ratio?: number
+          ready_to_hang?: boolean | null
           sample?: boolean
           shape?: number
           ships_from?: string
+          signed_where?: string
           size?: string
           sku?: string
           sort_order?: number
@@ -441,15 +451,18 @@ export type Database = {
         }
         Update: {
           artist?: string
+          certificate?: boolean
           city?: string
           collection?: string
           compare_at_price?: number | null
+          condition?: string
           created_at?: string
           currency?: string
           depth_cm?: number | null
           description?: string
           edition_size?: number | null
           format_id?: string
+          framed?: boolean | null
           height_cm?: number | null
           id?: string
           images?: string[]
@@ -458,9 +471,11 @@ export type Database = {
           price?: number
           quantity?: number | null
           ratio?: number
+          ready_to_hang?: boolean | null
           sample?: boolean
           shape?: number
           ships_from?: string
+          signed_where?: string
           size?: string
           sku?: string
           sort_order?: number

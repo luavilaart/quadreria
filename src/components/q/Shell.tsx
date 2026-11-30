@@ -1,5 +1,5 @@
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import type { ReactNode } from "react";
 import { Wordmark } from "./Wordmark";
 import { useAccount } from "./AccountProvider";
 import { QButton } from "./QButton";
@@ -9,6 +9,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { Menu } from "lucide-react";
 import {useTaxonomy} from "./TaxonomyProvider";
 import { useT } from "@/i18n";
+import { useCertificateCopy } from "@/i18n/certificates";
 import { liveSocials } from "@/lib/site-socials";
 import { SocialIcon } from "./SocialIcon";
 
@@ -84,7 +85,24 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   const t = useT();
+  const coa = useCertificateCopy();
+  const { lang } = useTaxonomy();
+  const navigate = useNavigate();
+  const [certCode, setCertCode] = useState("");
   const socials = liveSocials();
+
+  function onVerify(e: FormEvent) {
+    e.preventDefault();
+    const clean = certCode.trim();
+    if (!clean) return;
+    setCertCode("");
+    if (lang === "es") {
+      void navigate({ to: "/es/verificar/$id", params: { id: clean } });
+    } else {
+      void navigate({ to: "/verify/$id", params: { id: clean } });
+    }
+  }
+
   return (
     <footer className="mt-24 border-t border-line">
       <div className="mx-auto max-w-6xl px-5 py-12">
@@ -93,6 +111,19 @@ export function SiteFooter() {
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
           {t.footer.map((f, i) => <li key={f}>{i === 0 ? <Link to="/about" className="hover:text-deep-tomato">{f}</Link> : i === 1 ? <Link to="/how-it-works" className="hover:text-deep-tomato">{f}</Link> : <a href="#" className="hover:text-deep-tomato">{f}</a>}</li>)}
         </ul>
+        <form onSubmit={onVerify} className="mt-8 max-w-md space-y-2">
+          <label htmlFor="footer-verify-coa" className="label block text-stone">{coa.verify.title}</label>
+          <div className="flex gap-2">
+            <input
+              id="footer-verify-coa"
+              value={certCode}
+              onChange={(e) => setCertCode(e.target.value)}
+              placeholder={coa.verify.placeholder}
+              className="min-w-0 flex-1 rounded-full border border-line bg-card px-4 py-2 text-sm"
+            />
+            <QButton type="submit" className="btn-ghost !px-4 !py-2 text-sm">{coa.verify.button}</QButton>
+          </div>
+        </form>
         {socials.length > 0 && (
           <ul aria-label={t.followUs} className="mt-6 flex gap-2">
             {socials.map((s) => (

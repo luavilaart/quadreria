@@ -25,7 +25,9 @@ import { Route as AHandleRouteImport } from './routes/a.$handle'
 import { Route as AdminTaxonomyRouteImport } from './routes/admin.taxonomy'
 import { Route as InviteIdRouteImport } from './routes/invite.$id'
 import { Route as MediumsMediumRouteImport } from './routes/mediums.$medium'
+import { Route as VerifyIdRouteImport } from './routes/verify.$id'
 import { Route as EsMediosMediumRouteImport } from './routes/es.medios.$medium'
+import { Route as EsVerificarIdRouteImport } from './routes/es.verificar.$id'
 import { Route as MediumsMediumSpecialtyRouteImport } from './routes/mediums.$medium_.$specialty'
 import { Route as AHandleEIdRouteImport } from './routes/a.$handle_.e.$id'
 import { Route as AHandlePIdRouteImport } from './routes/a.$handle_.p.$id'
@@ -110,9 +112,19 @@ const MediumsMediumRoute = MediumsMediumRouteImport.update({
   path: '/mediums/$medium',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerifyIdRoute = VerifyIdRouteImport.update({
+  id: '/verify/$id',
+  path: '/verify/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EsMediosMediumRoute = EsMediosMediumRouteImport.update({
   id: '/es/medios/$medium',
   path: '/es/medios/$medium',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsVerificarIdRoute = EsVerificarIdRouteImport.update({
+  id: '/es/verificar/$id',
+  path: '/es/verificar/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MediumsMediumSpecialtyRoute = MediumsMediumSpecialtyRouteImport.update({
@@ -152,7 +164,9 @@ export interface FileRoutesByFullPath {
   '/admin/taxonomy': typeof AdminTaxonomyRoute
   '/invite/$id': typeof InviteIdRoute
   '/mediums/$medium': typeof MediumsMediumRoute
+  '/verify/$id': typeof VerifyIdRoute
   '/es/medios/$medium': typeof EsMediosMediumRoute
+  '/es/verificar/$id': typeof EsVerificarIdRoute
   '/mediums/$medium/$specialty': typeof MediumsMediumSpecialtyRoute
   '/a/$handle/e/$id': typeof AHandleEIdRoute
   '/a/$handle/p/$id': typeof AHandlePIdRoute
@@ -174,7 +188,9 @@ export interface FileRoutesByTo {
   '/admin/taxonomy': typeof AdminTaxonomyRoute
   '/invite/$id': typeof InviteIdRoute
   '/mediums/$medium': typeof MediumsMediumRoute
+  '/verify/$id': typeof VerifyIdRoute
   '/es/medios/$medium': typeof EsMediosMediumRoute
+  '/es/verificar/$id': typeof EsVerificarIdRoute
   '/mediums/$medium/$specialty': typeof MediumsMediumSpecialtyRoute
   '/a/$handle/e/$id': typeof AHandleEIdRoute
   '/a/$handle/p/$id': typeof AHandlePIdRoute
@@ -198,7 +214,9 @@ export interface FileRoutesById {
   '/admin/taxonomy': typeof AdminTaxonomyRoute
   '/invite/$id': typeof InviteIdRoute
   '/mediums/$medium': typeof MediumsMediumRoute
+  '/verify/$id': typeof VerifyIdRoute
   '/es/medios/$medium': typeof EsMediosMediumRoute
+  '/es/verificar/$id': typeof EsVerificarIdRoute
   '/mediums/$medium_/$specialty': typeof MediumsMediumSpecialtyRoute
   '/a/$handle_/e/$id': typeof AHandleEIdRoute
   '/a/$handle_/p/$id': typeof AHandlePIdRoute
@@ -222,7 +240,9 @@ export interface FileRouteTypes {
     | '/admin/taxonomy'
     | '/invite/$id'
     | '/mediums/$medium'
+    | '/verify/$id'
     | '/es/medios/$medium'
+    | '/es/verificar/$id'
     | '/mediums/$medium/$specialty'
     | '/a/$handle/e/$id'
     | '/a/$handle/p/$id'
@@ -244,7 +264,9 @@ export interface FileRouteTypes {
     | '/admin/taxonomy'
     | '/invite/$id'
     | '/mediums/$medium'
+    | '/verify/$id'
     | '/es/medios/$medium'
+    | '/es/verificar/$id'
     | '/mediums/$medium/$specialty'
     | '/a/$handle/e/$id'
     | '/a/$handle/p/$id'
@@ -267,7 +289,9 @@ export interface FileRouteTypes {
     | '/admin/taxonomy'
     | '/invite/$id'
     | '/mediums/$medium'
+    | '/verify/$id'
     | '/es/medios/$medium'
+    | '/es/verificar/$id'
     | '/mediums/$medium_/$specialty'
     | '/a/$handle_/e/$id'
     | '/a/$handle_/p/$id'
@@ -289,7 +313,9 @@ export interface RootRouteChildren {
   AdminTaxonomyRoute: typeof AdminTaxonomyRoute
   InviteIdRoute: typeof InviteIdRoute
   MediumsMediumRoute: typeof MediumsMediumRoute
+  VerifyIdRoute: typeof VerifyIdRoute
   EsMediosMediumRoute: typeof EsMediosMediumRoute
+  EsVerificarIdRoute: typeof EsVerificarIdRoute
   MediumsMediumSpecialtyRoute: typeof MediumsMediumSpecialtyRoute
   AHandleEIdRoute: typeof AHandleEIdRoute
   AHandlePIdRoute: typeof AHandlePIdRoute
@@ -410,11 +436,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediumsMediumRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verify/$id': {
+      id: '/verify/$id'
+      path: '/verify/$id'
+      fullPath: '/verify/$id'
+      preLoaderRoute: typeof VerifyIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/es/medios/$medium': {
       id: '/es/medios/$medium'
       path: '/es/medios/$medium'
       fullPath: '/es/medios/$medium'
       preLoaderRoute: typeof EsMediosMediumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/verificar/$id': {
+      id: '/es/verificar/$id'
+      path: '/es/verificar/$id'
+      fullPath: '/es/verificar/$id'
+      preLoaderRoute: typeof EsVerificarIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mediums/$medium_/$specialty': {
@@ -476,7 +516,9 @@ const rootRouteChildren: RootRouteChildren = {
   AdminTaxonomyRoute: AdminTaxonomyRoute,
   InviteIdRoute: InviteIdRoute,
   MediumsMediumRoute: MediumsMediumRoute,
+  VerifyIdRoute: VerifyIdRoute,
   EsMediosMediumRoute: EsMediosMediumRoute,
+  EsVerificarIdRoute: EsVerificarIdRoute,
   MediumsMediumSpecialtyRoute: MediumsMediumSpecialtyRoute,
   AHandleEIdRoute: AHandleEIdRoute,
   AHandlePIdRoute: AHandlePIdRoute,

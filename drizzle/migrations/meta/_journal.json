@@ -113,6 +113,20 @@
       "when": 1795920256376,
       "tag": "0015_add_piece_condition_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796082631537,
+      "tag": "0016_add_admin_role_enum",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796082679965,
+      "tag": "0017_create_certificates_of_authenticity",
+      "breakpoints": true
     }
   ]
 }

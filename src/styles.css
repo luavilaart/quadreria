@@ -192,3 +192,10 @@
 .wall-tile { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
 .wall-tile:hover, .wall-tile:focus-visible { transform: translateY(-6px) rotate(var(--tilt, -1deg)); box-shadow: 0 18px 30px -18px oklch(0.215 0.012 70 / .45); }
 @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } .wall-tile, .wall-tile:hover { transition: none; transform: none; } }
+
+@media print {
+  @page { size: portrait; margin: 12mm; }
+  header, footer, nav, .no-print { display: none !important; }
+  body { background: #ffffff !important; }
+  .coa-sheet { break-inside: avoid; box-shadow: none !important; max-width: none !important; width: 100% !important; }
+}

@@ -7,7 +7,7 @@ import type { Database, Json } from '@/integrations/supabase/types';
 import type {RoomLink} from '@/lib/links';
 import {registrationInput} from '@/lib/registration';
 export type Registration = { role: 'artist' | 'collector'; name: string; handle: string; city: string; mediums: string[]; room: string; bio: string; wants: string[]; links: RoomLink[]; medium_ids?:string[];specialty_ids?:string[];main_medium_id?:string;marketing_opt_in?:boolean };
-type Account = { user: User | null; profile: Database['public']['Tables']['profiles']['Row'] | null; role: 'artist' | 'collector' | null; loading:boolean; refresh: () => Promise<void> };
+type Account = { user: User | null; profile: Database['public']['Tables']['profiles']['Row'] | null; role: Database['public']['Enums']['app_role'] | null; loading:boolean; refresh: () => Promise<void> };
 const Context = createContext<Account>({ user:null, profile:null, role:null, loading:true, refresh:async()=>{} });
 export function AccountProvider({ children }: { children: ReactNode }) {
  const [user,setUser]=useState<User|null>(null); const [profile,setProfile]=useState<Account['profile']>(null); const [role,setRole]=useState<Account['role']>(null);

@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Plus } from "lucide-react";
+import { Award, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Art } from "@/components/q/Art";
 import { QButton } from "@/components/q/QButton";
 import { asRoomColor, FREE_PIECE_LIMIT } from "@/lib/artist-studio";
+import { isCertificateEligible } from "@/lib/certificates";
 import { usePlan } from "@/lib/plan";
 import type { StudioData } from "@/lib/studio";
 import { useStudioCopy } from "@/i18n/studio";
+import { useCertificateCopy } from "@/i18n/certificates";
 import { cn } from "@/lib/utils";
 import { ProductEditor, pieceStatuses } from "./ProductEditor";
 import { Empty, Panel, SaveButton, Toggle } from "./ui";
@@ -22,8 +24,9 @@ const money = (amount: number, currency: string) => `${currency === "USD" ? "$" 
 const statusTone: Record<string, string> = { draft: "bg-sun text-ink", available: "bg-[oklch(0.88_0.06_150)] text-ink", sold: "bg-ink text-wall", hidden: "bg-line text-ink" };
 
 /** Shop: every piece the artist has (any status), the Free limit, and shipping rates by zone. */
-export function ShopPanel({ data, owner }: { data: StudioData; owner: string }) {
+export function ShopPanel({ data, owner, onIssueCertificate }: { data: StudioData; owner: string; onIssueCertificate?: (pieceId: string) => void }) {
   const c = useStudioCopy();
+  const coa = useCertificateCopy();
   const plan = usePlan();
   const [editing, setEditing] = useState<Piece | "new" | null>(null);
   const [filter, setFilter] = useState<string>("all");
@@ -70,6 +73,15 @@ export function ShopPanel({ data, owner }: { data: StudioData; owner: string }) 
                   </p>
                   <p className="text-xs text-stone">{p.quantity === null ? c.shop.madeToOrder : c.shop.stock(p.quantity)}</p>
                 </button>
+                {onIssueCertificate && isCertificateEligible(p.format_id) && (
+                  <button
+                    type="button"
+                    onClick={() => onIssueCertificate(p.id)}
+                    className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-line bg-wall px-2.5 py-1 text-xs hover:border-ink"
+                  >
+                    <Award className="size-3.5" aria-hidden />{coa.action}
+                  </button>
+                )}
               </li>
             ))}
           </ul>

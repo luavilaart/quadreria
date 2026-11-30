@@ -38,7 +38,7 @@ function Steps({ steps, soon, tone }: { steps: HowStep[]; soon: string; tone: st
             <p className="mt-2 leading-relaxed text-stone">{s.body}</p>
             {s.soon && (
               <p className="mt-3 text-sm">
-                <span className="label mr-2 inline-block rounded-full border border-current px-2 py-0.5 text-deep-tomato">
+                <span className="label mr-2 inline-block rounded-full border border-current px-2 py-0.5 text-deep-pink">
                   {soon}
                 </span>
                 <span className="text-stone">{s.soon}</span>
@@ -59,13 +59,13 @@ function HowItWorks() {
       copy: h.artists,
       role: "artist" as const,
       tone: "bg-tomato text-ink",
-      cta: "bg-tomato text-ink hover:bg-deep-tomato",
+      cta: "bg-tomato text-ink hover:bg-deep-tomato hover:text-wall",
     },
     {
       id: "collectors",
       copy: h.collectors,
       role: "collector" as const,
-      tone: "bg-ink text-wall",
+      tone: "bg-pink text-ink",
       cta: "bg-ink text-wall hover:bg-ink/90",
     },
   ];
@@ -73,7 +73,7 @@ function HowItWorks() {
     <Page>
       <div className="mx-auto max-w-6xl px-5 pt-12 sm:pt-16">
         <header className="max-w-3xl">
-          <h1 className="label text-stone">{h.kicker}</h1>
+          <h1 className="label text-deep-pink">{h.kicker}</h1>
           <p className="font-display mt-4 text-4xl leading-[1.05] sm:text-6xl">{h.title}</p>
           <div className="molding mt-6 max-w-md" aria-hidden />
           <p className="mt-8 text-lg leading-relaxed text-stone">{h.intro}</p>
@@ -89,7 +89,7 @@ function HowItWorks() {
 
         {sides.map((side) => (
           <section key={side.id} id={side.id} className="mt-20 scroll-mt-24">
-            <p className="label text-stone">{side.copy.kicker}</p>
+            <p className="label text-deep-pink">{side.copy.kicker}</p>
             <h2 className="mt-2 text-3xl sm:text-4xl">{side.copy.title}</h2>
             <Steps steps={side.copy.steps} soon={h.soon} tone={side.tone} />
             <Link
@@ -108,7 +108,7 @@ function HowItWorks() {
 
         <section className="reveal mt-20 rounded-3xl border border-line bg-paper p-6 sm:p-10">
           <p className="label flex items-center gap-2 text-stone">
-            <ShieldCheck aria-hidden className="size-5 text-deep-tomato" />
+            <ShieldCheck aria-hidden className="size-5 text-deep-pink" />
             {h.protection.kicker}
           </p>
           <h2 className="font-display mt-3 text-3xl sm:text-5xl">{h.protection.title}</h2>
@@ -121,7 +121,7 @@ function HowItWorks() {
             ))}
           </ul>
           <p className="mt-8 text-sm">
-            <span className="label mr-2 inline-block rounded-full border border-current px-2 py-0.5 text-deep-tomato">
+            <span className="label mr-2 inline-block rounded-full border border-current px-2 py-0.5 text-deep-pink">
               {h.soon}
             </span>
             <span className="text-stone">{h.protection.soon}</span>

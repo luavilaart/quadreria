@@ -26,7 +26,7 @@ function About() {
   const a = t.about;
   const p = usePagesCopy().about;
   const cards = [
-    { title: a.forArtistsTitle, body: a.forArtists, cta: p.artistsCta, role: "artist" as const, cls: "bg-tomato text-ink hover:bg-deep-tomato" },
+    { title: a.forArtistsTitle, body: a.forArtists, cta: p.artistsCta, role: "artist" as const, cls: "bg-tomato text-ink hover:bg-deep-tomato hover:text-wall" },
     { title: a.forCollectorsTitle, body: a.forCollectors, cta: p.collectorsCta, role: "collector" as const, cls: "bg-ink text-wall hover:bg-ink/90" },
   ];
   return (
@@ -34,7 +34,7 @@ function About() {
       <HeroVideo label="quadreria" heading={false} />
       <div className="mx-auto max-w-6xl px-5 pt-12 sm:pt-16">
         <header className="max-w-4xl">
-          <h1 className="label text-stone">{a.title}</h1>
+          <h1 className="label text-deep-pink">{a.title}</h1>
           <p className="font-display mt-4 text-5xl leading-[1.02] sm:text-6xl xl:text-7xl">{t.tagline}</p>
           <div className="molding mt-6 max-w-md" aria-hidden />
           <div className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed text-stone">{a.body.map((x) => <p key={x}>{x}</p>)}</div>
@@ -68,12 +68,12 @@ function About() {
 
         <section className="reveal mt-20 grid items-center gap-10 rounded-3xl border border-line bg-paper p-6 sm:p-10 lg:grid-cols-2">
           <div>
-            <p className="label text-stone">{p.exampleKicker}</p>
+            <p className="label text-deep-pink">{p.exampleKicker}</p>
             <h2 className="mt-2 text-3xl sm:text-4xl">{p.exampleTitle}</h2>
             <p className="mt-4 text-lg leading-relaxed text-stone">{p.exampleBody}</p>
             <p className="mt-6 font-medium">{p.exampleListTitle}</p>
             <ul className="mt-3 space-y-2">
-              {p.exampleList.map((x) => <li key={x} className="flex gap-3"><Check aria-hidden className="mt-0.5 size-5 shrink-0 text-deep-tomato" /><span>{x}</span></li>)}
+              {p.exampleList.map((x) => <li key={x} className="flex gap-3"><Check aria-hidden className="mt-0.5 size-5 shrink-0 text-deep-pink" /><span>{x}</span></li>)}
             </ul>
             <Link to="/example-room" className="btn btn-primary group mt-8">{p.exampleCta}<ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" /></Link>
           </div>
@@ -100,7 +100,7 @@ function About() {
               : <div role="img" aria-label={p.founderPhoto} className="font-display flex aspect-[4/5] w-full items-center justify-center rounded-xl bg-tomato text-7xl text-ink">L</div>}
           </div>
           <div className="max-w-2xl">
-            <p className="label text-stone">{p.founderKicker}</p>
+            <p className="label text-deep-pink">{p.founderKicker}</p>
             <h2 className="mt-2 text-3xl sm:text-4xl">{p.founderTitle}</h2>
             <div className="mt-4 space-y-4 text-lg leading-relaxed text-stone">{p.founderBody.map((x) => <p key={x}>{x}</p>)}</div>
           </div>

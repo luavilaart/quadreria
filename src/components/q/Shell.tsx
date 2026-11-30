@@ -24,8 +24,8 @@ export function SiteHeader() {
     await supabase.auth.signOut();
     await navigate({ to: "/auth", search: { next: "/" }, replace: true });
   }
-  const linkCls = "hover:text-deep-tomato";
-  const active = { className: "text-deep-tomato" };
+  const linkCls = "hover:text-deep-pink";
+  const active = { className: "text-deep-pink" };
   const otherLang = lang === "en" ? "es" : "en";
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-wall/95 text-ink backdrop-blur">
@@ -88,16 +88,16 @@ export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-line">
       <div className="mx-auto max-w-6xl px-5 py-12">
-        <Wordmark className="text-3xl" />
+        <Wordmark className="text-3xl" dot="pink" />
         <p className="mt-2 text-stone">{t.tagline}</p>
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-          {t.footer.map((f, i) => <li key={f}>{i === 0 ? <Link to="/about" className="hover:text-deep-tomato">{f}</Link> : i === 1 ? <Link to="/how-it-works" className="hover:text-deep-tomato">{f}</Link> : <a href="#" className="hover:text-deep-tomato">{f}</a>}</li>)}
+          {t.footer.map((f, i) => <li key={f}>{i === 0 ? <Link to="/about" className="hover:text-deep-pink">{f}</Link> : i === 1 ? <Link to="/how-it-works" className="hover:text-deep-pink">{f}</Link> : <a href="#" className="hover:text-deep-pink">{f}</a>}</li>)}
         </ul>
         {socials.length > 0 && (
           <ul aria-label={t.followUs} className="mt-6 flex gap-2">
             {socials.map((s) => (
               <li key={s.id}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={t.socialLink(s.label)} title={s.label} className="flex size-11 items-center justify-center rounded-full border border-line transition-colors hover:border-deep-tomato hover:text-deep-tomato">
+                <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={t.socialLink(s.label)} title={s.label} className="flex size-11 items-center justify-center rounded-full border border-line transition-colors hover:border-deep-pink hover:text-deep-pink">
                   <SocialIcon id={s.id} className="size-5" />
                 </a>
               </li>
@@ -118,7 +118,7 @@ export function SectionTitle({ kicker, title, action }: { kicker?: string; title
   return (
     <div className="mb-5 flex items-end justify-between gap-4">
       <div>
-        {kicker && <p className="label mb-1 text-stone">{kicker}</p>}
+        {kicker && <p className="label mb-1 text-deep-pink">{kicker}</p>}
         <h2 className="text-2xl sm:text-3xl">{title}</h2>
       </div>
       {action}

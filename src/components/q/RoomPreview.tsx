@@ -87,7 +87,7 @@ export function RoomPreview({ data, className, height = "h-[640px]" }: { data: P
                 {data.services.slice(0, 3).map((s) => (
                   <div key={s.id} className="rounded-xl bg-card p-3 text-xs text-ink">
                     <span className="font-display text-sm">{s.title}</span>
-                    <span className="mt-1 block text-deep-tomato">{servicePrice(s)}</span>
+                    <span className="mt-1 block text-deep-pink">{servicePrice(s)}</span>
                   </div>
                 ))}
               </div>

@@ -98,7 +98,7 @@ export function CityPicker({ value, onChange, label }: { value: string; onChange
               className={cn("flex cursor-pointer items-center justify-between gap-3 rounded-xl px-4 py-2.5", i === active && "bg-wall")}
             >
               <span>{o.label}</span>
-              {current === o.value && <Check aria-hidden className="size-4 text-deep-tomato" />}
+              {current === o.value && <Check aria-hidden className="size-4 text-deep-pink" />}
             </li>
           ))}
         </ul>

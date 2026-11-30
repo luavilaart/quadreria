@@ -42,7 +42,7 @@ export function FaqPanel({ data }: { data: StudioData }) {
           {items.map((item, i) => (
             <li key={i} className="rounded-2xl border border-line bg-wall p-4">
               <div className="flex items-start gap-2">
-                <span className="font-display mt-3 w-5 shrink-0 text-deep-tomato">{i + 1}</span>
+                <span className="font-display mt-3 w-5 shrink-0 text-deep-pink">{i + 1}</span>
                 <div className="min-w-0 flex-1 space-y-2">
                   <label className="block text-sm font-medium">{c.faq.question}
                     <input value={item.q} maxLength={160} onChange={(e) => update(i, { q: e.target.value })} className={inputClass} />

@@ -75,8 +75,8 @@ function HowItWorks() {
     <Page>
       <div className="mx-auto max-w-6xl px-5 pt-12 sm:pt-16">
         <header className="max-w-3xl">
-          <h1 className="label text-deep-pink">{h.kicker}</h1>
-          <p className="font-display mt-4 text-4xl leading-[1.05] sm:text-6xl">{h.title}</p>
+          <p className="label text-deep-pink">{h.kicker}</p>
+          <h1 className="font-display mt-4 text-4xl leading-[1.05] sm:text-6xl">{h.title}</h1>
           <div className="molding mt-6 max-w-md" aria-hidden />
           <p className="mt-8 text-lg leading-relaxed text-stone">{h.intro}</p>
           <nav className="mt-8 flex flex-wrap gap-3">
@@ -130,7 +130,7 @@ function HowItWorks() {
           </p>
         </section>
 
-        <section className="reveal mt-20 max-w-2xl">
+        <section id="fees" className="reveal mt-20 max-w-2xl scroll-mt-24">
           <h2 className="text-3xl sm:text-4xl">{h.fees.title}</h2>
           <div className="mt-4 space-y-4 text-lg leading-relaxed text-stone">
             {h.fees.body.map((x) => (
@@ -139,7 +139,7 @@ function HowItWorks() {
           </div>
         </section>
 
-        <Faq title={h.faqTitle} items={h.faq} className="reveal mt-20 max-w-3xl" />
+        <div id="faq" className="scroll-mt-24"><Faq title={h.faqTitle} items={h.faq} className="reveal mt-20 max-w-3xl" /></div>
 
         <section className="reveal mt-20 max-w-xl">
           <h2 className="mb-5 text-3xl sm:text-4xl">{h.joinTitle}</h2>

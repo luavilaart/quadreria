@@ -7,6 +7,17 @@ export const es: Copy = {
   sample: "Datos de muestra",
   sampleShown: "Se muestran datos de muestra",
   followUs: "Seguí a quadreria",
+  newsletter: {
+    label: "Recibí nuevas salas y eventos en tu correo",
+    placeholder: "Tu correo",
+    subscribe: "Suscribirme",
+    sending: "Suscribiendo…",
+    consent: "Sin spam. Cancelá tu suscripción cuando querás.",
+    success: "¡Ya estás en la lista! Nos vemos en tu correo.",
+    invalidEmail: "Ingresá un correo válido.",
+    unavailable: "No pudimos suscribirte ahora. Probá de nuevo.",
+    website: "Sitio web",
+  },
   socialLink: (site: string) => `quadreria en ${site} (se abre en otra pestaña)`,
   lang: {
     label: "Idioma",

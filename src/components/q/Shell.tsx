@@ -1,5 +1,5 @@
+import { type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import type { ReactNode } from "react";
 import { Wordmark } from "./Wordmark";
 import { useAccount } from "./AccountProvider";
 import { QButton } from "./QButton";
@@ -9,6 +9,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { Menu } from "lucide-react";
 import {useTaxonomy} from "./TaxonomyProvider";
 import { useT } from "@/i18n";
+import { FooterNewsletter } from "./FooterNewsletter";
 import { liveSocials } from "@/lib/site-socials";
 import { SocialIcon } from "./SocialIcon";
 
@@ -30,7 +31,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-wall/95 text-ink backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-        <Link to="/" className="text-2xl"><Wordmark /></Link>
+        <Link to="/" className="inline-flex min-h-11 items-center text-2xl"><Wordmark /></Link>
 
         {/* Desktop: the full row. */}
         <nav className="hidden items-center gap-4 text-sm sm:flex">
@@ -41,7 +42,7 @@ export function SiteHeader() {
           {!user ? (
             <>
               <Link to="/auth" search={{ next: "/" }} className={linkCls}>{c.login}</Link>
-              <Link to="/join" className="btn btn-primary !px-4 !py-2 text-sm">{c.join}</Link>
+              <Link to="/join" className="btn btn-primary min-h-11 !px-4 !py-2 text-sm">{c.join}</Link>
             </>
           ) : (
             <>
@@ -58,13 +59,13 @@ export function SiteHeader() {
         <nav className="flex items-center gap-2 text-sm sm:hidden">
           {!user && (
             <>
-              <Link to="/auth" search={{ next: "/" }} className={`${linkCls} px-1`}>{c.login}</Link>
-              <Link to="/join" className="btn btn-primary !px-4 !py-2 text-sm">{c.join}</Link>
+              <Link to="/auth" search={{ next: "/" }} className={`${linkCls} inline-flex min-h-11 min-w-11 items-center justify-center px-1`}>{c.login}</Link>
+              <Link to="/join" className="btn btn-primary min-h-11 !px-4 !py-2 text-sm">{c.join}</Link>
             </>
           )}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <QButton aria-label={t.nav.menu} title={t.nav.menu} className="!h-10 !w-10 !p-0"><Menu className="!size-6" /></QButton>
+              <QButton aria-label={t.nav.menu} title={t.nav.menu} className="!h-11 !w-11 !p-0"><Menu className="!size-6" /></QButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-48 p-2 text-base">
               <DropdownMenuItem asChild className="py-2.5 text-base"><Link to="/discover">{c.art}</Link></DropdownMenuItem>
@@ -85,14 +86,16 @@ export function SiteHeader() {
 export function SiteFooter() {
   const t = useT();
   const socials = liveSocials();
+
   return (
     <footer className="mt-24 border-t border-line">
       <div className="mx-auto max-w-6xl px-5 py-12">
         <Wordmark className="text-3xl" dot="pink" />
         <p className="mt-2 text-stone">{t.tagline}</p>
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-          {t.footer.map((f, i) => <li key={f}>{i === 0 ? <Link to="/about" className="hover:text-deep-pink">{f}</Link> : i === 1 ? <Link to="/how-it-works" className="hover:text-deep-pink">{f}</Link> : <a href="#" className="hover:text-deep-pink">{f}</a>}</li>)}
+          {t.footer.map((f, i) => [0, 1, 2, 4].includes(i) ? <li key={f}>{i === 0 ? <Link to="/about" className="inline-flex min-h-11 min-w-11 items-center hover:text-deep-pink">{f}</Link> : <Link to="/how-it-works" {...(i === 2 ? { hash: "fees" } : i === 4 ? { hash: "faq" } : {})} className="inline-flex min-h-11 min-w-11 items-center hover:text-deep-pink">{f}</Link>}</li> : null)}
         </ul>
+        <FooterNewsletter />
         {socials.length > 0 && (
           <ul aria-label={t.followUs} className="mt-6 flex gap-2">
             {socials.map((s) => (

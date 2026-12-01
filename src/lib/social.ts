@@ -2,7 +2,7 @@ import { queryOptions } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Gallery } from './gallery';
 
-export function studioDestination(role: 'artist' | 'collector' | null) {
+export function studioDestination(role: 'artist' | 'collector' | 'admin' | null) {
  return role ? '/studio' : '/join';
 }
 export function savedGallery(gallery: Gallery, pieces: readonly string[], artists: readonly string[]) {

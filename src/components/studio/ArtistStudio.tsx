@@ -1,7 +1,7 @@
+import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { CalendarDays, Check, CircleHelp, ExternalLink, Eye, Film, House, LayoutList, Palette, ShoppingBag, Tags, Wrench } from "lucide-react";
-import type { ReactNode } from "react";
+import { Award, CalendarDays, Check, CircleHelp, ExternalLink, Eye, Film, House, LayoutList, Palette, ShoppingBag, Tags, Wrench } from "lucide-react";
 import { Page } from "@/components/q/Shell";
 import { RoomMediaStudio } from "@/components/q/RoomMediaStudio";
 import { ArtistTaxonomyEditor } from "@/components/q/ArtistTaxonomyEditor";
@@ -19,13 +19,14 @@ import { FaqPanel } from "./FaqPanel";
 import { ServicesPanel } from "./ServicesPanel";
 import { ShopPanel } from "./ShopPanel";
 import { EventsPanel } from "./EventsPanel";
+import { CertificatesPanel } from "./CertificatesPanel";
 import { Panel } from "./ui";
 
-export const studioTabs = ["overview", "room", "sections", "shop", "media", "services", "events", "faq", "mediums"] as const;
+export const studioTabs = ["overview", "room", "sections", "shop", "media", "services", "events", "certificates", "faq", "mediums"] as const;
 export type StudioTab = (typeof studioTabs)[number];
 const icons: Record<StudioTab, ReactNode> = {
   overview: <House />, room: <Palette />, sections: <LayoutList />, shop: <ShoppingBag />, media: <Film />,
-  services: <Wrench />, events: <CalendarDays />, faq: <CircleHelp />, mediums: <Tags />,
+  services: <Wrench />, events: <CalendarDays />, certificates: <Award />, faq: <CircleHelp />, mediums: <Tags />,
 };
 
 /** The artist's Studio: one place to edit every part of their room. */
@@ -34,7 +35,12 @@ export function ArtistStudio({ tab }: { tab: StudioTab }) {
   const navigate = useNavigate();
   const studio = useQuery(studioQuery);
   const data = studio.data;
+  const [certPieceId, setCertPieceId] = useState<string | null>(null);
   const go = (t: StudioTab) => void navigate({ to: "/studio", search: t === "overview" ? {} : { tab: t }, resetScroll: false });
+  const openCertificateForPiece = (pieceId: string) => {
+    setCertPieceId(pieceId);
+    go("certificates");
+  };
 
   return (
     <Page>
@@ -71,7 +77,7 @@ export function ArtistStudio({ tab }: { tab: StudioTab }) {
           <div className="min-w-0 pb-24">
             {studio.isPending && <p role="status" className="text-stone">{c.loading}</p>}
             {studio.isError && <p role="alert">{c.error}</p>}
-            {data && <TabBody tab={tab} data={data} go={go} />}
+            {data && <TabBody tab={tab} data={data} go={go} certPieceId={certPieceId} onClearCertPiece={() => setCertPieceId(null)} onIssueCertificate={openCertificateForPiece} />}
           </div>
         </div>
       </div>
@@ -79,16 +85,22 @@ export function ArtistStudio({ tab }: { tab: StudioTab }) {
   );
 }
 
-function TabBody({ tab, data, go }: { tab: StudioTab; data: StudioData; go: (t: StudioTab) => void }) {
+function TabBody({
+  tab, data, go, certPieceId, onClearCertPiece, onIssueCertificate,
+}: {
+  tab: StudioTab; data: StudioData; go: (t: StudioTab) => void;
+  certPieceId: string | null; onClearCertPiece: () => void; onIssueCertificate: (pieceId: string) => void;
+}) {
   const owner = data.profile?.id ?? "";
   switch (tab) {
     case "overview": return <Overview data={data} go={go} />;
     case "room": return <RoomPanel key={data.room?.id} data={data} />;
     case "sections": return <SectionsPanel key={data.room?.id} data={data} />;
-    case "shop": return <ShopPanel data={data} owner={owner} />;
+    case "shop": return <ShopPanel data={data} owner={owner} onIssueCertificate={onIssueCertificate} />;
     case "media": return <RoomMediaStudio />;
     case "services": return <ServicesPanel data={data} owner={owner} />;
     case "events": return <EventsPanel data={data} owner={owner} />;
+    case "certificates": return <CertificatesPanel data={data} owner={owner} initialPieceId={certPieceId} onClearInitialPiece={onClearCertPiece} />;
     case "faq": return <FaqPanel key={data.room?.id} data={data} />;
     case "mediums": return <ArtistTaxonomyEditor />;
   }

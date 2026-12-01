@@ -53,19 +53,19 @@ function Home() {
       </section>
 
       <section className="reveal mx-auto mt-16 max-w-6xl px-5">
-        <SectionTitle kicker={t.home.featuredKicker} title={t.home.featured} action={<Link to="/discover" search={{ tab: "artists" }} className="link text-sm">{pc.home.allArtists}</Link>} />
+        <SectionTitle kicker={t.home.featuredKicker} title={t.home.featured} action={<Link to="/discover" search={{ tab: "artists" }} className="link whitespace-nowrap text-sm">{pc.home.allArtists}</Link>} />
         <div className="grid gap-4 sm:grid-cols-3">{artists.map((a) => <RoomCard key={a.handle} a={a} />)}</div>
       </section>
 
       <section className="reveal mx-auto mt-16 max-w-6xl px-5">
-        <SectionTitle kicker={t.home.hireSub} title={t.home.hire} action={<Link to="/discover" search={{ tab: "services" }} className="link text-sm">{pc.home.allServices}</Link>} />
+        <SectionTitle kicker={t.home.hireSub} title={t.home.hire} action={<Link to="/discover" search={{ tab: "services" }} className="link whitespace-nowrap text-sm">{pc.home.allServices}</Link>} />
         <div className="no-scrollbar -mx-5 flex snap-x gap-3 overflow-x-auto px-5 pb-2">
           {services.filter(s=>!s.service_type_id||activeEntries(state.taxonomy,'service').some(t=>t.id===s.service_type_id)).map((s) => <div key={s.id} className="w-80 shrink-0 snap-start"><ServiceCard s={s} /></div>)}
         </div>
       </section>
 
       <section className="reveal mx-auto mt-16 max-w-6xl px-5">
-        <SectionTitle title={t.home.thisWeek} action={<Link to="/events" className="link text-sm">{t.home.allEvents}</Link>} />
+        <SectionTitle title={t.home.thisWeek} action={<Link to="/events" className="link whitespace-nowrap text-sm">{t.home.allEvents}</Link>} />
         <div className="grid gap-3 sm:grid-cols-2">{events.map((e) => <EventCard key={e.id} e={e} />)}</div>
       </section>
 

@@ -30,7 +30,7 @@ function SocialAction({kind,id,className}:{kind:'favorite'|'follow';id:string;cl
   }catch{toast.error(c.error);}finally{setBusy(false);}
  }
  return <>
-  <QButton aria-label={label} title={label} aria-pressed={active} disabled={loading||busy|| (!!user&&!!role&&saved.isPending)} onClick={()=>void toggle()} className={kind==='favorite'?'!p-2 h-10 w-10 shrink-0 rounded-full bg-card text-ink border border-line':(className??'btn-ghost mt-5')}>
+  <QButton aria-label={label} title={label} aria-pressed={active} disabled={loading||busy|| (!!user&&!!role&&saved.isPending)} onClick={()=>void toggle()} className={kind==='favorite'?'!p-2 min-h-11 min-w-11 h-11 w-11 shrink-0 rounded-full bg-card text-ink border border-line':(className??'btn-ghost mt-5')}>
    {kind==='favorite'?<Heart aria-hidden className={`h-5 w-5 ${active?'fill-pink text-deep-pink':''}`}/>:label}
   </QButton>
   <Dialog open={prompt} onOpenChange={setPrompt}><DialogContent className="max-w-sm rounded-2xl bg-card text-ink"><DialogHeader><DialogTitle className="font-display text-2xl">{c.prompt}</DialogTitle></DialogHeader><div className="flex gap-3"><Link to="/join" onClick={()=>sessionStorage.setItem('quadreria-next',next)} className="btn btn-primary flex-1">{c.join}</Link><Link to="/auth" search={{next}} className="btn btn-ghost flex-1">{c.login}</Link></div></DialogContent></Dialog>

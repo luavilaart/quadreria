@@ -142,6 +142,7 @@ export function TaxonomyBrowse({ fixed }: { fixed?: Fixed }) {
       </div>
       {medium&&<div className="mt-4 flex flex-wrap gap-2" aria-label={c.specialties}>{[{id:'',label:c.all},...specialtyOptions].map(o=><QButton key={o.id} className={`chip ${specialty?.slug===o.id||!specialty&&o.id===''?'chip-on':''}`} aria-pressed={specialty?.slug===o.id||!specialty&&o.id===''} onClick={()=>set({specialty:o.id})}>{o.label}</QButton>)}</div>}
       <div className="mt-8">
+        <h2 className="sr-only">{c[tab]}</h2>
         {tab === "art" && (pieces.length ? <div className="grid grid-cols-1 items-start gap-8 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">{pieces.map((p) => <PieceCard key={p.id} p={p} />)}</div> : empty)}
         {tab === "artists" && (artists.length ? <div className="grid gap-4 sm:grid-cols-3">{artists.map((a) => <RoomCard key={a.id} a={a} language={lang} />)}</div> : empty)}
         {tab === "services" && (services.length ? <div className="grid gap-3 sm:grid-cols-2">{services.map((s) => <ServiceCard key={s.id} s={s} />)}</div> : empty)}

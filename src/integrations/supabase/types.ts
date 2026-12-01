@@ -135,6 +135,85 @@ export type Database = {
           },
         ]
       }
+      certificates: {
+        Row: {
+          artist_id: string
+          certificate_code: string
+          collector_name: string | null
+          edition_number: number | null
+          edition_size: number | null
+          fields: Json
+          id: string
+          issued_at: string
+          language: string
+          piece_id: string
+          replaced_by: string | null
+          revoked_at: string | null
+          sample: boolean
+          signature_url: string | null
+          status: string
+          template: string
+        }
+        Insert: {
+          artist_id: string
+          certificate_code: string
+          collector_name?: string | null
+          edition_number?: number | null
+          edition_size?: number | null
+          fields?: Json
+          id?: string
+          issued_at?: string
+          language?: string
+          piece_id: string
+          replaced_by?: string | null
+          revoked_at?: string | null
+          sample?: boolean
+          signature_url?: string | null
+          status?: string
+          template?: string
+        }
+        Update: {
+          artist_id?: string
+          certificate_code?: string
+          collector_name?: string | null
+          edition_number?: number | null
+          edition_size?: number | null
+          fields?: Json
+          id?: string
+          issued_at?: string
+          language?: string
+          piece_id?: string
+          replaced_by?: string | null
+          revoked_at?: string | null
+          sample?: boolean
+          signature_url?: string | null
+          status?: string
+          template?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "certificates_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificates_piece_id_fkey"
+            columns: ["piece_id"]
+            isOneToOne: false
+            referencedRelation: "pieces"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificates_replaced_by_fkey"
+            columns: ["replaced_by"]
+            isOneToOne: false
+            referencedRelation: "certificates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       event_views: {
         Row: {
           event: string
@@ -509,6 +588,7 @@ export type Database = {
         Row: {
           city: string
           created_at: string
+          default_coa_template: string
           display_name: string
           handle: string | null
           id: string
@@ -516,11 +596,14 @@ export type Database = {
           mediums: string[]
           photo: string | null
           sample: boolean
+          signature_path: string | null
+          stamp_url: string | null
           user_id: string | null
         }
         Insert: {
           city?: string
           created_at?: string
+          default_coa_template?: string
           display_name?: string
           handle?: string | null
           id?: string
@@ -528,11 +611,14 @@ export type Database = {
           mediums?: string[]
           photo?: string | null
           sample?: boolean
+          signature_path?: string | null
+          stamp_url?: string | null
           user_id?: string | null
         }
         Update: {
           city?: string
           created_at?: string
+          default_coa_template?: string
           display_name?: string
           handle?: string | null
           id?: string
@@ -540,6 +626,8 @@ export type Database = {
           mediums?: string[]
           photo?: string | null
           sample?: boolean
+          signature_path?: string | null
+          stamp_url?: string | null
           user_id?: string | null
         }
         Relationships: []
@@ -799,6 +887,30 @@ export type Database = {
         }
         Relationships: []
       }
+      visitor_newsletter_signups: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          language: string
+          source: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          language?: string
+          source?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          language?: string
+          source?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -840,6 +952,43 @@ export type Database = {
         Args: { event_id: string; visitor: string }
         Returns: undefined
       }
+      reissue_certificate: {
+        Args: {
+          p_collector_name: string
+          p_edition_number: number
+          p_edition_size: number
+          p_fields: Json
+          p_language: string
+          p_new_code: string
+          p_old_id: string
+          p_signature_url: string
+          p_template: string
+        }
+        Returns: {
+          artist_id: string
+          certificate_code: string
+          collector_name: string | null
+          edition_number: number | null
+          edition_size: number | null
+          fields: Json
+          id: string
+          issued_at: string
+          language: string
+          piece_id: string
+          replaced_by: string | null
+          revoked_at: string | null
+          sample: boolean
+          signature_url: string | null
+          status: string
+          template: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "certificates"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       reserve_ticket: {
         Args: { event_id: string }
         Returns: {
@@ -864,9 +1013,35 @@ export type Database = {
         Args: { specialty_ids: string[]; target_piece: string }
         Returns: undefined
       }
+      verify_certificate: {
+        Args: { p_code: string }
+        Returns: {
+          artist_handle: string
+          artist_name: string
+          certificate_code: string
+          dimensions: string
+          edition_number: number
+          edition_size: number
+          format: string
+          issued_at: string
+          materials: string
+          medium: string
+          piece_id: string
+          piece_image: string
+          piece_title: string
+          piece_year: number
+          place: string
+          replaced_by_code: string
+          revoked_at: string
+          room_color: string
+          sample: boolean
+          specialty: string
+          status: string
+        }[]
+      }
     }
     Enums: {
-      app_role: "artist" | "collector"
+      app_role: "artist" | "collector" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -994,7 +1169,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["artist", "collector"],
+      app_role: ["artist", "collector", "admin"],
     },
   },
 } as const

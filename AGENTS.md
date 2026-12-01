@@ -34,6 +34,8 @@ use the editor.
 - Public gallery loaders read Cloud taxonomy and normalized artist/piece joins; preserve unseeded, explicitly marked media samples. Taxonomy review remains a sample-only preview without Cloud writes.
 - Signup photos persist temporarily in IndexedDB across email/Google returns and move to Cloud storage after registration; no account permissions live in browser storage.
 - Gallery buttons use the unstyled design-system variant so existing pill styling remains unchanged.
+- Gallery buttons retain a minimum 44px hit area so compact controls remain usable on touch screens.
+- Taxonomy page chips read the loader-populated query to keep server/client rendering consistent.
 - Roles are immutable after transactional registration in user_roles; profiles never carry permissions.
 - Ticket reservation and check-in use database functions with locks and ownership checks, preventing overbooking and browser privilege changes.
 - Studio is a single role-aware route under the authenticated layout; taxonomy review and taxonomy browsing remain public, and legacy tickets links redirect to Studio.
@@ -44,6 +46,7 @@ use the editor.
 - Taxonomy media tiles mount raw media or external embeds only after playback starts and coordinate one active player; covers remain lightweight on the wall.
 - Shared shop controls validate URL state with optional-input Zod schemas; sorting uses public aggregate counts, private interests/follows, and a nullable artist-rating adapter for future reviews.
 - Registration records newsletter consent transactionally using server time and role-derived source; client drafts never grant roles.
+- Visitor newsletter signups use a dedicated server-only table and a validated public server function; duplicate emails and honeypots return identical success without exposing subscriber records.
 - Platform links normalize through one shared helper for quiz and Studio; room media loads players only after an explicit play action and coordinates one active player.
 - Service types are taxonomy entries linked through parent_id to a medium or specialty; services store service_type_id so filters use the service's category rather than the artist's main medium. The existing Taxonomy screen remains a session-only review preview.
 <!-- AGENT-MEMORY:END -->

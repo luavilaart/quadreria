@@ -7,7 +7,7 @@ const en = {
   status: { live: "Live", draft: "Not public yet" },
   nav: {
     overview: "Overview", room: "Entrance & about", sections: "Sections", shop: "Shop", media: "Listen & watch",
-    services: "Services", events: "Events", faq: "FAQ", mediums: "Mediums",
+    services: "Services", events: "Events", certificates: "Certificates", faq: "FAQ", mediums: "Mediums",
   },
   save: "Save", saving: "Saving…", saved: "Saved.", cancel: "Cancel", delete: "Delete", edit: "Edit", add: "Add",
   error: "That didn't save. Please try again.", deleteConfirm: "Delete this for good?", moveUp: "Move up", moveDown: "Move down",
@@ -127,7 +127,7 @@ const es: typeof en = {
   status: { live: "Publicada", draft: "Todavía no es pública" },
   nav: {
     overview: "Resumen", room: "Entrada y sobre mí", sections: "Secciones", shop: "Tienda", media: "Escuchá y mirá",
-    services: "Servicios", events: "Eventos", faq: "Preguntas", mediums: "Medios",
+    services: "Servicios", events: "Eventos", certificates: "Certificados", faq: "Preguntas", mediums: "Medios",
   },
   save: "Guardar", saving: "Guardando…", saved: "Guardado.", cancel: "Cancelar", delete: "Eliminar", edit: "Editar", add: "Agregar",
   error: "No se guardó. Intentá de nuevo.", deleteConfirm: "¿Eliminar esto para siempre?", moveUp: "Subir", moveDown: "Bajar",

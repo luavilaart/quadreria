@@ -6,8 +6,8 @@ import {featureCopy} from '@/i18n/features';
 import {shopSearchValidator} from '@/lib/shop';
 import {QButton} from '@/components/q/QButton';
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useState } from "react";
-import { SiteHeader, SiteFooter, SampleBadge } from "@/components/q/Shell";
+import { useId, useState } from "react";
+import { Page, SiteHeader, SiteFooter, SampleBadge } from "@/components/q/Shell";
 import {MediaTile} from "@/components/q/MediaTile";
 import {useTaxonomy} from "@/components/q/TaxonomyProvider";
 import {isForSale,label,artistSpecialtyLabel,activeEntries} from "@/data/taxonomy";
@@ -18,8 +18,8 @@ import { PieceCard, EventCard } from "@/components/q/Cards";
 import { galleryQuery } from "@/lib/gallery";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createContext, useContext, type ReactNode } from "react";
-import { useFormat, useT } from "@/i18n";
-import { usePagesCopy } from "@/i18n/pages";
+import { langOf, useFormat, useT } from "@/i18n";
+import { pagesCopy, usePagesCopy } from "@/i18n/pages";
 import { Plus } from "lucide-react";
 import { FavoriteButton, FollowButton } from '@/components/q/SocialActions';
 
@@ -28,9 +28,9 @@ export const Route = createFileRoute("/a/$handle")({
   loader: async ({ params, context }) => { const data = await context.queryClient.ensureQueryData(galleryQuery); const a = data.artists.find(a => a.handle === params.handle); if (!a) throw notFound(); return a; },
   errorComponent: ({ error }) => <p role="alert">{error instanceof Error ? error.message : String(error)}</p>,
   notFoundComponent: Empty,
-  head: ({ loaderData: a }) => ({ meta: a ? [
-    { title: `${a.name}'s room — quadreria` }, { name: "description", content: a.tagline },
-    { property: "og:title", content: `${a.name} on quadreria` }, { property: "og:description", content: a.tagline },
+  head: ({ loaderData: a, match }) => ({ meta: a ? [
+    { title: `${a.name}'s room — quadreria` }, { name: "description", content: a.tagline.trim() || pagesCopy[langOf(match.context)].room.description(a.name) },
+    { property: "og:title", content: `${a.name} on quadreria` }, { property: "og:description", content: a.tagline.trim() || pagesCopy[langOf(match.context)].room.description(a.name) },
     ...(a.photo?.startsWith("https://") ? [{property:"og:image",content:a.photo},{name:"twitter:image",content:a.photo}] : []),
     { property: "og:type", content: "profile" }, { name: "twitter:card", content: "summary_large_image" },
   ] : [{ title: "Room not found — quadreria" }, { name: "robots", content: "noindex" }] }),
@@ -48,7 +48,8 @@ function Room() {
   const work = all.filter(p => p.media_type === "image");
   const media = all.filter(p => p.media_type !== "image");
   // "" means every collection, so an artist can still name a collection "All".
-  const collections = ["", ...new Set(all.map((p) => p.collection))];
+  const salePieces = all.filter(isForSale);
+  const collections = ["", ...new Set(salePieces.map((p) => p.collection).filter(Boolean))];
   const {collection:col}=Route.useSearch();
   const navigate=Route.useNavigate();
   const setCol=(collection:string)=>void navigate({search:prev=>({...prev,collection})});
@@ -56,17 +57,22 @@ function Room() {
   const shop = all.filter((p) => isForSale(p) && (col === "" || p.collection === col));
 
   const pc = usePagesCopy();
-  const [sent, setSent] = useState(false);
+  const contactId = useId();
   if (!a) return null;
   const links = asRoomLinks(a.links);
   const specialties = state.artist_specialties.filter(s=>s.artist_id===a.id).map(s=>state.taxonomy.find(t=>t.id===s.specialty_id)).flatMap(t=>t&&t.status!=="hidden"?[artistSpecialtyLabel(t,lang)+(t.status==="pending"?` · ${c.pending}`:"")]:[]);
   const sections = withMediaSection(a.section_order, a.visible_sections);
   const canContact = sections.visible.includes("contact");
+  const services = data.services.filter(s => s.artist === handle && (!s.service_type_id || activeEntries(state.taxonomy,'service').some(t=>t.id===s.service_type_id)));
+  const showHire = sections.visible.includes("services") && services.length > 0;
+  const showShop = sections.visible.includes("shop") && salePieces.length > 0;
+  const showBottomBar = showHire || showShop;
   const studioPiece = work[0];
   return (
     <RoomSections.Provider value={sections}>
     <div className={`room-${a.room} bg-room text-room-fg`}>
       <SiteHeader />
+      <main>
       {/* Entrance: who they are, then one row of actions. Hire and Shop live in the bottom bar on phones. */}
       <section className="mx-auto max-w-6xl px-5 pb-14 pt-10 sm:pb-20 sm:pt-14">
         {a.sample && <SampleBadge />}
@@ -77,8 +83,8 @@ function Room() {
             {a.tagline && <p className="mt-4 max-w-lg text-lg opacity-85 sm:text-xl">{a.tagline}</p>}
             {specialties.length > 0 && <p className="mt-4 text-sm opacity-75">{specialties.join(" · ")}</p>}
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a href="#services" className="btn btn-primary hidden !h-11 !py-0 sm:inline-flex">{t.room.hire}</a>
-              <a href="#shop" className="btn btn-ghost hidden !h-11 !py-0 sm:inline-flex">{t.room.shop}</a>
+              {showHire && <a href="#services" className="btn btn-primary hidden !h-11 !py-0 sm:inline-flex">{t.room.hire}</a>}
+              {showShop && <a href="#shop" className="btn btn-ghost hidden !h-11 !py-0 sm:inline-flex">{t.room.shop}</a>}
               <FollowButton artist={a.handle} className="btn-ghost !h-11 !px-5 !py-0 !text-[0.95rem]" />
               {links.length > 0 && (
                 <ul aria-label={t.room.links} className="flex flex-wrap items-center gap-2 sm:ml-2 sm:border-l sm:border-current/20 sm:pl-4">
@@ -103,10 +109,10 @@ function Room() {
         </div>
       </section>
 
-      <div className="flex flex-col rounded-t-[2rem] bg-room pb-28 sm:pb-0">
+      <div className={`flex flex-col rounded-t-[2rem] bg-room ${showBottomBar ? "pb-28 sm:pb-0" : ""}`}>
         {work.length > 0 && <Section id="work" title={t.room.work} action={
-          <div className="flex rounded-full border border-current p-0.5 text-xs">
-            {[true, false].map((s) => <button key={String(s)} onClick={() => setSalon(s)} className={`rounded-full px-3 py-1 ${salon === s ? "bg-room-fg text-room" : ""}`}>{s ? t.room.salon : t.room.tidy}</button>)}
+          <div role="group" aria-label={pc.room.layout} className="flex rounded-full border border-current p-0.5 text-xs">
+            {[true, false].map((s) => <QButton key={String(s)} aria-pressed={salon === s} onClick={() => setSalon(s)} className={`min-h-11 min-w-11 !px-3 !py-1 !text-xs ${salon === s ? "bg-room-fg text-room" : ""}`}>{s ? t.room.salon : t.room.tidy}</QButton>)}
           </div>}>
           {salon ? (
             <div className="flex flex-wrap items-end justify-center gap-x-6 gap-y-8">
@@ -136,12 +142,12 @@ function Room() {
           <div className="no-scrollbar -mx-5 mb-6 flex gap-2 overflow-x-auto px-5">
             {collections.map((c) => <QButton key={c} aria-pressed={col === c} onClick={() => setCol(c)} className={`chip ${col === c ? "chip-on" : "text-ink hover:border-ink"}`}>{c||featureCopy[lang].all}</QButton>)}
           </div>
-          <ShopGrid rows={shop} showArtist={false} filters={false}/>
+          <ShopGrid rows={shop} showArtist={false} filters={false} {...(collections.length === 1 ? { emptyMessage: pc.room.noPieces } : {})}/>
         </Section>
 
-        <Section id="services" title={t.room.services}>
+        {services.length > 0 && <Section id="services" title={t.room.services}>
           <div className="grid gap-3 sm:grid-cols-2">
-            {data.services.filter(s => s.artist === handle && (!s.service_type_id || activeEntries(state.taxonomy,'service').some(t=>t.id===s.service_type_id))).map((s) => (
+            {services.map((s) => (
               <div key={s.id} className="flex gap-4 rounded-2xl bg-card p-4 text-ink">
                 {s.image && <div className="flex h-24 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-wall p-1.5"><img src={s.image} alt="" loading="lazy" className="max-h-full max-w-full rounded-md object-contain" /></div>}
                 <div className="flex min-w-0 flex-1 flex-col">
@@ -156,7 +162,7 @@ function Room() {
               </div>
             ))}
           </div>
-        </Section>
+        </Section>}
 
         <Section id="events" title={t.room.events}>
           <div className="grid gap-3 text-ink sm:grid-cols-2">{data.events.filter(e => e.artist === handle).map((e) => <EventCard key={e.id} e={e} />)}</div>
@@ -168,17 +174,17 @@ function Room() {
             {studioPiece && <div className="max-w-[15rem] rounded-2xl bg-paper p-3 sm:max-w-none"><Art ratio={studioPiece.ratio} tone={studioPiece.tone} shape={studioPiece.shape} src={studioPiece.images[0]} title={studioPiece.title} className="rounded-xl" /></div>}
             <div>
               <p className="text-lg leading-relaxed">{a.bio}</p>
-              <p className="label mt-6 opacity-70">{t.room.love}</p>
+              {a.loves.length > 0 && <p className="label mt-6 opacity-70">{t.room.love}</p>}
               <div className="mt-2 flex flex-wrap gap-2">{a.loves.map((l) => <span key={l} className="chip !py-1.5 text-ink">{l}</span>)}</div>
             </div>
           </div>
         </Section>
 
-        <Section id="links" title={t.room.links}>
+        {links.length > 0 && <Section id="links" title={t.room.links}>
           <div className="mx-auto max-w-md space-y-3">{links.map((l,i) => <a key={i} href={l.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full"><PlatformIcon platform={l.platform}/>{l.platform==='custom'?l.label:featureCopy[lang][l.platform]}</a>)}</div>
-        </Section>
+        </Section>}
 
-        <Section id="faq" title={t.room.faq}>
+        {a.faq.length > 0 && <Section id="faq" title={t.room.faq}>
           <div className="space-y-2">
             {a.faq.map((f) => (
               <details key={f.q} className="group rounded-2xl bg-card p-5 text-ink">
@@ -187,23 +193,29 @@ function Room() {
               </details>
             ))}
           </div>
-        </Section>
+        </Section>}
 
         <Section id="contact" title={t.room.contact}>
-          <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="mx-auto max-w-2xl space-y-3 rounded-2xl bg-card p-5 text-ink sm:p-6">
-            <input placeholder={t.room.yourName} className="w-full rounded-xl border border-line bg-wall px-4 py-3" />
-            <input placeholder={t.room.email} type="email" className="w-full rounded-xl border border-line bg-wall px-4 py-3" />
-            <textarea placeholder={t.room.message(a.name.split(" ")[0] ?? a.name)} rows={4} className="w-full rounded-xl border border-line bg-wall px-4 py-3" />
-            <button className="btn btn-primary w-full">{t.room.send}</button>
-            {sent && <p role="status" className="rounded-xl bg-wall p-4 text-sm text-stone">{pc.room.contactSoon(a.name.split(" ")[0] ?? a.name)}</p>}
-          </form>
+          <div className="mx-auto max-w-2xl">
+            <p id={`${contactId}-note`} className="mb-4 text-sm">{pc.room.contactSoon(a.name.split(" ")[0] ?? a.name)}</p>
+            <form aria-describedby={`${contactId}-note`} onSubmit={(e) => e.preventDefault()} className="space-y-3 rounded-2xl bg-card p-5 text-ink sm:p-6">
+              <label htmlFor={`${contactId}-name`} className="block text-sm font-medium">{t.room.yourName}</label>
+              <input id={`${contactId}-name`} name="name" autoComplete="name" required placeholder={t.room.yourName} className="w-full rounded-xl border border-line bg-wall px-4 py-3 placeholder:text-muted-foreground" />
+              <label htmlFor={`${contactId}-email`} className="block text-sm font-medium">{t.room.email}</label>
+              <input id={`${contactId}-email`} name="email" autoComplete="email" required placeholder={t.room.email} type="email" className="w-full rounded-xl border border-line bg-wall px-4 py-3 placeholder:text-muted-foreground" />
+              <label htmlFor={`${contactId}-message`} className="block text-sm font-medium">{pc.room.messageLabel}</label>
+              <textarea id={`${contactId}-message`} name="message" autoComplete="off" required placeholder={t.room.message(a.name.split(" ")[0] ?? a.name)} rows={4} className="w-full rounded-xl border border-line bg-wall px-4 py-3 placeholder:text-muted-foreground" />
+              <QButton type="submit" disabled className="btn-primary w-full">{t.room.send}</QButton>
+            </form>
+          </div>
         </Section>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-line bg-wall p-3 sm:hidden">
-        <a href="#services" className="btn btn-primary flex-1">{t.room.hire}</a>
-        <a href="#shop" className="btn btn-ghost flex-1 text-ink">{t.room.shop}</a>
-      </div>
+      {showBottomBar && <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-line bg-wall p-3 sm:hidden">
+        {showHire && <a href="#services" className="btn btn-primary flex-1">{t.room.hire}</a>}
+        {showShop && <a href="#shop" className="btn btn-ghost flex-1 text-ink">{t.room.shop}</a>}
+      </div>}
+      </main>
       <div className="bg-wall text-ink"><SiteFooter /></div>
     </div>
     </RoomSections.Provider>
@@ -229,4 +241,4 @@ function Section({ id, title, action, children }: { id: string; title: string; a
   );
 }
 
-function Empty() { return <p>{useT().account.empty}</p>; }
+function Empty() { const t = useT(); return <Page><div className="mx-auto max-w-6xl px-5 py-16"><h1 className="text-4xl">{t.meta.roomMissing}</h1><Link to="/discover" className="btn btn-primary mt-6">{t.home.findArt}</Link></div></Page>; }

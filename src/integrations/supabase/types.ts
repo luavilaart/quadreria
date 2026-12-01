@@ -7,11 +7,6 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.18"
-  }
   public: {
     Tables: {
       artist_mediums: {
@@ -887,6 +882,30 @@ export type Database = {
         }
         Relationships: []
       }
+      visitor_newsletter_signups: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          language: string
+          source: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          language?: string
+          source?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          language?: string
+          source?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -1149,3 +1168,4 @@ export const Constants = {
     },
   },
 } as const
+

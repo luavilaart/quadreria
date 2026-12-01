@@ -127,6 +127,13 @@
       "when": 1796082679965,
       "tag": "0017_create_certificates_of_authenticity",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796089018895,
+      "tag": "0018_create_visitor_newsletter_signups",
+      "breakpoints": true
     }
   ]
 }

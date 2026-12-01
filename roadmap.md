@@ -22,6 +22,10 @@
 - [x] Fix room landmarks, empty states, contact form, and navigation accessibility.
 - [x] Improve phone touch targets, text size, footer links, and headings in EN/ES.
 - [x] Verify browser flows and existing tests; do not publish or change data.
+## Footer newsletter
+- [x] Replace only the footer certificate form with bilingual newsletter signup; preserve social icons and certificate pages.
+- [x] Add server-only visitor subscription storage, validation, duplicate handling, and honeypot protection.
+- [x] Run tests and verify real submissions plus EN/ES footer layouts at 390px and desktop; do not publish.
 ## Next (from the November feedback)
 - [ ] Reviews: collectors review artists after an order (the Studio already shows Reviews as "coming soon").
 - [ ] Shipping: research the shipping methods we can offer (carriers, calculated rates, labels, tracking), like Shopify, and replace the flat rates per zone.

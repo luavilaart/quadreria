@@ -37,12 +37,19 @@ describe("How it works copy", () => {
 });
 
 describe("Footer social links", () => {
+  it("supports LinkedIn after TikTok and keeps account URLs unset", () => {
+    expect(siteSocials.map((s) => s.id)).toEqual(["instagram", "tiktok", "linkedin", "facebook", "whatsapp"]);
+    expect(siteSocials.find((s) => s.id === "linkedin")).toEqual({ id: "linkedin", label: "LinkedIn", url: null });
+    expect(siteSocials.every((s) => s.url === null)).toBe(true);
+  });
+
   it("shows only accounts with an https link", () => {
     expect(liveSocials(siteSocials.map((s) => ({ ...s, url: null })))).toEqual([]);
     const list = liveSocials([
       { id: "instagram", label: "Instagram", url: "https://instagram.com/x" },
       { id: "tiktok", label: "TikTok", url: "javascript:alert(1)" },
+      { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/company/quadreria" },
     ]);
-    expect(list.map((s) => s.id)).toEqual(["instagram"]);
+    expect(list.map((s) => s.id)).toEqual(["instagram", "linkedin"]);
   });
 });

@@ -1,7 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { collectPages } from '@/lib/pagination';
+import { shopSearchValidator } from '@/lib/shop';
 
 describe('public HTTP status', () => {
+  it('keeps room URLs clean with 200 OK and no redirect in EN and ES', async () => {
+    expect(shopSearchValidator.parse({})).toEqual({});
+    expect(shopSearchValidator.parse({ collection: 'Prints', piece: 'p1', sort: 'newest' })).toEqual({
+      collection: 'Prints',
+      piece: 'p1',
+      sort: 'newest',
+    });
+    for (const path of ['/a/mara', '/es/a/mara']) {
+      const response = await fetch(`http://localhost:8080${path}`, { redirect: 'manual' });
+      expect(response.status).toBe(200);
+      expect(response.headers.get('location')).toBeNull();
+    }
+  });
   it('returns real 404 responses, not the homepage, for unknown URLs in both languages', async () => {
     for (const path of ['/not-a-real-quadreria-page', '/es/no-existe-esta-pagina']) {
       const response = await fetch(`http://localhost:8080${path}`);

@@ -1,7 +1,7 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, stripSearchParams } from "@tanstack/react-router";
 import { RoomPage } from "@/components/pages/RoomPage";
 import { galleryQuery } from "@/lib/gallery";
-import { shopSearchValidator } from "@/lib/shop";
+import { shopSearchDefaults, shopSearchValidator } from "@/lib/shop";
 import { noindexHead } from "@/lib/head";
 import { roomHead } from "@/i18n/seo";
 import { useT } from "@/i18n";
@@ -9,6 +9,9 @@ import { useT } from "@/i18n";
 export const Route = createFileRoute("/a/$handle")({
   staticData: { sitemap: true },
   validateSearch: shopSearchValidator,
+  search: {
+    middlewares: [stripSearchParams(shopSearchDefaults)],
+  },
   loader: async ({ params, context }) => {
     const data = await context.queryClient.ensureQueryData(galleryQuery);
     const a = data.artists.find((x) => x.handle === params.handle);
@@ -29,10 +32,10 @@ function RoomRoute() {
   return (
     <RoomPage
       handle={handle}
-      collection={collection}
+      collection={collection ?? ""}
       pieceParam={piece}
-      clearPiece={() => void navigate({ search: (prev) => ({ ...prev, piece: "" }), resetScroll: false })}
-      setCol={(col) => void navigate({ search: (prev) => ({ ...prev, collection: col }) })}
+      clearPiece={() => void navigate({ search: (prev) => ({ ...prev, piece: undefined }), resetScroll: false })}
+      setCol={(col) => void navigate({ search: (prev) => ({ ...prev, collection: col || undefined }) })}
     />
   );
 }

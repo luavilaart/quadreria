@@ -1,6 +1,7 @@
 import {zodValidator,fallback} from '@tanstack/zod-adapter';
 import {z} from 'zod';
-export const shopSearchValidator=zodValidator(z.object({medium:fallback(z.string(),'').default(''),specialty:fallback(z.string(),'').default(''),city:fallback(z.string(),'').default(''),sort:fallback(z.string(),'recommended').default('recommended'),tab:fallback(z.string(),'art').default('art'),collection:fallback(z.string(),'').default(''),piece:fallback(z.string(),'').default('')}));
+export const shopSearchDefaults={medium:'',specialty:'',city:'',sort:'recommended',tab:'art',collection:'',piece:''} as const;
+export const shopSearchValidator=zodValidator(z.object({medium:fallback(z.string(),'').optional(),specialty:fallback(z.string(),'').optional(),city:fallback(z.string(),'').optional(),sort:fallback(z.string(),'recommended').optional(),tab:fallback(z.string(),'art').optional(),collection:fallback(z.string(),'').optional(),piece:fallback(z.string(),'').optional()}));
 export const sortModes=['recommended','popular','newest','rated','priceAsc','priceDesc'] as const;
 export type SortMode=typeof sortModes[number];
 export type ShopSearch={medium:string;specialty:string;city:string;sort:string;tab:string;collection:string;piece:string};

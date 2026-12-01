@@ -19,11 +19,11 @@ export function JoinCard() {
   if (user && role) {
     return (
       <nav aria-label={signed.label} className="flex flex-col gap-4">
-        <Link to="/studio" className={`${base} bg-tomato text-ink hover:bg-deep-tomato`}>
+        <Link to="/studio" className={`${base} ${role === "artist" ? "btn-artist" : "bg-ink text-wall hover:bg-ink/90"}`}>
           {signed.studio}
           <ArrowRight aria-hidden className="size-7 shrink-0 transition-transform group-hover:translate-x-1" />
         </Link>
-        <Link to="/discover" className={`${base} bg-ink text-wall hover:bg-ink/90`}>
+        <Link to="/discover" className={`${base} btn-collector`}>
           {signed.findArt}
           <ArrowRight aria-hidden className="size-7 shrink-0 transition-transform group-hover:translate-x-1" />
         </Link>
@@ -32,11 +32,11 @@ export function JoinCard() {
   }
   return (
     <nav aria-label={c.label} className="flex flex-col gap-4">
-      <Link to="/join" search={{ role: "artist" }} className={`${base} bg-tomato text-ink hover:bg-deep-tomato`}>
+      <Link to="/join" search={{ role: "artist" }} className={`${base} btn-artist`}>
         {c.artist}
         <ArrowRight aria-hidden className="size-7 shrink-0 transition-transform group-hover:translate-x-1" />
       </Link>
-      <Link to="/join" search={{ role: "collector" }} className={`${base} bg-ink text-wall hover:bg-ink/90`}>
+      <Link to="/join" search={{ role: "collector" }} className={`${base} btn-collector`}>
         {c.collector}
         <ArrowRight aria-hidden className="size-7 shrink-0 transition-transform group-hover:translate-x-1" />
       </Link>

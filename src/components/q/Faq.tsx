@@ -10,7 +10,7 @@ export function Faq({ title, items, className }: { title: string; items: [string
           <details key={q} className="group px-5 py-1 sm:px-6">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-medium [&::-webkit-details-marker]:hidden">
               {q}
-              <Plus aria-hidden className="size-5 shrink-0 text-deep-tomato transition-transform duration-300 group-open:rotate-45" />
+              <Plus aria-hidden className="size-5 shrink-0 text-deep-pink transition-transform duration-300 group-open:rotate-45" />
             </summary>
             <p className="pb-5 leading-relaxed text-stone">{a}</p>
           </details>

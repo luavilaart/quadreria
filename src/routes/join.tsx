@@ -75,7 +75,7 @@ function Join() {
   // Mediums are picked by label in the current language; accounts store the English name.
   const mediumsEn = meds.map(m => { const e = activeEntries(state.taxonomy,"medium").find(x => label(x,lang) === m); return e ? label(e,"en") : m; });
   const registration = {role: role ?? "collector", name, handle, city: normalizeCity(city), mediums: mediumsEn, room, bio, wants: want, links: resolveLinks(links).filter((l):l is NonNullable<typeof l>=>l!==null),medium_ids:meds.map(m=>activeEntries(state.taxonomy,"medium").find(x=>label(x,lang)===m)?.id??m),marketing_opt_in:marketing};
-  const newsletter=<label className="mb-5 flex items-start gap-3 text-sm"><input type="checkbox" checked={marketing} onChange={e=>setMarketing(e.target.checked)} className="mt-1 shrink-0 accent-tomato"/><span>{featureCopy[lang].marketing}</span></label>;
+  const newsletter=<label className="mb-5 flex items-start gap-3 text-sm"><input type="checkbox" checked={marketing} onChange={e=>setMarketing(e.target.checked)} className="mt-1 shrink-0 accent-pink"/><span>{featureCopy[lang].marketing}</span></label>;
   const accountStep = {q:t.account.complete,ok:false,body:<>{newsletter}{user?<QButton className="btn-primary w-full" onClick={async()=>{try{await completeRegistration(registration);await refresh();setI(i+1);}catch(e){toast.error(e instanceof Error?e.message:t.account.error);}}}>{t.account.create}</QButton>:<Credentials registration={registration} photo={photoFile} next="/studio" onSuccess={()=>{void refresh();setI(i+1);}}/>}</>};
   const artist = [
     { q: t.account.quiz.name, ok: !!name && !!handle, body: (<div className="space-y-3">
@@ -121,7 +121,7 @@ function Join() {
     <div className="flex min-h-[100dvh] flex-col">
       <header className="mx-auto w-full max-w-lg px-5 pt-5">
         <div className="flex items-center justify-between"><Link to="/" className="text-2xl"><Wordmark /></Link><span className="label text-stone">{i + 1} / {role ? steps.length : "—"}</span></div>
-        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-tomato transition-all" style={{ width: `${((i + 1) / (role ? steps.length : 8)) * 100}%` }} /></div>
+        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-line"><div className={`h-full rounded-full transition-all ${role === "collector" ? "bg-collector" : "bg-artist"}`} style={{ width: `${((i + 1) / (role ? steps.length : 8)) * 100}%` }} /></div>
       </header>
       <main key={i} className="mx-auto flex w-full max-w-lg flex-1 flex-col px-5 py-10 animate-in fade-in slide-in-from-right-4">
         <h1 className="text-4xl leading-tight">{s.q}</h1>

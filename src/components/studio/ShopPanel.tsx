@@ -66,7 +66,7 @@ export function ShopPanel({ data, owner, onIssueCertificate }: { data: StudioDat
                     <Art src={p.images[0]} ratio={Number(p.ratio) || 1} tone={asRoomColor(p.tone)} shape={p.shape} title={p.title} />
                     <span className={cn("label absolute left-3 top-3 rounded-full px-2 py-1", statusTone[p.status] ?? "bg-line")}>{c.shop.statuses[p.status as keyof typeof c.shop.statuses] ?? p.status}</span>
                   </div>
-                  <p className="font-display mt-2 leading-tight group-hover:text-deep-tomato">{p.title}</p>
+                  <p className="font-display mt-2 leading-tight group-hover:text-deep-pink">{p.title}</p>
                   <p className="text-sm">
                     {money(Number(p.price), p.currency)}
                     {p.compare_at_price !== null && Number(p.compare_at_price) > Number(p.price) && <s className="ml-2 text-stone">{money(Number(p.compare_at_price), p.currency)}</s>}

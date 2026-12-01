@@ -188,7 +188,7 @@ function Room() {
           <div className="space-y-2">
             {a.faq.map((f) => (
               <details key={f.q} className="group rounded-2xl bg-card p-5 text-ink">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">{f.q}<Plus aria-hidden className="size-5 shrink-0 text-deep-tomato transition-transform duration-300 group-open:rotate-45" /></summary>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">{f.q}<Plus aria-hidden className="size-5 shrink-0 text-deep-pink transition-transform duration-300 group-open:rotate-45" /></summary>
                 <p className="mt-3 text-stone">{f.a}</p>
               </details>
             ))}

@@ -209,7 +209,7 @@ export function ProductEditor({ piece, owner, handle, city, collections, onClose
             <li key={url} className="rounded-xl border border-line bg-wall p-2">
               <img src={url} alt="" className="aspect-square w-full rounded-lg object-contain" />
               <div className="mt-2 flex items-center justify-between gap-1">
-                {i === 0 ? <span className="label inline-flex items-center gap-1 text-deep-tomato"><Star aria-hidden className="size-3" />{p.cover}</span>
+                {i === 0 ? <span className="label inline-flex items-center gap-1 text-deep-pink"><Star aria-hidden className="size-3" />{p.cover}</span>
                   : <QButton aria-label={p.makeCover} title={p.makeCover} onClick={() => setImages((xs) => move(xs, i, 0))} className="!h-9 !w-9 !p-0"><Star /></QButton>}
                 <span className="flex">
                   <QButton aria-label={c.moveUp} title={c.moveUp} disabled={i === 0} onClick={() => setImages((xs) => move(xs, i, i - 1))} className="!h-9 !w-9 !p-0"><ArrowLeft /></QButton>

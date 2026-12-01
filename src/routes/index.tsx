@@ -74,12 +74,12 @@ function Home() {
         <div className="grid gap-4 sm:grid-cols-2">
           <HowCard title={t.home.forArtists} steps={t.home.artistSteps}>
             <div className="flex flex-wrap items-center gap-4">
-              <Link to="/join" search={{ role: "artist" }} className="btn btn-ghost">{t.home.openRoom}</Link>
+              <Link to="/join" search={{ role: "artist" }} className="btn btn-artist">{t.home.openRoom}</Link>
               <Link to="/example-room" className="link">{t.preview.seeExample}</Link>
             </div>
           </HowCard>
           <HowCard title={t.home.forCollectors} steps={t.home.collectorSteps}>
-            <Link to="/discover" className="btn btn-primary">{t.home.findArt}</Link>
+            <Link to="/discover" className="btn btn-collector">{t.home.findArt}</Link>
           </HowCard>
         </div>
       </section>
@@ -100,7 +100,7 @@ function HowCard({ title, steps, children }: { title: string; steps: string[]; c
     <div className="flex flex-col rounded-2xl border border-line bg-card p-6">
       <h3 className="text-xl">{title}</h3>
       <ol className="mt-4 flex-1 space-y-3">
-        {steps.map((s, i) => <li key={s} className="flex gap-3"><span className="font-display text-deep-tomato">{i + 1}</span><span>{s}</span></li>)}
+        {steps.map((s, i) => <li key={s} className="flex gap-3"><span className="font-display text-deep-pink">{i + 1}</span><span>{s}</span></li>)}
       </ol>
       <div className="mt-6">{children}</div>
     </div>

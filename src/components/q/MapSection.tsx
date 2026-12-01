@@ -19,7 +19,7 @@ export function MapSection({ venue, address, city, className }: { venue?: string
       />
       <div className="flex flex-wrap items-center justify-between gap-3 p-4">
         <div className="flex min-w-0 items-start gap-2">
-          <MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-deep-tomato" />
+          <MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-deep-pink" />
           <div className="min-w-0"><p className="label text-stone">{c.title}</p><p className="mt-0.5">{place}</p></div>
         </div>
         <a href={mapsSearchUrl(place)} target="_blank" rel="noreferrer" className="btn btn-ghost !px-4 !py-2 text-sm">{c.open}</a>

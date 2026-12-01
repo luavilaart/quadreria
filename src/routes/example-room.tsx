@@ -68,7 +68,7 @@ function ExampleRoom() {
           <ol className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2">
             {p.exampleSections.map(([title, body], i) => (
               <li key={title} className="flex gap-3">
-                <span className="font-display w-6 shrink-0 text-lg text-deep-tomato">{i + 1}</span>
+                <span className="font-display w-6 shrink-0 text-lg text-deep-pink">{i + 1}</span>
                 <div>
                   <h2 className="text-lg">{title}</h2>
                   <p className="mt-1 text-stone">{body}</p>
@@ -78,7 +78,7 @@ function ExampleRoom() {
           </ol>
           <div className="mt-10 flex flex-wrap gap-3">
             {a && <Link to="/a/$handle" params={{ handle: a.handle }} className="btn btn-ghost">{p.walkIn(a.name.split(" ")[0] ?? a.name)}</Link>}
-            <Link to="/join" search={{ role: "artist" }} className="btn btn-primary">{p.openYourRoom}<ArrowRight aria-hidden className="size-5" /></Link>
+            <Link to="/join" search={{ role: "artist" }} className="btn btn-artist">{p.openYourRoom}<ArrowRight aria-hidden className="size-5" /></Link>
           </div>
         </div>
         {preview && (

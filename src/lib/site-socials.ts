@@ -9,9 +9,9 @@ export type SiteSocial = {
 };
 
 export const siteSocials: SiteSocial[] = [
-  { id: "instagram", label: "Instagram", url: null },
-  { id: "tiktok", label: "TikTok", url: null },
-  { id: "linkedin", label: "LinkedIn", url: null },
+  { id: "instagram", label: "Instagram", url: "https://www.instagram.com/quadreria.art/" },
+  { id: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@quadreria.art" },
+  { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/company/quadreria-art/" },
   { id: "facebook", label: "Facebook", url: null },
   { id: "whatsapp", label: "WhatsApp", url: null },
 ];

@@ -33,7 +33,7 @@ const token = (name: string) => {
 
 describe("Brand palette: tomato + hot pink", () => {
   it("keeps text readable (WCAG AA, 4.5:1)", () => {
-    expect(contrast(token("ink"), token("pink"))).toBeGreaterThanOrEqual(4.5); // ink text on pink buttons and badges
+    expect(contrast(token("wall"), token("pink-strong"))).toBeGreaterThanOrEqual(4.5); // cream text on pink buttons, badges, invites
     expect(contrast(token("deep-pink"), token("wall"))).toBeGreaterThanOrEqual(4.5); // pink links and labels on the wall
     expect(contrast(token("deep-pink"), token("paper"))).toBeGreaterThanOrEqual(4.5); // pink on cards
     expect(contrast(token("wall"), token("deep-pink"))).toBeGreaterThanOrEqual(4.5); // pink button hover
@@ -50,9 +50,9 @@ describe("Brand palette: tomato + hot pink", () => {
     expect(css).toContain("--collector: var(--tomato);");
   });
 
-  it("offers hot pink as an invite background with ink text", () => {
+  it("offers pink as an invite background with cream text", () => {
     expect(inviteTheme({ background: "pink" }, "sage", "pro").background).toBe("pink");
-    expect(themeColors("pink")).toEqual({ background: "var(--pink)", color: "var(--ink)" });
+    expect(themeColors("pink")).toEqual({ background: "var(--pink-strong)", color: "var(--wall)" });
   });
 
   it("never puts the logo dot on its own color", () => {

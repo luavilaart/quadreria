@@ -78,7 +78,7 @@ export function Toggle({ checked, onChange, label, disabled }: { checked: boolea
 
 export function ProBadge() {
   const c = useStudioCopy();
-  return <span className="label inline-flex items-center gap-1 rounded-full bg-pink px-2.5 py-1 text-ink"><Sparkles aria-hidden className="size-3" />{c.pro.badge}</span>;
+  return <span className="label inline-flex items-center gap-1 rounded-full bg-pink-strong px-2.5 py-1 text-wall"><Sparkles aria-hidden className="size-3" />{c.pro.badge}</span>;
 }
 
 /** A Pro perk shown but locked: what it does, and that Pro is coming. */

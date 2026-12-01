@@ -14,7 +14,8 @@ Each side of the marketplace also has its own color:
 | `deep-tomato` | #C14720 | Button hover (with cream text), delete and error messages |
 | `pink` | #F942B2 (neon, near Pantone 806 C) | The artist side, plus accent fills: hearts, media progress, Pro badge, `btn-accent` |
 | `deep-pink` | #C10F82 | Accent text on the wall or cards: links, active nav, kickers, icons, numbers |
-| `pink-soft` | #FFDDEC | Menu hover, `chip-pink` |
+| `pink-strong` | #D5128D | Any pink surface with words on it: artist buttons, step numbers, Pro badge, pink invites. Always cream letters (4.5:1) |
+| `pink-soft` | #FFDDEC | Menu hover, `chip-pink` (pale, so ink letters) |
 | `sun` | #F2B036 | Utility only: draft status, logo dot on tomato, one confetti color. Not a brand color; always with ink text and a word, never as text or thin lines on cream (1.8:1) |
 
 ## Neon pink on screen and in print
@@ -25,7 +26,8 @@ Each side of the marketplace also has its own color:
 
 ## Readability rules (WCAG AA)
 
-- On `pink` and `tomato`, write in **ink**. Ink on pink is 5.4:1.
+- **Pink background, cream letters.** Anything pink that carries words uses `pink-strong` (#D5128D) with cream, 4.5:1. The brighter neon `pink` only has 3.0:1 with cream, so keep it for shapes with no words: hearts, progress bars, the logo dot, confetti. Logo blocks and icons may use neon with cream because the letters are large.
+- On `tomato`, write in **ink** (4.9:1).
 - On the wall or a card, pink text must be **`deep-pink`** (5.3:1). Plain `pink` is 3.0:1, so use it only for shapes and fills, never for small text.
 - On hover, `deep-tomato` and `deep-pink` buttons switch the text to cream (wall).
 - Keep warnings and delete buttons in `deep-tomato`, so pink always means "look here", never "careful".
@@ -41,11 +43,11 @@ The letters are outlined, so the files look right anywhere, even without the Fra
 | `wordmark-pink.svg` | Pink-dot variant on light backgrounds: footer, social posts, pride and event campaigns |
 | `wordmark-cream-pink.svg` | On dark photos and video (cream letters, pink dot) |
 | `wordmark-on-tomato.svg` | Tomato block, sun dot: collector-side promos, stickers, merch |
-| `wordmark-on-pink.svg` | Neon pink block, cream dot: artist-side promos, open calls, event posters |
+| `wordmark-on-pink.svg` | Neon pink block, cream letters, ink dot: artist-side promos, open calls, event posters |
 | `wordmark-on-ink.svg` | Ink block, pink dot: night mode, dark merch |
 | `icon-tomato.svg` | Main app icon and favicon (`public/favicon.svg`) |
 | `icon-duo.svg` | Tomato icon with a pink square: profile pictures where you want both colors |
-| `icon-pink.svg` | Neon pink icon: artist campaigns, highlights covers |
+| `icon-pink.svg` | Neon pink icon with a cream q: artist campaigns, highlights covers |
 | `icon-ink-pink.svg` | Dark icon with a pink q: dark mode and highlights covers |
 
 In code, `<Wordmark dot="pink" />` switches the dot. `dotFor(background)` in `src/lib/brand.ts` picks a dot that stays visible on a colored background.

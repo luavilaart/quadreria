@@ -49,7 +49,7 @@ export function inviteTheme(raw: unknown, tone: RoomColor, plan: ArtistPlan): In
 /** Background and text colors for a theme, using the site's CSS variables. */
 export function themeColors(bg: InviteBackground): { background: string; color: string } {
   if (bg === "tomato") return { background: "var(--tomato)", color: "var(--ink)" };
-  if (bg === "pink") return { background: "var(--pink)", color: "var(--ink)" };
+  if (bg === "pink") return { background: "var(--pink-strong)", color: "var(--wall)" };
   if (bg === "sun") return { background: "var(--sun)", color: "var(--ink)" };
   return { background: `var(--room-${bg})`, color: bg === "ink" ? "var(--wall)" : "var(--ink)" };
 }

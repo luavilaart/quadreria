@@ -58,7 +58,7 @@ function HowItWorks() {
       id: "artists",
       copy: h.artists,
       role: "artist" as const,
-      tone: "bg-artist text-ink",
+      tone: "bg-pink-strong text-wall",
       kicker: "text-artist-deep",
       cta: "btn-artist",
     },

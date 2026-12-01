@@ -4,13 +4,13 @@ import type { WordmarkDot } from "@/lib/brand";
 const dotClass: Record<WordmarkDot, string> = {
   tomato: "bg-tomato",
   pink: "bg-pink",
-  sun: "bg-sun",
+  "pink-edged": "bg-pink shadow-[0_0_0_0.02em_var(--wall)]",
   ink: "bg-ink",
 };
 
 /**
  * "quadreria" with the i-dot replaced by a tilted square.
- * dot picks the square's color (tomato by default). onTomato is kept as a shortcut for dot="sun".
+ * dot picks the square's color (tomato by default). onTomato is a shortcut for dot="pink-edged".
  */
 export function Wordmark({
   className,
@@ -21,7 +21,7 @@ export function Wordmark({
   dot?: WordmarkDot;
   onTomato?: boolean;
 }) {
-  const color = dot ?? (onTomato ? "sun" : "tomato");
+  const color = dot ?? (onTomato ? "pink-edged" : "tomato");
   return (
     <span
       className={cn("font-display inline-block leading-none lowercase", className)}

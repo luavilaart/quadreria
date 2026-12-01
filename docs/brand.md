@@ -16,7 +16,7 @@ Each side of the marketplace also has its own color:
 | `deep-pink` | #C10F82 | Accent text on the wall or cards: links, active nav, kickers, icons, numbers |
 | `pink-strong` | #D5128D | Any pink surface with words on it: artist buttons, step numbers, Pro badge, pink invites. Always cream letters (4.5:1) |
 | `pink-soft` | #FFDDEC | Menu hover, `chip-pink` (pale, so ink letters) |
-| `sun` | #F2B036 | Utility only: draft status, logo dot on tomato, one confetti color. Not a brand color; always with ink text and a word, never as text or thin lines on cream (1.8:1) |
+| `sun` | #F2B036 | Utility only: draft status and one confetti color. Never in the logo. Not a brand color; always with ink text and a word, never as text or thin lines on cream (1.8:1) |
 
 ## Neon pink on screen and in print
 
@@ -36,6 +36,9 @@ Each side of the marketplace also has its own color:
 
 ## Logo files (`public/brand/`)
 
+The logo has no yellow. The dot is tomato, neon pink or ink.
+
+
 The letters are outlined, so the files look right anywhere, even without the Fraunces font.
 
 | File | When to use it |
@@ -43,7 +46,7 @@ The letters are outlined, so the files look right anywhere, even without the Fra
 | `wordmark-tomato.svg` | The everyday logo on light backgrounds (site header) |
 | `wordmark-pink.svg` | Pink-dot variant on light backgrounds: footer, social posts, pride and event campaigns |
 | `wordmark-cream-pink.svg` | On dark photos and video (cream letters, pink dot) |
-| `wordmark-on-tomato.svg` | Tomato block, sun dot: collector-side promos, stickers, merch |
+| `wordmark-on-tomato.svg` | Tomato block, pink dot with a thin cream edge (so the pink doesn't melt into the tomato): collector-side promos, stickers, merch |
 | `wordmark-on-pink.svg` | Neon pink block, cream letters, ink dot: artist-side promos, open calls, event posters |
 | `wordmark-on-ink.svg` | Ink block, pink dot: night mode, dark merch |
 | `icon-tomato.svg` | Main app icon and favicon (`public/favicon.svg`) |

@@ -56,7 +56,7 @@ describe("Brand palette: tomato + hot pink", () => {
   });
 
   it("never puts the logo dot on its own color", () => {
-    expect(dotFor("tomato")).toBe("pink-edged");
+    expect(dotFor("tomato")).toBe("cream");
     expect(dotFor("pink")).not.toBe("pink");
     expect(dotFor("cream")).toBe("tomato");
   });

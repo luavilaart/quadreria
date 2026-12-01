@@ -36,7 +36,7 @@ Each side of the marketplace also has its own color:
 
 ## Logo files (`public/brand/`)
 
-The logo has no yellow. The dot is tomato, neon pink or ink.
+The logo has no yellow. The dot is tomato, neon pink, cream or ink.
 
 
 The letters are outlined, so the files look right anywhere, even without the Fraunces font.
@@ -46,7 +46,7 @@ The letters are outlined, so the files look right anywhere, even without the Fra
 | `wordmark-tomato.svg` | The everyday logo on light backgrounds (site header) |
 | `wordmark-pink.svg` | Pink-dot variant on light backgrounds: footer, social posts, pride and event campaigns |
 | `wordmark-cream-pink.svg` | On dark photos and video (cream letters, pink dot) |
-| `wordmark-on-tomato.svg` | Tomato block, pink dot with a thin cream edge (so the pink doesn't melt into the tomato): collector-side promos, stickers, merch |
+| `wordmark-on-tomato.svg` | Tomato block, ink letters, cream dot: collector-side promos, stickers, merch |
 | `wordmark-on-pink.svg` | Neon pink block, cream letters, ink dot: artist-side promos, open calls, event posters |
 | `wordmark-on-ink.svg` | Ink block, pink dot: night mode, dark merch |
 | `icon-tomato.svg` | Main app icon and favicon (`public/favicon.svg`) |

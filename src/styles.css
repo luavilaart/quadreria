@@ -95,15 +95,15 @@
   --sun: oklch(0.8 0.15 78);
   --deep-tomato: oklch(0.56 0.165 37);
   /*
-   * Hot pink: the second brand color. Tomato stays primary (main buttons, the logo dot);
-   * pink is the accent (links, active nav, icons, numbers, hearts, badges, progress).
-   * Contrast, checked against WCAG 2.x:
-   *   ink on --pink 5.2:1 (AA text) · --deep-pink on wall 5.3:1, on paper 5.6:1 (AA text)
-   *   --pink on wall 3.1:1, so use it for fills and shapes, never for small text on the wall.
+   * Neon pink (close to Pantone 806 C): the second brand color. Tomato stays primary
+   * (main buttons, the logo dot); pink is the accent (links, active nav, icons, numbers,
+   * hearts, badges, progress). Contrast, checked against WCAG 2.x in brand-palette.test.ts:
+   *   ink on --pink 5.4:1 (AA text) · --deep-pink on wall 5.3:1, on paper 5.6:1 (AA text)
+   *   --pink on wall 3.0:1, so use it for fills and shapes, never for small text on the wall.
    */
-  --pink: oklch(0.67 0.235 356);      /* #FB3D9A */
-  --deep-pink: oklch(0.54 0.21 357);  /* #C41670 */
-  --pink-soft: oklch(0.93 0.04 355);  /* #FFDDE9 */
+  --pink: oklch(0.68 0.24 348);       /* #F942B2, sRGB stand-in for Pantone 806 C */
+  --deep-pink: oklch(0.54 0.22 349);  /* #C10F82 */
+  --pink-soft: oklch(0.93 0.042 350); /* #FFDDEC */
   --stone: oklch(0.5 0.017 65);
   --line: oklch(0.9 0.02 75);
   --paper: oklch(0.993 0.006 80);
@@ -138,6 +138,11 @@
   --chart-1: var(--tomato); --chart-2: var(--pink); --chart-3: var(--sun); --chart-4: var(--room-sage); --chart-5: var(--room-sky);
   --sidebar: var(--paper); --sidebar-foreground: var(--ink); --sidebar-primary: var(--tomato); --sidebar-primary-foreground: var(--ink);
   --sidebar-accent: var(--muted); --sidebar-accent-foreground: var(--ink); --sidebar-border: var(--line); --sidebar-ring: var(--deep-tomato);
+}
+
+/* Wide-gamut screens (most phones and Macs) can show a pink closer to the real neon ink. */
+@media (color-gamut: p3) {
+  :root { --pink: oklch(0.69 0.29 348); }
 }
 
 .room-cream { --room: var(--room-cream); --room-fg: var(--ink); }

@@ -6,15 +6,21 @@ quadreria has two brand colors. **Tomato is the main color** and **hot pink is t
 | --- | --- | --- |
 | `tomato` | #E55C32 | Main buttons (`btn-primary`), the artist side, the logo dot |
 | `deep-tomato` | #C14720 | Button hover (with cream text), delete and error messages |
-| `pink` | #FB3D9A | Accent fills: hearts, progress bars, Pro badge, collector step numbers, `btn-accent` |
-| `deep-pink` | #C41670 | Accent text on the wall or cards: links, active nav, kickers, icons, numbers |
-| `pink-soft` | #FFDDE9 | Menu hover, `chip-pink` |
+| `pink` | #F942B2 (neon, near Pantone 806 C) | Accent fills: hearts, progress bars, Pro badge, collector step numbers, `btn-accent` |
+| `deep-pink` | #C10F82 | Accent text on the wall or cards: links, active nav, kickers, icons, numbers |
+| `pink-soft` | #FFDDEC | Menu hover, `chip-pink` |
 | `sun` | #F2B036 | Draft status, logo dot on tomato |
+
+## Neon pink on screen and in print
+
+- **Print:** ask for **Pantone 806 C** (a fluorescent ink). Neon inks can't be matched in plain CMYK, so for regular 4-color printing use the closest process mix your printer suggests and expect it to look flatter.
+- **Logo files and social:** #FF3EB5, the usual screen value for 806 C.
+- **Website:** #F942B2 on ordinary screens (a hair darker, so pink shapes keep 3:1 on the cream wall), and a brighter wide-gamut pink on phones and Macs that can show it.
 
 ## Readability rules (WCAG AA)
 
-- On `pink` and `tomato`, write in **ink**. Ink on pink is 5.2:1.
-- On the wall or a card, pink text must be **`deep-pink`** (5.3:1). Plain `pink` is 3.1:1, so use it only for shapes and fills, never for small text.
+- On `pink` and `tomato`, write in **ink**. Ink on pink is 5.4:1.
+- On the wall or a card, pink text must be **`deep-pink`** (5.3:1). Plain `pink` is 3.0:1, so use it only for shapes and fills, never for small text.
 - On hover, `deep-tomato` and `deep-pink` buttons switch the text to cream (wall).
 - Keep warnings and delete buttons in `deep-tomato`, so pink always means "look here", never "careful".
 - `src/test/brand-palette.test.ts` checks these numbers.

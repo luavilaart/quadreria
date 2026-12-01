@@ -18,20 +18,37 @@ import { Route as EventsRouteImport } from './routes/events'
 import { Route as ExampleRoomRouteImport } from './routes/example-room'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as JoinRouteImport } from './routes/join'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedMyTicketsRouteImport } from './routes/_authenticated/my-tickets'
 import { Route as AuthenticatedStudioRouteImport } from './routes/_authenticated/studio'
 import { Route as AHandleRouteImport } from './routes/a.$handle'
 import { Route as AdminTaxonomyRouteImport } from './routes/admin.taxonomy'
+import { Route as EsIndexRouteImport } from './routes/es.index'
+import { Route as EsComoFuncionaRouteImport } from './routes/es.como-funciona'
+import { Route as EsDescubrirRouteImport } from './routes/es.descubrir'
+import { Route as EsEventosRouteImport } from './routes/es.eventos'
+import { Route as EsNosotrosRouteImport } from './routes/es.nosotros'
+import { Route as EsPrivacidadRouteImport } from './routes/es.privacidad'
+import { Route as EsReembolsosRouteImport } from './routes/es.reembolsos'
+import { Route as EsSalaEjemploRouteImport } from './routes/es.sala-ejemplo'
+import { Route as EsTerminosRouteImport } from './routes/es.terminos'
+import { Route as EsUnirseRouteImport } from './routes/es.unirse'
 import { Route as InviteIdRouteImport } from './routes/invite.$id'
 import { Route as MediumsMediumRouteImport } from './routes/mediums.$medium'
 import { Route as VerifyIdRouteImport } from './routes/verify.$id'
+import { Route as EsAHandleRouteImport } from './routes/es.a.$handle'
 import { Route as EsMediosMediumRouteImport } from './routes/es.medios.$medium'
 import { Route as EsVerificarIdRouteImport } from './routes/es.verificar.$id'
 import { Route as MediumsMediumSpecialtyRouteImport } from './routes/mediums.$medium_.$specialty'
 import { Route as AHandleEIdRouteImport } from './routes/a.$handle_.e.$id'
 import { Route as AHandlePIdRouteImport } from './routes/a.$handle_.p.$id'
 import { Route as EsMediosMediumSpecialtyRouteImport } from './routes/es.medios.$medium_.$specialty'
+import { Route as EsAHandleEIdRouteImport } from './routes/es.a.$handle_.e.$id'
+import { Route as EsAHandlePIdRouteImport } from './routes/es.a.$handle_.p.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -77,9 +94,29 @@ const JoinRoute = JoinRouteImport.update({
   path: '/join',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundsRoute = RefundsRouteImport.update({
+  id: '/refunds',
+  path: '/refunds',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedMyTicketsRoute = AuthenticatedMyTicketsRouteImport.update({
@@ -102,6 +139,56 @@ const AdminTaxonomyRoute = AdminTaxonomyRouteImport.update({
   path: '/admin/taxonomy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsIndexRoute = EsIndexRouteImport.update({
+  id: '/es/',
+  path: '/es/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsComoFuncionaRoute = EsComoFuncionaRouteImport.update({
+  id: '/es/como-funciona',
+  path: '/es/como-funciona',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsDescubrirRoute = EsDescubrirRouteImport.update({
+  id: '/es/descubrir',
+  path: '/es/descubrir',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsEventosRoute = EsEventosRouteImport.update({
+  id: '/es/eventos',
+  path: '/es/eventos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsNosotrosRoute = EsNosotrosRouteImport.update({
+  id: '/es/nosotros',
+  path: '/es/nosotros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsPrivacidadRoute = EsPrivacidadRouteImport.update({
+  id: '/es/privacidad',
+  path: '/es/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsReembolsosRoute = EsReembolsosRouteImport.update({
+  id: '/es/reembolsos',
+  path: '/es/reembolsos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsSalaEjemploRoute = EsSalaEjemploRouteImport.update({
+  id: '/es/sala-ejemplo',
+  path: '/es/sala-ejemplo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsTerminosRoute = EsTerminosRouteImport.update({
+  id: '/es/terminos',
+  path: '/es/terminos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsUnirseRoute = EsUnirseRouteImport.update({
+  id: '/es/unirse',
+  path: '/es/unirse',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InviteIdRoute = InviteIdRouteImport.update({
   id: '/invite/$id',
   path: '/invite/$id',
@@ -115,6 +202,11 @@ const MediumsMediumRoute = MediumsMediumRouteImport.update({
 const VerifyIdRoute = VerifyIdRouteImport.update({
   id: '/verify/$id',
   path: '/verify/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsAHandleRoute = EsAHandleRouteImport.update({
+  id: '/es/a/$handle',
+  path: '/es/a/$handle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EsMediosMediumRoute = EsMediosMediumRouteImport.update({
@@ -147,6 +239,16 @@ const EsMediosMediumSpecialtyRoute = EsMediosMediumSpecialtyRouteImport.update({
   path: '/es/medios/$medium/$specialty',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EsAHandleEIdRoute = EsAHandleEIdRouteImport.update({
+  id: '/es/a/$handle_/e/$id',
+  path: '/es/a/$handle/e/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsAHandlePIdRoute = EsAHandlePIdRouteImport.update({
+  id: '/es/a/$handle_/p/$id',
+  path: '/es/a/$handle/p/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -157,20 +259,37 @@ export interface FileRoutesByFullPath {
   '/example-room': typeof ExampleRoomRoute
   '/how-it-works': typeof HowItWorksRoute
   '/join': typeof JoinRoute
+  '/privacy': typeof PrivacyRoute
+  '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/my-tickets': typeof AuthenticatedMyTicketsRoute
   '/studio': typeof AuthenticatedStudioRoute
   '/a/$handle': typeof AHandleRoute
   '/admin/taxonomy': typeof AdminTaxonomyRoute
+  '/es/como-funciona': typeof EsComoFuncionaRoute
+  '/es/descubrir': typeof EsDescubrirRoute
+  '/es/eventos': typeof EsEventosRoute
+  '/es/nosotros': typeof EsNosotrosRoute
+  '/es/privacidad': typeof EsPrivacidadRoute
+  '/es/reembolsos': typeof EsReembolsosRoute
+  '/es/sala-ejemplo': typeof EsSalaEjemploRoute
+  '/es/terminos': typeof EsTerminosRoute
+  '/es/unirse': typeof EsUnirseRoute
   '/invite/$id': typeof InviteIdRoute
   '/mediums/$medium': typeof MediumsMediumRoute
   '/verify/$id': typeof VerifyIdRoute
+  '/es/': typeof EsIndexRoute
+  '/es/a/$handle': typeof EsAHandleRoute
   '/es/medios/$medium': typeof EsMediosMediumRoute
   '/es/verificar/$id': typeof EsVerificarIdRoute
   '/mediums/$medium/$specialty': typeof MediumsMediumSpecialtyRoute
   '/a/$handle/e/$id': typeof AHandleEIdRoute
   '/a/$handle/p/$id': typeof AHandlePIdRoute
   '/es/medios/$medium/$specialty': typeof EsMediosMediumSpecialtyRoute
+  '/es/a/$handle/e/$id': typeof EsAHandleEIdRoute
+  '/es/a/$handle/p/$id': typeof EsAHandlePIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -181,20 +300,37 @@ export interface FileRoutesByTo {
   '/example-room': typeof ExampleRoomRoute
   '/how-it-works': typeof HowItWorksRoute
   '/join': typeof JoinRoute
+  '/privacy': typeof PrivacyRoute
+  '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/my-tickets': typeof AuthenticatedMyTicketsRoute
   '/studio': typeof AuthenticatedStudioRoute
   '/a/$handle': typeof AHandleRoute
   '/admin/taxonomy': typeof AdminTaxonomyRoute
+  '/es/como-funciona': typeof EsComoFuncionaRoute
+  '/es/descubrir': typeof EsDescubrirRoute
+  '/es/eventos': typeof EsEventosRoute
+  '/es/nosotros': typeof EsNosotrosRoute
+  '/es/privacidad': typeof EsPrivacidadRoute
+  '/es/reembolsos': typeof EsReembolsosRoute
+  '/es/sala-ejemplo': typeof EsSalaEjemploRoute
+  '/es/terminos': typeof EsTerminosRoute
+  '/es/unirse': typeof EsUnirseRoute
   '/invite/$id': typeof InviteIdRoute
   '/mediums/$medium': typeof MediumsMediumRoute
   '/verify/$id': typeof VerifyIdRoute
+  '/es': typeof EsIndexRoute
+  '/es/a/$handle': typeof EsAHandleRoute
   '/es/medios/$medium': typeof EsMediosMediumRoute
   '/es/verificar/$id': typeof EsVerificarIdRoute
   '/mediums/$medium/$specialty': typeof MediumsMediumSpecialtyRoute
   '/a/$handle/e/$id': typeof AHandleEIdRoute
   '/a/$handle/p/$id': typeof AHandlePIdRoute
   '/es/medios/$medium/$specialty': typeof EsMediosMediumSpecialtyRoute
+  '/es/a/$handle/e/$id': typeof EsAHandleEIdRoute
+  '/es/a/$handle/p/$id': typeof EsAHandlePIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -207,20 +343,37 @@ export interface FileRoutesById {
   '/example-room': typeof ExampleRoomRoute
   '/how-it-works': typeof HowItWorksRoute
   '/join': typeof JoinRoute
+  '/privacy': typeof PrivacyRoute
+  '/refunds': typeof RefundsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terms': typeof TermsRoute
   '/_authenticated/my-tickets': typeof AuthenticatedMyTicketsRoute
   '/_authenticated/studio': typeof AuthenticatedStudioRoute
   '/a/$handle': typeof AHandleRoute
   '/admin/taxonomy': typeof AdminTaxonomyRoute
+  '/es/como-funciona': typeof EsComoFuncionaRoute
+  '/es/descubrir': typeof EsDescubrirRoute
+  '/es/eventos': typeof EsEventosRoute
+  '/es/nosotros': typeof EsNosotrosRoute
+  '/es/privacidad': typeof EsPrivacidadRoute
+  '/es/reembolsos': typeof EsReembolsosRoute
+  '/es/sala-ejemplo': typeof EsSalaEjemploRoute
+  '/es/terminos': typeof EsTerminosRoute
+  '/es/unirse': typeof EsUnirseRoute
   '/invite/$id': typeof InviteIdRoute
   '/mediums/$medium': typeof MediumsMediumRoute
   '/verify/$id': typeof VerifyIdRoute
+  '/es/': typeof EsIndexRoute
+  '/es/a/$handle': typeof EsAHandleRoute
   '/es/medios/$medium': typeof EsMediosMediumRoute
   '/es/verificar/$id': typeof EsVerificarIdRoute
   '/mediums/$medium_/$specialty': typeof MediumsMediumSpecialtyRoute
   '/a/$handle_/e/$id': typeof AHandleEIdRoute
   '/a/$handle_/p/$id': typeof AHandlePIdRoute
   '/es/medios/$medium_/$specialty': typeof EsMediosMediumSpecialtyRoute
+  '/es/a/$handle_/e/$id': typeof EsAHandleEIdRoute
+  '/es/a/$handle_/p/$id': typeof EsAHandlePIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -233,20 +386,37 @@ export interface FileRouteTypes {
     | '/example-room'
     | '/how-it-works'
     | '/join'
+    | '/privacy'
+    | '/refunds'
     | '/reset-password'
+    | '/sitemap.xml'
+    | '/terms'
     | '/my-tickets'
     | '/studio'
     | '/a/$handle'
     | '/admin/taxonomy'
+    | '/es/como-funciona'
+    | '/es/descubrir'
+    | '/es/eventos'
+    | '/es/nosotros'
+    | '/es/privacidad'
+    | '/es/reembolsos'
+    | '/es/sala-ejemplo'
+    | '/es/terminos'
+    | '/es/unirse'
     | '/invite/$id'
     | '/mediums/$medium'
     | '/verify/$id'
+    | '/es/'
+    | '/es/a/$handle'
     | '/es/medios/$medium'
     | '/es/verificar/$id'
     | '/mediums/$medium/$specialty'
     | '/a/$handle/e/$id'
     | '/a/$handle/p/$id'
     | '/es/medios/$medium/$specialty'
+    | '/es/a/$handle/e/$id'
+    | '/es/a/$handle/p/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -257,20 +427,37 @@ export interface FileRouteTypes {
     | '/example-room'
     | '/how-it-works'
     | '/join'
+    | '/privacy'
+    | '/refunds'
     | '/reset-password'
+    | '/sitemap.xml'
+    | '/terms'
     | '/my-tickets'
     | '/studio'
     | '/a/$handle'
     | '/admin/taxonomy'
+    | '/es/como-funciona'
+    | '/es/descubrir'
+    | '/es/eventos'
+    | '/es/nosotros'
+    | '/es/privacidad'
+    | '/es/reembolsos'
+    | '/es/sala-ejemplo'
+    | '/es/terminos'
+    | '/es/unirse'
     | '/invite/$id'
     | '/mediums/$medium'
     | '/verify/$id'
+    | '/es'
+    | '/es/a/$handle'
     | '/es/medios/$medium'
     | '/es/verificar/$id'
     | '/mediums/$medium/$specialty'
     | '/a/$handle/e/$id'
     | '/a/$handle/p/$id'
     | '/es/medios/$medium/$specialty'
+    | '/es/a/$handle/e/$id'
+    | '/es/a/$handle/p/$id'
   id:
     | '__root__'
     | '/'
@@ -282,20 +469,37 @@ export interface FileRouteTypes {
     | '/example-room'
     | '/how-it-works'
     | '/join'
+    | '/privacy'
+    | '/refunds'
     | '/reset-password'
+    | '/sitemap.xml'
+    | '/terms'
     | '/_authenticated/my-tickets'
     | '/_authenticated/studio'
     | '/a/$handle'
     | '/admin/taxonomy'
+    | '/es/como-funciona'
+    | '/es/descubrir'
+    | '/es/eventos'
+    | '/es/nosotros'
+    | '/es/privacidad'
+    | '/es/reembolsos'
+    | '/es/sala-ejemplo'
+    | '/es/terminos'
+    | '/es/unirse'
     | '/invite/$id'
     | '/mediums/$medium'
     | '/verify/$id'
+    | '/es/'
+    | '/es/a/$handle'
     | '/es/medios/$medium'
     | '/es/verificar/$id'
     | '/mediums/$medium_/$specialty'
     | '/a/$handle_/e/$id'
     | '/a/$handle_/p/$id'
     | '/es/medios/$medium_/$specialty'
+    | '/es/a/$handle_/e/$id'
+    | '/es/a/$handle_/p/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -308,18 +512,35 @@ export interface RootRouteChildren {
   ExampleRoomRoute: typeof ExampleRoomRoute
   HowItWorksRoute: typeof HowItWorksRoute
   JoinRoute: typeof JoinRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RefundsRoute: typeof RefundsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TermsRoute: typeof TermsRoute
   AHandleRoute: typeof AHandleRoute
   AdminTaxonomyRoute: typeof AdminTaxonomyRoute
+  EsComoFuncionaRoute: typeof EsComoFuncionaRoute
+  EsDescubrirRoute: typeof EsDescubrirRoute
+  EsEventosRoute: typeof EsEventosRoute
+  EsNosotrosRoute: typeof EsNosotrosRoute
+  EsPrivacidadRoute: typeof EsPrivacidadRoute
+  EsReembolsosRoute: typeof EsReembolsosRoute
+  EsSalaEjemploRoute: typeof EsSalaEjemploRoute
+  EsTerminosRoute: typeof EsTerminosRoute
+  EsUnirseRoute: typeof EsUnirseRoute
   InviteIdRoute: typeof InviteIdRoute
   MediumsMediumRoute: typeof MediumsMediumRoute
   VerifyIdRoute: typeof VerifyIdRoute
+  EsIndexRoute: typeof EsIndexRoute
+  EsAHandleRoute: typeof EsAHandleRoute
   EsMediosMediumRoute: typeof EsMediosMediumRoute
   EsVerificarIdRoute: typeof EsVerificarIdRoute
   MediumsMediumSpecialtyRoute: typeof MediumsMediumSpecialtyRoute
   AHandleEIdRoute: typeof AHandleEIdRoute
   AHandlePIdRoute: typeof AHandlePIdRoute
   EsMediosMediumSpecialtyRoute: typeof EsMediosMediumSpecialtyRoute
+  EsAHandleEIdRoute: typeof EsAHandleEIdRoute
+  EsAHandlePIdRoute: typeof EsAHandlePIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -387,11 +608,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refunds': {
+      id: '/refunds'
+      path: '/refunds'
+      fullPath: '/refunds'
+      preLoaderRoute: typeof RefundsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/my-tickets': {
@@ -422,6 +671,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminTaxonomyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/es/': {
+      id: '/es/'
+      path: '/es'
+      fullPath: '/es/'
+      preLoaderRoute: typeof EsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/como-funciona': {
+      id: '/es/como-funciona'
+      path: '/es/como-funciona'
+      fullPath: '/es/como-funciona'
+      preLoaderRoute: typeof EsComoFuncionaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/descubrir': {
+      id: '/es/descubrir'
+      path: '/es/descubrir'
+      fullPath: '/es/descubrir'
+      preLoaderRoute: typeof EsDescubrirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/eventos': {
+      id: '/es/eventos'
+      path: '/es/eventos'
+      fullPath: '/es/eventos'
+      preLoaderRoute: typeof EsEventosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/nosotros': {
+      id: '/es/nosotros'
+      path: '/es/nosotros'
+      fullPath: '/es/nosotros'
+      preLoaderRoute: typeof EsNosotrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/privacidad': {
+      id: '/es/privacidad'
+      path: '/es/privacidad'
+      fullPath: '/es/privacidad'
+      preLoaderRoute: typeof EsPrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/reembolsos': {
+      id: '/es/reembolsos'
+      path: '/es/reembolsos'
+      fullPath: '/es/reembolsos'
+      preLoaderRoute: typeof EsReembolsosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/sala-ejemplo': {
+      id: '/es/sala-ejemplo'
+      path: '/es/sala-ejemplo'
+      fullPath: '/es/sala-ejemplo'
+      preLoaderRoute: typeof EsSalaEjemploRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/terminos': {
+      id: '/es/terminos'
+      path: '/es/terminos'
+      fullPath: '/es/terminos'
+      preLoaderRoute: typeof EsTerminosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/unirse': {
+      id: '/es/unirse'
+      path: '/es/unirse'
+      fullPath: '/es/unirse'
+      preLoaderRoute: typeof EsUnirseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/invite/$id': {
       id: '/invite/$id'
       path: '/invite/$id'
@@ -441,6 +760,13 @@ declare module '@tanstack/react-router' {
       path: '/verify/$id'
       fullPath: '/verify/$id'
       preLoaderRoute: typeof VerifyIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/a/$handle': {
+      id: '/es/a/$handle'
+      path: '/es/a/$handle'
+      fullPath: '/es/a/$handle'
+      preLoaderRoute: typeof EsAHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/es/medios/$medium': {
@@ -485,6 +811,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EsMediosMediumSpecialtyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/es/a/$handle_/e/$id': {
+      id: '/es/a/$handle_/e/$id'
+      path: '/es/a/$handle/e/$id'
+      fullPath: '/es/a/$handle/e/$id'
+      preLoaderRoute: typeof EsAHandleEIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es/a/$handle_/p/$id': {
+      id: '/es/a/$handle_/p/$id'
+      path: '/es/a/$handle/p/$id'
+      fullPath: '/es/a/$handle/p/$id'
+      preLoaderRoute: typeof EsAHandlePIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -511,18 +851,35 @@ const rootRouteChildren: RootRouteChildren = {
   ExampleRoomRoute: ExampleRoomRoute,
   HowItWorksRoute: HowItWorksRoute,
   JoinRoute: JoinRoute,
+  PrivacyRoute: PrivacyRoute,
+  RefundsRoute: RefundsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TermsRoute: TermsRoute,
   AHandleRoute: AHandleRoute,
   AdminTaxonomyRoute: AdminTaxonomyRoute,
+  EsComoFuncionaRoute: EsComoFuncionaRoute,
+  EsDescubrirRoute: EsDescubrirRoute,
+  EsEventosRoute: EsEventosRoute,
+  EsNosotrosRoute: EsNosotrosRoute,
+  EsPrivacidadRoute: EsPrivacidadRoute,
+  EsReembolsosRoute: EsReembolsosRoute,
+  EsSalaEjemploRoute: EsSalaEjemploRoute,
+  EsTerminosRoute: EsTerminosRoute,
+  EsUnirseRoute: EsUnirseRoute,
   InviteIdRoute: InviteIdRoute,
   MediumsMediumRoute: MediumsMediumRoute,
   VerifyIdRoute: VerifyIdRoute,
+  EsIndexRoute: EsIndexRoute,
+  EsAHandleRoute: EsAHandleRoute,
   EsMediosMediumRoute: EsMediosMediumRoute,
   EsVerificarIdRoute: EsVerificarIdRoute,
   MediumsMediumSpecialtyRoute: MediumsMediumSpecialtyRoute,
   AHandleEIdRoute: AHandleEIdRoute,
   AHandlePIdRoute: AHandlePIdRoute,
   EsMediosMediumSpecialtyRoute: EsMediosMediumSpecialtyRoute,
+  EsAHandleEIdRoute: EsAHandleEIdRoute,
+  EsAHandlePIdRoute: EsAHandlePIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

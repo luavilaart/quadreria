@@ -223,7 +223,7 @@ export const es: Copy = {
     medium: "Técnica",
     ships: "Se envía desde",
     shipping:
-      "Empacado por el artista y enviado en 5 días. El envío se calcula al pagar.",
+      "Empacado y enviado por el artista. Preguntale por el envío hasta donde estás.",
   },
   service: {
     consult: (price: string) => `Reservá una consulta de ${price}`,
@@ -243,7 +243,7 @@ export const es: Copy = {
     where: "Dónde",
     price: "Precio",
     spotsLabel: "Cupos",
-    onlineWhere: "En línea — el enlace llega con tu entrada",
+    onlineWhere: "En línea. Te enviamos el enlace con tu entrada.",
     fullOf: (capacity: number) => `Lleno (${capacity} personas)`,
     left: (spots: number, capacity: number) => `Quedan ${spots} de ${capacity}`,
     refund: [

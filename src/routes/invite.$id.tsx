@@ -45,6 +45,7 @@ async function loadInvite(id: string) {
 
 /** Public invite page for an event (Partiful-style): flyer, details and RSVP. Free uses the wall color; Pro can theme it. */
 export const Route = createFileRoute("/invite/$id")({
+  staticData: { sitemap: false },
   loader: async ({ params }) => {
     const data = await loadInvite(params.id);
     if (!data) throw notFound();
@@ -54,10 +55,10 @@ export const Route = createFileRoute("/invite/$id")({
     const c = studioCopy[langOf(match.context)].invite;
     if (!d)
       return {
-        meta: [{ title: `${c.notFound} — quadreria` }, { name: "robots", content: "noindex" }],
+        meta: [{ title: `${c.notFound} · quadreria` }, { name: "robots", content: "noindex" }],
       };
     const meta = [
-      { title: `${d.event.title} — quadreria` },
+      { title: `${d.event.title} · quadreria` },
       { name: "description", content: d.event.blurb.slice(0, 160) },
       { property: "og:title", content: d.event.title },
       { property: "og:description", content: d.event.blurb.slice(0, 160) },
@@ -69,9 +70,7 @@ export const Route = createFileRoute("/invite/$id")({
             { name: "twitter:image", content: d.event.cover_image },
           ]
         : []),
-      ...(d.event.visibility === "unlisted" || d.event.status !== "published"
-        ? [{ name: "robots", content: "noindex" }]
-        : []),
+      { name: "robots", content: "noindex" },
     ];
     return { meta };
   },

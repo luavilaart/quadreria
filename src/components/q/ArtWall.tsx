@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { galleryQuery } from "@/lib/gallery";
+import { useTaxonomy } from "./TaxonomyProvider";
 import { Art } from "./Art";
 
 const tilts = ["-1.2deg", "0.8deg", "-0.6deg", "1.1deg"];
@@ -10,6 +11,7 @@ const tilts = ["-1.2deg", "0.8deg", "-0.6deg", "1.1deg"];
  * artists), hung in uneven columns like a salon wall. Never cropped.
  */
 export function ArtWall({ max = 12 }: { max?: number }) {
+  const { lang } = useTaxonomy();
   const { data } = useSuspenseQuery(galleryQuery);
   const shown = data.pieces.filter((p) => p.media_type === "image" && p.status !== "hidden" && p.status !== "draft");
   const perArtist = data.artists.length >= max / 2 ? 1 : 2;
@@ -20,7 +22,7 @@ export function ArtWall({ max = 12 }: { max?: number }) {
       {picks.map((p, i) => (
         <Link
           key={p.id}
-          to="/a/$handle/p/$id"
+          to={lang === "es" ? "/es/a/$handle/p/$id" : "/a/$handle/p/$id"}
           params={{ handle: p.artist, id: p.id }}
           aria-label={`${p.title} · ${p.artistName}`}
           style={{ ["--tilt" as string]: tilts[i % tilts.length] }}

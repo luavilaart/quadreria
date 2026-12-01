@@ -23,10 +23,9 @@ describe("How it works copy", () => {
     expect(howCopy.es.protection.points.length).toBe(howCopy.en.protection.points.length);
   });
 
-  it("never says gig and never states a fee percentage", () => {
+  it("never says gig", () => {
     const all = [...strings(howCopy.en), ...strings(howCopy.es)];
     expect(all.filter((s) => /\bgigs?\b/i.test(s))).toEqual([]);
-    expect(all.filter((s) => /\d+\s?%/.test(s))).toEqual([]);
   });
 
   it("flags checkout and payouts as coming soon", () => {

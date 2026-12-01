@@ -1,0 +1,23 @@
+# quadreria
+
+> An online gallery and marketplace where every artist has a room. Buy originals and prints, hire artists for commissions, and get tickets to their classes and openings.
+
+quadreria (https://quadreria.art) launches first in Tegucigalpa and San Pedro Sula, Honduras, before expanding internationally. The site is bilingual in English and Spanish (unprefixed URLs for English, /es/ URLs for Spanish). Joining is free for artists and collectors; quadreria keeps a commission on each sale once online checkout opens: 10% on the Free plan, 8% on the Pro plan, plus payment processing.
+
+## Pages
+
+- [Home](https://quadreria.art/): Featured rooms, services, events and mediums (Spanish: https://quadreria.art/es).
+- [Discover](https://quadreria.art/discover): Browse art, artists, specialties and services in Honduras (Spanish: https://quadreria.art/es/descubrir).
+- [Events](https://quadreria.art/events): Art classes, openings, markets and online sessions hosted by artists (Spanish: https://quadreria.art/es/eventos).
+- [How it works](https://quadreria.art/how-it-works): How artists and collectors use quadreria (Spanish: https://quadreria.art/es/como-funciona).
+- [Fees](https://quadreria.art/how-it-works#fees): Platform fees and pricing details (Spanish: https://quadreria.art/es/como-funciona#fees).
+- [About](https://quadreria.art/about): The story behind quadreria and why we start in Honduras (Spanish: https://quadreria.art/es/nosotros).
+- [Terms of Service](https://quadreria.art/terms): Terms for using quadreria (Spanish: https://quadreria.art/es/terminos).
+- [Privacy Policy](https://quadreria.art/privacy): How quadreria handles personal information (Spanish: https://quadreria.art/es/privacidad).
+- [Refund Policy](https://quadreria.art/refunds): Refund rules for pieces, services and event tickets (Spanish: https://quadreria.art/es/reembolsos).
+
+## Social
+
+- [Instagram](https://www.instagram.com/quadreria.art/): @quadreria.art
+- [TikTok](https://www.tiktok.com/@quadreria.art): @quadreria.art
+- [LinkedIn](https://www.linkedin.com/company/quadreria-art/): quadreria on LinkedIn

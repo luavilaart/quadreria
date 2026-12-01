@@ -1,6 +1,8 @@
 import { useId, useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useLang, useT } from "@/i18n";
+import { legalInlineCopy, legalPaths } from "@/i18n/legal";
 import { newsletterEmailSchema } from "@/lib/newsletter";
 import { subscribeToNewsletter } from "@/lib/newsletter.functions";
 import { QButton } from "./QButton";
@@ -53,7 +55,12 @@ export function FooterNewsletter() {
           value={website} onChange={(event) => setWebsite(event.target.value)} />
       </div>
       {error && <p id={`${id}-error`} role="alert" className="text-sm text-deep-tomato">{t[error]}</p>}
-      <p id={`${id}-consent`} className="text-xs text-stone">{t.consent}</p>
+      <p id={`${id}-consent`} className="text-xs text-stone">
+        {t.consent}{" "}
+        <Link to={legalPaths[language].privacy} className="underline hover:text-deep-tomato">
+          {legalInlineCopy[language].newsletterSuffix}
+        </Link>
+      </p>
       <p role="status" aria-live="polite" aria-atomic="true" className="text-sm text-stone">{success ? t.success : ""}</p>
     </form>
   );

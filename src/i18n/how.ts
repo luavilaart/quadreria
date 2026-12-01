@@ -66,7 +66,7 @@ const en = {
       },
       {
         title: "See the price up front",
-        body: "Every piece shows its price. No messages asking how much, no guessing.",
+        body: "Every piece shows its price, so you never have to message the artist to ask.",
       },
       {
         title: "Buy with quadreria Protection",
@@ -106,7 +106,7 @@ const en = {
     title: "What it costs",
     body: [
       "Opening a room is free, and browsing and saving are free for collectors.",
-      "When an artist sells a piece, quadreria keeps a small commission. There will be a Free plan and a Pro plan, and Pro pays a lower commission. We'll publish the exact rates before checkout opens.",
+      "Free plan: 10% per sale. Pro plan: 8% per sale. Payment processing fees are added at checkout. You only pay when you sell.",
     ],
   },
   faqTitle: "Questions about how it works",
@@ -189,7 +189,7 @@ const es: typeof en = {
       },
       {
         title: "Mirá el precio desde el inicio",
-        body: "Cada obra muestra su precio. Sin mensajes preguntando cuánto cuesta, sin adivinar.",
+        body: "Cada obra muestra su precio, así nunca tenés que escribirle al artista para preguntar.",
       },
       {
         title: "Adquirí con la Protección quadreria",
@@ -229,7 +229,7 @@ const es: typeof en = {
     title: "Cuánto cuesta",
     body: [
       "Abrir una sala es gratis, y explorar y guardar obras es gratis para los coleccionistas.",
-      "Cuando un artista vende una obra, quadreria se queda con una comisión pequeña. Habrá un plan Gratis y un plan Pro, y el Pro paga una comisión menor. Vamos a publicar las tarifas exactas antes de abrir el pago en línea.",
+      "Plan Gratis: 10% por venta. Plan Pro: 8% por venta. Las tarifas de procesamiento del pago se agregan al pagar. Solo pagás cuando vendés.",
     ],
   },
   faqTitle: "Preguntas sobre cómo funciona",

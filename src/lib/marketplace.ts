@@ -6,8 +6,8 @@
 import type { ArtistPlan } from "./plan";
 
 /**
- * Artist-paid platform fee at launch. Collectors pay no fee.
- * PLACEHOLDER: which plan gets 8% and which 10% is still Lu's to confirm (see Fees pricing).
+ * Confirmed commission for pieces and services: Free 10%, Pro 8%.
+ * Payment processing fees are added at checkout.
  */
 export const feeRates: Record<ArtistPlan, number> = { free: 0.1, pro: 0.08 };
 

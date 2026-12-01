@@ -1,10 +1,10 @@
 import {zodValidator,fallback} from '@tanstack/zod-adapter';
 import {z} from 'zod';
-export const shopSearchValidator=zodValidator(z.object({medium:fallback(z.string(),'').default(''),specialty:fallback(z.string(),'').default(''),city:fallback(z.string(),'').default(''),sort:fallback(z.string(),'recommended').default('recommended'),tab:fallback(z.string(),'art').default('art'),collection:fallback(z.string(),'').default('')}));
+export const shopSearchValidator=zodValidator(z.object({medium:fallback(z.string(),'').default(''),specialty:fallback(z.string(),'').default(''),city:fallback(z.string(),'').default(''),sort:fallback(z.string(),'recommended').default('recommended'),tab:fallback(z.string(),'art').default('art'),collection:fallback(z.string(),'').default(''),piece:fallback(z.string(),'').default('')}));
 export const sortModes=['recommended','popular','newest','rated','priceAsc','priceDesc'] as const;
 export type SortMode=typeof sortModes[number];
-export type ShopSearch={medium:string;specialty:string;city:string;sort:string;tab:string;collection:string};
-export function validateShopSearch(s:Record<string,unknown>):ShopSearch {const str=(k:string,d='')=>typeof s[k]==='string'?s[k] as string:d;return {medium:str('medium'),specialty:str('specialty'),city:str('city'),sort:str('sort','recommended'),tab:str('tab','art'),collection:str('collection')};}
+export type ShopSearch={medium:string;specialty:string;city:string;sort:string;tab:string;collection:string;piece:string};
+export function validateShopSearch(s:Record<string,unknown>):ShopSearch {const str=(k:string,d='')=>typeof s[k]==='string'?s[k] as string:d;return {medium:str('medium'),specialty:str('specialty'),city:str('city'),sort:str('sort','recommended'),tab:str('tab','art'),collection:str('collection'),piece:str('piece')};}
 export type RankedPiece={id:string;artist:string;medium_id:string;price:number;created_at:string;format_id:string;status:string};
 export type Ranking={counts:Record<string,number>;interests:readonly string[];followed:readonly string[];ratings?:Record<string,number|null>};
 export function sortPieces<P extends RankedPiece>(rows:readonly P[],mode:string,r:Ranking):P[] {

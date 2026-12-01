@@ -31,3 +31,19 @@
 - [ ] Shipping: research the shipping methods we can offer (carriers, calculated rates, labels, tracking), like Shopify, and replace the flat rates per zone.
 - [ ] Founder section on About: add Luciana's photo (public/about/) and her own bio.
 - [ ] Optional: let artists paste their own Google Maps link for an event (today the map is built from the venue, address and city).
+
+## Spanish URLs and SEO (December 1)
+- [x] Add bilingual public URLs, locale navigation, and search metadata without publishing.
+- [x] Add paginated sitemap, robots rules, AI overview, share image, and structured data.
+- [x] Verify tests, real HTTP 404s, and Spanish pages at 390px; list changed files.
+
+## Footer, crew taxonomy, message privacy (December 1)
+- [x] Add attached footer video with visible-only playback and reduced-motion poster.
+- [x] Add bilingual actor/crew specialties and linked services without changing existing IDs.
+- [x] Restrict Studio message columns, clear old IPs on send, and update privacy copy.
+- [x] Run tests and verify footer at 390px and 1280px with both motion settings; do not publish.
+
+## Smaller footer and confirmed rates (December 1)
+- [x] Restore footer wordmark with the smaller video on the right at phone, tablet, and desktop widths.
+- [x] Confirm Free 10% and Pro 8% commissions in helpers, tests, EN/ES costs and terms, and the AI overview.
+- [x] Run tests and check footer at 360px, 390px, and 1280px without publishing.

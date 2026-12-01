@@ -162,7 +162,7 @@ export const en = {
   },
   piece: {
     add: "Add to cart", more: "More from this room", size: "Size", medium: "Medium", ships: "Ships from",
-    shipping: "Packed by the artist and shipped within 5 days. Shipping is calculated at checkout.",
+    shipping: "Packed and shipped by the artist. Ask them about shipping to you.",
   },
   service: {
     consult: (price: string) => `Book a ${price} consult`,
@@ -173,7 +173,7 @@ export const en = {
     bring: "What to bring", refundTitle: "Refunds, plainly",
     with: "with",
     when: "When", where: "Where", price: "Price", spotsLabel: "Spots",
-    onlineWhere: "Online — link sent with your ticket",
+    onlineWhere: "Online. We send the link with your ticket.",
     fullOf: (capacity: number) => `Full (${capacity} people)`,
     left: (spots: number, capacity: number) => `${spots} of ${capacity} left`,
     refund: [

@@ -9,9 +9,24 @@ export const mediumCatalog = [
  ['photography','fotografia','Photography','Fotografía',[
  ['portrait','retrato','Portrait','Retrato'],['events-weddings','eventos-y-bodas','Events & weddings','Eventos y bodas'],['product','producto','Product','Producto'],['fine-art','fotografia-artistica','Fine art','Fotografía artística'],['documentary','documental','Documentary','Documental'],['film-analog','analogica','Film & analog','Analógica']]],
  ['film-video-animation','cine-video-animacion','Film, video & animation','Cine, video y animación',[
- ['videography','videografia','Videography','Videografía'],['video-editing','edicion-video','Video editing','Edición de video'],['animation','animacion','Animation','Animación'],['motion-graphics','motion-graphics','Motion graphics','Motion graphics'],['music-videos','videoclips','Music videos','Videoclips'],['short-film','cortometraje','Short film','Cortometraje']]],
+ ['videography','videografia','Videography','Videografía'],['video-editing','edicion-video','Video editing','Edición de video'],['animation','animacion','Animation','Animación'],['motion-graphics','motion-graphics','Motion graphics','Motion graphics'],['music-videos','videoclips','Music videos','Videoclips'],['short-film','cortometraje','Short film','Cortometraje'],
+ ['acting','actuacion','Acting','Actuación'],
+ ['voice-acting-dubbing','locucion-doblaje','Voice acting & dubbing','Locución y doblaje'],
+ ['directing','direccion','Directing','Dirección'],
+ ['cinematography-camera','direccion-fotografia-camara','Cinematography & camera','Dirección de fotografía y cámara'],
+ ['production-ad','produccion-asistencia-direccion','Production & assistant directing','Producción y asistencia de dirección'],
+ ['lighting-gaffer-grip','iluminacion-gaffer-tramoya','Lighting, gaffer & grip','Iluminación, gaffer y tramoya'],
+ ['production-sound','sonido-directo','Production sound','Sonido directo'],
+ ['art-direction-set-design','direccion-arte-escenografia','Art direction & set design','Dirección de arte y escenografía'],
+ ['wardrobe-costume','vestuario','Wardrobe & costume','Vestuario'],
+ ['editing-color-grading','edicion-etalonaje','Editing & color grading','Edición y etalonaje'],
+ ['casting','casting','Casting','Casting'],
+ ['stunts','dobles-accion','Stunts','Dobles de acción'],
+ ['dance-choreography','danza-coreografia','Dance & choreography','Danza y coreografía']]],
  ['music-sound','musica-sonido','Music & sound','Música y sonido',[
- ['singer','cantante','Singer','Cantante'],['songwriter','compositor','Songwriter','Compositor(a)'],['instrumentalist','instrumentista','Instrumentalist','Instrumentista'],['producer-beats','productor-beats','Producer & beats','Productor(a) y beats'],['dj','dj','DJ','DJ'],['sound-design','diseno-sonoro','Sound design','Diseño sonoro'],['scoring-film-games','musica-cine-videojuegos','Scoring for film & games','Música para cine y videojuegos']]],
+ ['singer','cantante','Singer','Cantante'],['songwriter','compositor','Songwriter','Compositor(a)'],['instrumentalist','instrumentista','Instrumentalist','Instrumentista'],['producer-beats','productor-beats','Producer & beats','Productor(a) y beats'],['dj','dj','DJ','DJ'],['sound-design','diseno-sonoro','Sound design','Diseño sonoro'],['scoring-film-games','musica-cine-videojuegos','Scoring for film & games','Música para cine y videojuegos'],
+ ['recording-mixing-engineer','ingenieria-grabacion-mezcla','Recording & mixing engineer','Ingeniería de grabación y mezcla'],
+ ['live-sound-stage-crew','sonido-vivo-escenario','Live sound & stage crew','Sonido en vivo y equipo de escenario']]],
  ['sculpture-objects','escultura-objetos','Sculpture & objects','Escultura y objetos',[
  ['ceramics','ceramica','Ceramics','Cerámica'],['sculpture','escultura','Sculpture','Escultura'],['woodwork','madera','Woodwork','Madera'],['jewelry','joyeria','Jewelry','Joyería'],['glass','vidrio','Glass','Vidrio'],['installation','instalacion','Installation','Instalación']]],
  ['textile-fiber','textil-fibra','Textile & fiber','Textil y fibra',[
@@ -37,8 +52,8 @@ export const taxonomyIntro = (en:string,es:string)=>en==='Muralist'
  : {intro_en:`Explore ${en.toLowerCase()} and meet independent artists on quadreria.`,intro_es:`Explorá ${es.toLowerCase()} y conocé artistas independientes en quadreria.`};
 
 export const artistSpecialtyCopy: Record<Language, Record<string, string>> = {
- en: { mural: 'Muralist', 'editing-proofreading': 'Editor' },
- es: { mural: 'Muralista', 'editing-proofreading': 'Editor(a)' },
+ en: { mural: 'Muralist', 'editing-proofreading': 'Editor', acting: 'Actor' },
+ es: { mural: 'Muralista', 'editing-proofreading': 'Editor(a)', acting: 'Actor o actriz' },
 };
 export const specialtyPageCopy: Record<Language, Record<string, string>> = {
  en: { mural: 'Murals & muralists' },
@@ -69,6 +84,8 @@ export const serviceCatalog = [
  ['classes-workshops','clases-talleres','Classes & workshops','Clases y talleres','medium:textile-fiber'],
  ['writing-copywriting-translation','redaccion-copywriting-traduccion','Writing, copywriting & translation','Redacción, copywriting y traducción','medium:writing'],
  ['editing-proofreading','edicion-correccion-textos','Editing & proofreading','Edición y corrección de textos','medium:writing:editing-proofreading'],
+ ['actors-for-projects','actores-para-proyectos','Actors for your project','Actores para tu proyecto','medium:film-video-animation:acting'],
+ ['film-crew-for-hire','equipo-filmacion','Film crew for hire','Equipo de filmación para contratar','medium:film-video-animation:cinematography-camera'],
 ] as const;
 export const sampleServiceCopy = {
  en: { video: { title: 'A short film, beautifully edited', note: 'Video editing for a short film or social clip.' }, web: { title: 'A website with your own character', note: 'Web design for an independent artist or small project.' } },

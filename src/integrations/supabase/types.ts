@@ -7,11 +7,6 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.18"
-  }
   public: {
     Tables: {
       artist_mediums: {
@@ -685,6 +680,60 @@ export type Database = {
           },
         ]
       }
+      room_messages: {
+        Row: {
+          artist_id: string
+          body: string
+          created_at: string
+          id: string
+          piece_id: string | null
+          read_at: string | null
+          sender_email: string
+          sender_ip: string | null
+          sender_name: string
+          sender_user_id: string | null
+        }
+        Insert: {
+          artist_id: string
+          body: string
+          created_at?: string
+          id?: string
+          piece_id?: string | null
+          read_at?: string | null
+          sender_email: string
+          sender_ip?: string | null
+          sender_name: string
+          sender_user_id?: string | null
+        }
+        Update: {
+          artist_id?: string
+          body?: string
+          created_at?: string
+          id?: string
+          piece_id?: string | null
+          read_at?: string | null
+          sender_email?: string
+          sender_ip?: string | null
+          sender_name?: string
+          sender_user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "room_messages_artist_id_fkey"
+            columns: ["artist_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "room_messages_piece_id_fkey"
+            columns: ["piece_id"]
+            isOneToOne: false
+            referencedRelation: "pieces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       rooms: {
         Row: {
           bio: string
@@ -1173,3 +1222,4 @@ export const Constants = {
     },
   },
 } as const
+

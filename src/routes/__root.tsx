@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -16,13 +17,19 @@ import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { Page } from "@/components/q/Shell";
 import { useT } from "@/i18n";
+import { langFromPath, localePath } from "@/lib/locale";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   const t = useT();
-  useEffect(() => { document.title = `${t.errors.notFoundTitle} — quadreria`; }, [t.errors.notFoundTitle]);
+  const { lang } = useTaxonomy();
+  useEffect(() => {
+    document.title = `${t.errors.notFoundTitle} · quadreria`;
+    const marker = document.querySelector('meta[name="robots"][content="noindex"]');
+    return () => { marker?.remove(); };
+  }, [t.errors.notFoundTitle]);
   return (
-    <Page><div className="mx-auto max-w-6xl px-5 py-16">
+    <><meta name="robots" content="noindex" /><Page><div className="mx-auto max-w-6xl px-5 py-16">
       <div className="max-w-md text-center">
         <p aria-hidden className="font-display text-7xl">404</p>
         <h1 className="mt-4 text-3xl">{t.errors.notFoundTitle}</h1>
@@ -31,14 +38,14 @@ function NotFoundComponent() {
         </p>
         <div className="mt-6">
           <Link
-            to="/"
+            to={localePath("/", lang)}
             className="btn btn-primary"
           >
             {t.errors.home}
           </Link>
         </div>
       </div>
-    </div></Page>
+    </div></Page></>
   );
 }
 
@@ -81,6 +88,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -88,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "quadreria — Hire the artist, not the gig." },
+      { title: "quadreria · Buy art and hire artists in Honduras" },
       { name: "description", content: "An online gallery where every artist has a room. Buy art, hire artists, join their events." },
       { property: "og:title", content: "quadreria" },
       { property: "og:description", content: "Hire the artist, not the gig." },
@@ -114,8 +122,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const htmlLang = langFromPath(pathname);
   return (
-    <html lang="en">
+    <html lang={htmlLang}>
       <head>
         <HeadContent />
       </head>

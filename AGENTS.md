@@ -50,3 +50,8 @@ use the editor.
 - Platform links normalize through one shared helper for quiz and Studio; room media loads players only after an explicit play action and coordinates one active player.
 - Service types are taxonomy entries linked through parent_id to a medium or specialty; services store service_type_id so filters use the service's category rather than the artist's main medium. The existing Taxonomy screen remains a session-only review preview.
 <!-- AGENT-MEMORY:END -->
+
+- Public bilingual views share page components; pathname determines language during SSR and navigation, so English and Spanish content remain crawlable at distinct URLs.
+- Public leaf heads use shared metadata helpers and explicit sitemap decisions; the sitemap inventories routes and paginates public data without privileged credentials to avoid missing or exposing content.
+- Footer video playback is intersection-controlled and resets to its poster under reduced motion to avoid offscreen playback and preserve accessibility.
+- Studio message reads share a column allowlist matching database grants; message sends clear IPs older than 30 days when scheduled cleanup is unavailable to keep spam identifiers private and bounded.

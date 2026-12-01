@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Award, CalendarDays, Check, CircleHelp, ExternalLink, Eye, Film, House, LayoutList, Palette, ShoppingBag, Tags, Wrench } from "lucide-react";
+import { Award, CalendarDays, Check, CircleHelp, ExternalLink, Eye, Film, House, LayoutList, Mail, Palette, ShoppingBag, Tags, Wrench } from "lucide-react";
 import { Page } from "@/components/q/Shell";
 import { RoomMediaStudio } from "@/components/q/RoomMediaStudio";
 import { ArtistTaxonomyEditor } from "@/components/q/ArtistTaxonomyEditor";
@@ -12,6 +12,7 @@ import { socialCountsQuery } from "@/lib/social";
 import { asFaq, comingSoonSections, groupEvents, isSectionVisible, normalizeOrder } from "@/lib/artist-studio";
 import { asRoomLinks } from "@/lib/links";
 import { useStudioCopy } from "@/i18n/studio";
+import { useMessagesCopy } from "@/i18n/messages";
 import { cn } from "@/lib/utils";
 import { RoomPanel } from "./RoomPanel";
 import { SectionsPanel } from "./SectionsPanel";
@@ -20,21 +21,26 @@ import { ServicesPanel } from "./ServicesPanel";
 import { ShopPanel } from "./ShopPanel";
 import { EventsPanel } from "./EventsPanel";
 import { CertificatesPanel } from "./CertificatesPanel";
+import { MessagesPanel, roomMessagesQuery } from "./MessagesPanel";
 import { Panel } from "./ui";
 
-export const studioTabs = ["overview", "room", "sections", "shop", "media", "services", "events", "certificates", "faq", "mediums"] as const;
+export const studioTabs = ["overview", "room", "sections", "shop", "media", "services", "events", "certificates", "messages", "faq", "mediums"] as const;
 export type StudioTab = (typeof studioTabs)[number];
 const icons: Record<StudioTab, ReactNode> = {
   overview: <House />, room: <Palette />, sections: <LayoutList />, shop: <ShoppingBag />, media: <Film />,
-  services: <Wrench />, events: <CalendarDays />, certificates: <Award />, faq: <CircleHelp />, mediums: <Tags />,
+  services: <Wrench />, events: <CalendarDays />, certificates: <Award />, messages: <Mail />, faq: <CircleHelp />, mediums: <Tags />,
 };
 
 /** The artist's Studio: one place to edit every part of their room. */
 export function ArtistStudio({ tab }: { tab: StudioTab }) {
   const c = useStudioCopy();
+  const m = useMessagesCopy();
   const navigate = useNavigate();
   const studio = useQuery(studioQuery);
   const data = studio.data;
+  const ownerId = data?.profile?.id ?? "";
+  const { data: messages = [] } = useQuery(roomMessagesQuery(ownerId));
+  const unreadCount = messages.filter((row) => !row.read_at).length;
   const [certPieceId, setCertPieceId] = useState<string | null>(null);
   const go = (t: StudioTab) => void navigate({ to: "/studio", search: t === "overview" ? {} : { tab: t }, resetScroll: false });
   const openCertificateForPiece = (pieceId: string) => {
@@ -69,7 +75,13 @@ export function ArtistStudio({ tab }: { tab: StudioTab }) {
               <button key={t} type="button" onClick={() => go(t)} aria-current={tab === t ? "page" : undefined}
                 className={cn("flex shrink-0 items-center gap-3 rounded-full px-4 py-2.5 text-sm transition-colors [&_svg]:size-4 lg:rounded-xl",
                   tab === t ? "bg-ink text-wall" : "border border-line bg-card hover:border-ink lg:border-transparent lg:bg-transparent lg:hover:bg-card")}>
-                {icons[t]}{c.nav[t]}
+                {icons[t]}
+                <span>{t === "messages" ? m.studioTab : c.nav[t]}</span>
+                {t === "messages" && unreadCount > 0 && (
+                  <span className="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-tomato px-1.5 py-0.5 text-xs font-medium text-ink">
+                    {unreadCount}
+                  </span>
+                )}
               </button>
             ))}
           </nav>
@@ -101,6 +113,7 @@ function TabBody({
     case "services": return <ServicesPanel data={data} owner={owner} />;
     case "events": return <EventsPanel data={data} owner={owner} />;
     case "certificates": return <CertificatesPanel data={data} owner={owner} initialPieceId={certPieceId} onClearInitialPiece={onClearCertPiece} />;
+    case "messages": return <MessagesPanel data={data} owner={owner} />;
     case "faq": return <FaqPanel key={data.room?.id} data={data} />;
     case "mediums": return <ArtistTaxonomyEditor />;
   }

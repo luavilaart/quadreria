@@ -37,9 +37,9 @@ describe('November taxonomy additions', () => {
   it('adds web and UX/UI specialties under Digital art & design', () => {
     expect(activeEntries(taxonomy, 'specialty', 'medium:digital-art-design').slice(-2).map(t => t.slug)).toEqual(['web-design', 'ux-ui-design']);
   });
-  it('links all 22 requested service types to a real medium or specialty', () => {
+  it('links all 24 requested service types to a real medium or specialty', () => {
     const rows = activeEntries(taxonomy, 'service');
-    expect(rows).toHaveLength(22);
+    expect(rows).toHaveLength(24);
     expect(rows.every(t => !!serviceTaxonomy(taxonomy, t.id).medium_id)).toBe(true);
     expect(serviceTaxonomy(taxonomy, 'service:web-design')).toEqual({ medium_id: 'medium:digital-art-design', specialty_ids: ['medium:digital-art-design:web-design'] });
     expect(serviceTaxonomy(taxonomy, 'service:video-editing')).toEqual({ medium_id: 'medium:film-video-animation', specialty_ids: ['medium:film-video-animation:video-editing'] });

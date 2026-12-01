@@ -1,14 +1,47 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /studio
+Disallow: /admin
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /invite
+Disallow: /my-tickets
 
 User-agent: Bingbot
 Allow: /
+Disallow: /studio
+Disallow: /admin
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /invite
+Disallow: /my-tickets
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /studio
+Disallow: /admin
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /invite
+Disallow: /my-tickets
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /studio
+Disallow: /admin
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /invite
+Disallow: /my-tickets
 
 User-agent: *
 Allow: /
+Disallow: /studio
+Disallow: /admin
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /invite
+Disallow: /my-tickets
+
+
+Sitemap: https://quadreria.art/sitemap.xml

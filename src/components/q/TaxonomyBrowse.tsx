@@ -70,7 +70,7 @@ export function TaxonomyBrowse({ fixed }: { fixed?: Fixed }) {
     const { medium: mKey, specialty: sKey, ...rest } = next;
     const m = findMedium(rows, mKey ?? fixed.medium.slug);
     const s = findSpecialty(rows, m?.id, "medium" in patch ? undefined : sKey);
-    if (!m) void navigate({ to: "/discover", search: rest });
+    if (!m) void navigate({ to: lang === "es" ? "/es/descubrir" : "/discover", search: rest });
     else if (fixed.lang === "es")
       void (s
         ? navigate({ to: "/es/medios/$medium/$specialty", params: { medium: m.slug_es, specialty: s.slug_es }, search: rest })

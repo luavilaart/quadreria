@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { verifyCertificateFn } from "@/lib/certificates.functions";
 import { VerifyCertificatePage } from "@/components/q/VerifyCertificatePage";
-import { pageHead } from "@/lib/head";
+import { publicHead } from "@/lib/head";
 import { certificateCopy } from "@/i18n/certificates";
 
 export const Route = createFileRoute("/verify/$id")({
+  staticData: { sitemap: false },
   loader: ({ params }) => verifyCertificateFn({ data: { code: params.id } }),
-  head: ({ params }) => pageHead(`${certificateCopy.en.verify.title} · ${params.id}`, certificateCopy.en.verify.description),
+  head: ({ params }) => publicHead({ title: `${certificateCopy.en.verify.title} · ${params.id} · quadreria`, description: certificateCopy.en.verify.description, path: `/verify/${params.id}`, altPath: `/es/verificar/${params.id}`, lang: "en", robots: "noindex" }),
   component: VerifyEnRoute,
 });
 

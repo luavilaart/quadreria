@@ -134,6 +134,20 @@
       "when": 1796089018895,
       "tag": "0018_create_visitor_newsletter_signups",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796090941682,
+      "tag": "0019_create_room_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796094499923,
+      "tag": "0020_message_column_privacy_and_crew_catalog",
+      "breakpoints": true
     }
   ]
 }

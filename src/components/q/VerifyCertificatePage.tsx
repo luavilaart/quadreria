@@ -97,10 +97,10 @@ export function VerifyCertificatePage({
 
             {cert.artist_handle && (
               <div className="flex flex-wrap gap-3 border-t border-line pt-5">
-                <Link to="/a/$handle" params={{ handle: cert.artist_handle }} className="btn btn-primary">
+                <Link to={lang === "es" ? "/es/a/$handle" : "/a/$handle"} params={{ handle: cert.artist_handle }} className="btn btn-primary">
                   {c.verify.visitRoom}
                 </Link>
-                <Link to="/a/$handle/p/$id" params={{ handle: cert.artist_handle, id: cert.piece_id }} className="btn btn-ghost">
+                <Link to={lang === "es" ? "/es/a/$handle/p/$id" : "/a/$handle/p/$id"} params={{ handle: cert.artist_handle, id: cert.piece_id }} className="btn btn-ghost">
                   <ExternalLink className="size-4" aria-hidden />{c.verify.viewPiece}
                 </Link>
               </div>

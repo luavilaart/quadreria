@@ -20,8 +20,13 @@ describe("payout preview", () => {
     expect(payoutPreview("-1", "free")).toBeNull();
     expect(payoutPreview("abc", "pro")).toBeNull();
   });
-  it("keeps both launch rates at 8% and 10%", () => {
-    expect(Object.values(feeRates).sort()).toEqual([0.08, 0.1]);
+  it("charges the Free plan 10% per sale", () => {
+    expect(feeRates.free).toBe(0.1);
+    expect(payoutPreview(100, "free")?.fee).toBe(10);
+  });
+  it("charges the Pro plan 8% per sale", () => {
+    expect(feeRates.pro).toBe(0.08);
+    expect(payoutPreview(100, "pro")?.fee).toBe(8);
   });
   it("formats money with its currency", () => {
     expect(money(2000, "HNL")).toBe("L 2,000");

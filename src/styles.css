@@ -174,9 +174,10 @@
   &:active { transform: scale(0.97); }
 }
 @utility btn-primary { background: var(--tomato); color: var(--ink); &:hover { background: var(--deep-tomato); color: var(--wall); } }
-@utility btn-artist { background: var(--pink-strong); color: var(--wall); &:hover { background: var(--artist-deep); } }
+/* Pressed pink buttons swap: cream fill, pink letters and a pink edge (4.5:1). */
+@utility btn-artist { background: var(--pink-strong); color: var(--wall); &:hover { background: var(--artist-deep); } &:active { background: var(--wall); color: var(--pink-strong); box-shadow: inset 0 0 0 2px var(--pink-strong); } }
 @utility btn-collector { background: var(--collector); color: var(--ink); &:hover { background: var(--collector-deep); color: var(--wall); } }
-@utility btn-accent { background: var(--pink-strong); color: var(--wall); &:hover { background: var(--deep-pink); } }
+@utility btn-accent { background: var(--pink-strong); color: var(--wall); &:hover { background: var(--deep-pink); } &:active { background: var(--wall); color: var(--pink-strong); box-shadow: inset 0 0 0 2px var(--pink-strong); } }
 @utility btn-ghost { border: 1.5px solid currentColor; background: transparent; &:hover { background: color-mix(in oklab, currentColor 8%, transparent); } }
 @utility chip {
   display: inline-flex; align-items: center; gap: .4rem; border-radius: 9999px; padding: .5rem 1rem;

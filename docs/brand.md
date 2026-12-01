@@ -27,6 +27,7 @@ Each side of the marketplace also has its own color:
 ## Readability rules (WCAG AA)
 
 - **Pink background, cream letters.** Anything pink that carries words uses `pink-strong` (#D5128D) with cream, 4.5:1. The brighter neon `pink` only has 3.0:1 with cream, so keep it for shapes with no words: hearts, progress bars, the logo dot, confetti. Logo blocks and icons may use neon with cream because the letters are large.
+- **Pressed pink buttons swap colors:** cream fill, `pink-strong` letters and a pink edge (still 4.5:1).
 - On `tomato`, write in **ink** (4.9:1).
 - On the wall or a card, pink text must be **`deep-pink`** (5.3:1). Plain `pink` is 3.0:1, so use it only for shapes and fills, never for small text.
 - On hover, `deep-tomato` and `deep-pink` buttons switch the text to cream (wall).

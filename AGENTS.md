@@ -34,6 +34,8 @@ use the editor.
 - Public gallery loaders read Cloud taxonomy and normalized artist/piece joins; preserve unseeded, explicitly marked media samples. Taxonomy review remains a sample-only preview without Cloud writes.
 - Signup photos persist temporarily in IndexedDB across email/Google returns and move to Cloud storage after registration; no account permissions live in browser storage.
 - Gallery buttons use the unstyled design-system variant so existing pill styling remains unchanged.
+- Gallery buttons retain a minimum 44px hit area so compact controls remain usable on touch screens.
+- Taxonomy page chips read the loader-populated query to keep server/client rendering consistent.
 - Roles are immutable after transactional registration in user_roles; profiles never carry permissions.
 - Ticket reservation and check-in use database functions with locks and ownership checks, preventing overbooking and browser privilege changes.
 - Studio is a single role-aware route under the authenticated layout; taxonomy review and taxonomy browsing remain public, and legacy tickets links redirect to Studio.

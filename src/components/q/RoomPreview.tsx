@@ -42,23 +42,23 @@ export function RoomPreview({ data, className, height = "h-[640px]" }: { data: P
 
   return (
     <figure aria-label={p.frameLabel(data.name || t.account.quiz.namePlaceholder)} className={cn("mx-auto w-full max-w-[320px]", className)}>
-      <div className={cn("no-scrollbar overflow-y-auto overscroll-contain rounded-[2.25rem] border-[8px] border-ink", height, `room-${data.room}`, "bg-room text-room-fg")}>
+      <div tabIndex={0} role="region" aria-label={p.frameLabel(data.name || t.account.quiz.namePlaceholder)} className={cn("focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 no-scrollbar overflow-y-auto overscroll-contain rounded-[2.25rem] border-[8px] border-ink", height, `room-${data.room}`, "bg-room text-room-fg")}>
         <div className="px-4 pb-8 pt-6">
           <div className="flex items-end gap-3">
             <div className="w-16 shrink-0 overflow-hidden rounded-xl bg-wall">
               {data.photo ? <img src={data.photo} alt="" className="aspect-[4/5] w-full object-cover" /> : <div className="aspect-[4/5]" />}
             </div>
             <div className="min-w-0">
-              <p className="label truncate text-[10px] opacity-70">@{data.handle || t.account.quiz.you}{data.city ? ` · ${f.city(data.city)}` : ""}</p>
+              <p className="label truncate text-xs opacity-70">@{data.handle || t.account.quiz.you}{data.city ? ` · ${f.city(data.city)}` : ""}</p>
               <p className="font-display mt-1 break-words text-2xl leading-none">{data.name || t.account.quiz.namePlaceholder}</p>
             </div>
           </div>
           {(data.tagline || data.bio) && <p className="mt-3 text-xs leading-relaxed opacity-85">{data.tagline || data.bio}</p>}
-          {!!data.mediums?.length && <p className="mt-2 text-[11px]">{data.mediums.join(" · ")}</p>}
+          {!!data.mediums?.length && <p className="mt-2 text-xs">{data.mediums.join(" · ")}</p>}
           {!!data.links?.length && (
             <ul aria-label={t.room.links} className="mt-3 flex flex-wrap gap-1.5">
               {data.links.map((l, i) => (
-                <li key={i}><a href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full border border-line bg-card px-2.5 py-1 text-[11px] text-ink [&_svg]:size-3"><PlatformIcon platform={l.platform} />{l.platform === "custom" ? l.label : featureCopy[lang][l.platform]}</a></li>
+                <li key={i}><a href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-11 items-center gap-1 rounded-full border border-line bg-card px-2.5 py-1 text-xs text-ink [&_svg]:size-3"><PlatformIcon platform={l.platform} />{l.platform === "custom" ? l.label : featureCopy[lang][l.platform]}</a></li>
               ))}
             </ul>
           )}
@@ -73,7 +73,7 @@ export function RoomPreview({ data, className, height = "h-[640px]" }: { data: P
                 ))
               : [4 / 5, 3 / 2, 1].map((ratio, i) => (
                   <div key={ratio} className={cn("rounded-md bg-paper p-1", salonWidths[i % 4], i % 2 ? "mt-3" : "")}>
-                    <div style={{ aspectRatio: ratio }} className="flex items-center justify-center rounded border-[1.5px] border-dashed border-stone p-1 text-center text-[11px] text-stone">
+                    <div style={{ aspectRatio: ratio }} className="flex items-center justify-center rounded border-[1.5px] border-dashed border-stone p-1 text-center text-xs text-stone">
                       {i === 0 ? p.firstPiece : ""}
                     </div>
                   </div>

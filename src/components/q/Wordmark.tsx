@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 /** "quadreria" with the i-dot replaced by a tilted square. onTomato swaps the dot to Sun. */
 export function Wordmark({ className, onTomato = false }: { className?: string; onTomato?: boolean }) {
   return (
-    <span className={cn("font-display inline-block leading-none lowercase", className)} aria-label="quadreria">
+    <span role="img" className={cn("font-display inline-block leading-none lowercase", className)} aria-label="quadreria">
       <span aria-hidden>
         quadrer
         <span className="relative inline-block">

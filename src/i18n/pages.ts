@@ -74,6 +74,10 @@ const en = {
     visitRoom: (name: string) => `Visit ${name}'s room`,
   },
   room: {
+    noPieces: "No pieces for sale yet.",
+    layout: "Work wall layout",
+    messageLabel: "Message",
+    description: (name: string) => `${name}'s room on quadreria`,
     ask: "Ask about this",
     contactSoon: (name: string) => `Messages open soon. Until then, reach ${name} through the links in this room.`,
     linkTo: (site: string) => `${site} (opens in a new tab)`,
@@ -154,6 +158,10 @@ const es: typeof en = {
     visitRoom: (name: string) => `Visitá la sala de ${name}`,
   },
   room: {
+    noPieces: "Todavía no hay piezas a la venta.",
+    layout: "Distribución del muro de obra",
+    messageLabel: "Mensaje",
+    description: (name: string) => `La sala de ${name} en quadreria`,
     ask: "Consultar",
     contactSoon: (name: string) => `Los mensajes abren pronto. Mientras tanto, escribile a ${name} por los enlaces de esta sala.`,
     linkTo: (site: string) => `${site} (se abre en otra pestaña)`,

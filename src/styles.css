@@ -136,7 +136,7 @@
 .room-ink { --room: var(--room-ink); --room-fg: var(--wall); }
 
 @utility font-display { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.02em; }
-@utility label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 500; }
+@utility label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 500; }
 @utility btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   border-radius: 9999px; padding: 0.8rem 1.4rem; font-weight: 500; font-size: 0.95rem;
@@ -146,6 +146,7 @@
 @utility btn-primary { background: var(--tomato); color: var(--ink); &:hover { background: oklch(0.6 0.18 37); } }
 @utility btn-ghost { border: 1.5px solid currentColor; background: transparent; &:hover { background: color-mix(in oklab, currentColor 8%, transparent); } }
 @utility chip {
+  min-height: 44px; min-width: 44px;
   display: inline-flex; align-items: center; gap: .4rem; border-radius: 9999px; padding: .5rem 1rem;
   border: 1px solid var(--line); background: var(--paper); font-size: .875rem; white-space: nowrap;
 }

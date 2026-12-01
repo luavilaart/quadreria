@@ -26,8 +26,8 @@ function About() {
   const a = t.about;
   const p = usePagesCopy().about;
   const cards = [
-    { title: a.forArtistsTitle, body: a.forArtists, cta: p.artistsCta, role: "artist" as const, cls: "bg-tomato text-ink hover:bg-deep-tomato hover:text-wall" },
-    { title: a.forCollectorsTitle, body: a.forCollectors, cta: p.collectorsCta, role: "collector" as const, cls: "bg-ink text-wall hover:bg-ink/90" },
+    { title: a.forArtistsTitle, body: a.forArtists, cta: p.artistsCta, role: "artist" as const, cls: "btn-artist" },
+    { title: a.forCollectorsTitle, body: a.forCollectors, cta: p.collectorsCta, role: "collector" as const, cls: "btn-collector" },
   ];
   return (
     <Page>

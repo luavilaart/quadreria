@@ -78,7 +78,7 @@ function ExampleRoom() {
           </ol>
           <div className="mt-10 flex flex-wrap gap-3">
             {a && <Link to="/a/$handle" params={{ handle: a.handle }} className="btn btn-ghost">{p.walkIn(a.name.split(" ")[0] ?? a.name)}</Link>}
-            <Link to="/join" search={{ role: "artist" }} className="btn btn-primary">{p.openYourRoom}<ArrowRight aria-hidden className="size-5" /></Link>
+            <Link to="/join" search={{ role: "artist" }} className="btn btn-artist">{p.openYourRoom}<ArrowRight aria-hidden className="size-5" /></Link>
           </div>
         </div>
         {preview && (

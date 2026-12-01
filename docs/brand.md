@@ -1,15 +1,21 @@
 # Brand colors and logo
 
-quadreria has two brand colors. **Tomato is the main color** and **hot pink is the accent**.
+quadreria has two brand colors. **Tomato is the main color** and **neon pink is the accent**.
+
+Each side of the marketplace also has its own color:
+
+- **Artists are neon pink.** Use `artist` / `artist-deep` and `btn-artist`: "I make art", "Open your room", the artist steps on How it works, the artist join progress bar.
+- **Collectors are tomato.** Use `collector` / `collector-deep` and `btn-collector`: "I'm looking for art", "Find art", the collector steps, the collector join progress bar.
+- Keep cream or ink between a pink and a tomato area. The two are almost equally bright (about 1.1:1), so where they touch they shimmer and blur together.
 
 | Token | Color | Use it for |
 | --- | --- | --- |
-| `tomato` | #E55C32 | Main buttons (`btn-primary`), the artist side, the logo dot |
+| `tomato` | #E55C32 | Main buttons (`btn-primary`), the collector side, the logo dot |
 | `deep-tomato` | #C14720 | Button hover (with cream text), delete and error messages |
-| `pink` | #F942B2 (neon, near Pantone 806 C) | Accent fills: hearts, progress bars, Pro badge, collector step numbers, `btn-accent` |
+| `pink` | #F942B2 (neon, near Pantone 806 C) | The artist side, plus accent fills: hearts, media progress, Pro badge, `btn-accent` |
 | `deep-pink` | #C10F82 | Accent text on the wall or cards: links, active nav, kickers, icons, numbers |
 | `pink-soft` | #FFDDEC | Menu hover, `chip-pink` |
-| `sun` | #F2B036 | Draft status, logo dot on tomato |
+| `sun` | #F2B036 | Utility only: draft status, logo dot on tomato, one confetti color. Not a brand color; always with ink text and a word, never as text or thin lines on cream (1.8:1) |
 
 ## Neon pink on screen and in print
 
@@ -34,12 +40,12 @@ The letters are outlined, so the files look right anywhere, even without the Fra
 | `wordmark-tomato.svg` | The everyday logo on light backgrounds (site header) |
 | `wordmark-pink.svg` | Pink-dot variant on light backgrounds: footer, social posts, pride and event campaigns |
 | `wordmark-cream-pink.svg` | On dark photos and video (cream letters, pink dot) |
-| `wordmark-on-tomato.svg` | Tomato block, sun dot: stickers, merch, artist-side promos |
-| `wordmark-on-pink.svg` | Hot pink block, cream dot: collector-side promos, event posters |
+| `wordmark-on-tomato.svg` | Tomato block, sun dot: collector-side promos, stickers, merch |
+| `wordmark-on-pink.svg` | Neon pink block, cream dot: artist-side promos, open calls, event posters |
 | `wordmark-on-ink.svg` | Ink block, pink dot: night mode, dark merch |
 | `icon-tomato.svg` | Main app icon and favicon (`public/favicon.svg`) |
 | `icon-duo.svg` | Tomato icon with a pink square: profile pictures where you want both colors |
-| `icon-pink.svg` | Hot pink icon: campaigns, highlights covers |
+| `icon-pink.svg` | Neon pink icon: artist campaigns, highlights covers |
 | `icon-ink-pink.svg` | Dark icon with a pink q: dark mode and highlights covers |
 
 In code, `<Wordmark dot="pink" />` switches the dot. `dotFor(background)` in `src/lib/brand.ts` picks a dot that stays visible on a colored background.

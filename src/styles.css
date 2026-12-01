@@ -78,6 +78,10 @@
   --color-pink: var(--pink);
   --color-deep-pink: var(--deep-pink);
   --color-pink-soft: var(--pink-soft);
+  --color-artist: var(--artist);
+  --color-artist-deep: var(--artist-deep);
+  --color-collector: var(--collector);
+  --color-collector-deep: var(--collector-deep);
   --color-stone: var(--stone);
   --color-line: var(--line);
   --color-paper: var(--paper);
@@ -104,6 +108,11 @@
   --pink: oklch(0.68 0.24 348);       /* #F942B2, sRGB stand-in for Pantone 806 C */
   --deep-pink: oklch(0.54 0.22 349);  /* #C10F82 */
   --pink-soft: oklch(0.93 0.042 350); /* #FFDDEC */
+  /* Each side of the marketplace has its color: neon pink for artists, tomato for collectors. */
+  --artist: var(--pink);
+  --artist-deep: var(--deep-pink);
+  --collector: var(--tomato);
+  --collector-deep: var(--deep-tomato);
   --stone: oklch(0.5 0.017 65);
   --line: oklch(0.9 0.02 75);
   --paper: oklch(0.993 0.006 80);
@@ -162,6 +171,8 @@
   &:active { transform: scale(0.97); }
 }
 @utility btn-primary { background: var(--tomato); color: var(--ink); &:hover { background: var(--deep-tomato); color: var(--wall); } }
+@utility btn-artist { background: var(--artist); color: var(--ink); &:hover { background: var(--artist-deep); color: var(--wall); } }
+@utility btn-collector { background: var(--collector); color: var(--ink); &:hover { background: var(--collector-deep); color: var(--wall); } }
 @utility btn-accent { background: var(--pink); color: var(--ink); &:hover { background: var(--deep-pink); color: var(--wall); } }
 @utility btn-ghost { border: 1.5px solid currentColor; background: transparent; &:hover { background: color-mix(in oklab, currentColor 8%, transparent); } }
 @utility chip {

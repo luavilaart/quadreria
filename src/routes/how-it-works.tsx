@@ -58,15 +58,17 @@ function HowItWorks() {
       id: "artists",
       copy: h.artists,
       role: "artist" as const,
-      tone: "bg-tomato text-ink",
-      cta: "bg-tomato text-ink hover:bg-deep-tomato hover:text-wall",
+      tone: "bg-artist text-ink",
+      kicker: "text-artist-deep",
+      cta: "btn-artist",
     },
     {
       id: "collectors",
       copy: h.collectors,
       role: "collector" as const,
-      tone: "bg-pink text-ink",
-      cta: "bg-ink text-wall hover:bg-ink/90",
+      tone: "bg-collector text-ink",
+      kicker: "text-collector-deep",
+      cta: "btn-collector",
     },
   ];
   return (
@@ -78,10 +80,10 @@ function HowItWorks() {
           <div className="molding mt-6 max-w-md" aria-hidden />
           <p className="mt-8 text-lg leading-relaxed text-stone">{h.intro}</p>
           <nav className="mt-8 flex flex-wrap gap-3">
-            <a href="#artists" className="btn btn-primary">
+            <a href="#artists" className="btn btn-artist">
               {h.jump.artists}
             </a>
-            <a href="#collectors" className="btn btn-ghost">
+            <a href="#collectors" className="btn btn-collector">
               {h.jump.collectors}
             </a>
           </nav>
@@ -89,7 +91,7 @@ function HowItWorks() {
 
         {sides.map((side) => (
           <section key={side.id} id={side.id} className="mt-20 scroll-mt-24">
-            <p className="label text-deep-pink">{side.copy.kicker}</p>
+            <p className={`label ${side.kicker}`}>{side.copy.kicker}</p>
             <h2 className="mt-2 text-3xl sm:text-4xl">{side.copy.title}</h2>
             <Steps steps={side.copy.steps} soon={h.soon} tone={side.tone} />
             <Link

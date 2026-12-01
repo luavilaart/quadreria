@@ -121,7 +121,7 @@ function Join() {
     <div className="flex min-h-[100dvh] flex-col">
       <header className="mx-auto w-full max-w-lg px-5 pt-5">
         <div className="flex items-center justify-between"><Link to="/" className="text-2xl"><Wordmark /></Link><span className="label text-stone">{i + 1} / {role ? steps.length : "—"}</span></div>
-        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-pink transition-all" style={{ width: `${((i + 1) / (role ? steps.length : 8)) * 100}%` }} /></div>
+        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-line"><div className={`h-full rounded-full transition-all ${role === "collector" ? "bg-collector" : "bg-artist"}`} style={{ width: `${((i + 1) / (role ? steps.length : 8)) * 100}%` }} /></div>
       </header>
       <main key={i} className="mx-auto flex w-full max-w-lg flex-1 flex-col px-5 py-10 animate-in fade-in slide-in-from-right-4">
         <h1 className="text-4xl leading-tight">{s.q}</h1>

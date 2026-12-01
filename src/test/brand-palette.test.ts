@@ -45,6 +45,11 @@ describe("Brand palette: tomato + hot pink", () => {
     expect(contrast(token("pink"), token("wall"))).toBeGreaterThanOrEqual(3);
   });
 
+  it("gives each side of the marketplace its color", () => {
+    expect(css).toContain("--artist: var(--pink);");
+    expect(css).toContain("--collector: var(--tomato);");
+  });
+
   it("offers hot pink as an invite background with ink text", () => {
     expect(inviteTheme({ background: "pink" }, "sage", "pro").background).toBe("pink");
     expect(themeColors("pink")).toEqual({ background: "var(--pink)", color: "var(--ink)" });

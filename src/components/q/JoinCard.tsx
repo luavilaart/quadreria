@@ -20,11 +20,11 @@ export function JoinCard() {
   const discoverTo = localePath("/discover", lang);
   const joinTo = localePath("/join", lang);
   const base =
-    "group flex w-full items-center justify-between gap-4 rounded-full px-8 py-6 font-display text-2xl transition-transform active:scale-[0.98] sm:py-7 sm:text-3xl";
+    "group flex w-full items-center justify-between gap-4 rounded-full px-8 py-6 font-display text-2xl active:scale-[0.98] sm:py-7 sm:text-3xl";
   if (user && role) {
     return (
       <nav aria-label={signed.label} className="flex flex-col gap-4">
-        <Link to="/studio" className={`${base} ${role === "artist" ? "btn-artist" : "bg-ink text-wall hover:bg-ink/90"}`}>
+        <Link to="/studio" className={`${base} ${role === "artist" ? "btn-artist" : "btn-collector"}`}>
           {signed.studio}
           <ArrowRight aria-hidden className="size-7 shrink-0 transition-transform group-hover:translate-x-1" />
         </Link>

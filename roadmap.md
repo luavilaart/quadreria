@@ -47,3 +47,8 @@
 - [x] Restore footer wordmark with the smaller video on the right at phone, tablet, and desktop widths.
 - [x] Confirm Free 10% and Pro 8% commissions in helpers, tests, EN/ES costs and terms, and the AI overview.
 - [x] Run tests and check footer at 360px, 390px, and 1280px without publishing.
+
+## Design review (December 2)
+- [x] Unify artist/collector button states and artwork frames.
+- [x] Update bilingual Join, page type, Home, room Shop visibility, and How it works.
+- [x] Run tests, check EN/ES at 375px and 1440px, verify motion and button states, list changed files; do not publish.

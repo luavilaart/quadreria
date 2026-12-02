@@ -32,7 +32,7 @@ export function HomePage() {
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-10 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_26rem]">
         <div>
           <SampleBadge />
-          <h1 className="font-display mt-6 max-w-2xl text-5xl leading-[1.02] sm:text-6xl xl:text-7xl">
+          <h1 className="font-display page-heading mt-6 max-w-2xl">
             {t.tagline}
           </h1>
           <div className="molding mt-5 max-w-md" aria-hidden />
@@ -131,7 +131,7 @@ export function HomePage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <HowCard title={t.home.forArtists} steps={t.home.artistSteps}>
             <div className="flex flex-wrap items-center gap-4">
-              <Link to={joinTo} search={{ role: "artist" }} className="btn btn-ghost">
+              <Link to={joinTo} search={{ role: "artist" }} className="btn btn-artist">
                 {t.home.openRoom}
               </Link>
               <Link to={exampleTo} className="link">
@@ -140,7 +140,7 @@ export function HomePage() {
             </div>
           </HowCard>
           <HowCard title={t.home.forCollectors} steps={t.home.collectorSteps}>
-            <Link to={discoverTo} className="btn btn-primary">
+            <Link to={discoverTo} className="btn btn-collector">
               {t.home.findArt}
             </Link>
           </HowCard>
@@ -156,7 +156,7 @@ export function HomePage() {
       <Faq
         title={pc.home.faqTitle}
         items={pc.home.faq}
-        className="reveal mx-auto mt-16 max-w-3xl px-5"
+        className="reveal mx-auto mt-16 max-w-6xl px-5"
       />
     </Page>
   );

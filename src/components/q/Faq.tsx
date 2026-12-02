@@ -4,7 +4,7 @@ import { Plus } from "lucide-react";
 export function Faq({ title, items, className }: { title: string; items: [string, string][]; className?: string }) {
   return (
     <section className={className}>
-      <h2 className="text-3xl sm:text-4xl">{title}</h2>
+      <h2 className="section-heading">{title}</h2>
       <div className="mt-6 divide-y divide-line rounded-2xl border border-line bg-card">
         {items.map(([q, a]) => (
           <details key={q} className="group px-5 py-1 sm:px-6">

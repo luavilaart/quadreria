@@ -60,7 +60,7 @@ export function ExampleRoomPage() {
       <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
         <div>
           <p className="label text-stone">{p.exampleKicker}</p>
-          <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">{p.exampleTitle}</h1>
+          <h1 className="page-heading mt-3">{p.exampleTitle}</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone">{p.exampleIntro}</p>
           <ol className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2">
             {p.exampleSections.map(([title, body], i) => (
@@ -79,7 +79,7 @@ export function ExampleRoomPage() {
                 {p.walkIn(a.name.split(" ")[0] ?? a.name)}
               </Link>
             )}
-            <Link to={localePath("/join", lang)} search={{ role: "artist" }} className="btn btn-primary">
+            <Link to={localePath("/join", lang)} search={{ role: "artist" }} className="btn btn-artist">
               {p.openYourRoom}
               <ArrowRight aria-hidden className="size-5" />
             </Link>

@@ -19,6 +19,7 @@ import { X } from "lucide-react";
 import { roomColors, cities, type RoomColor } from "@/data/sample";
 
 import { localePath } from "@/lib/locale";
+import { designReviewCopy } from "@/i18n/design-review";
 
 type Role = "artist" | "collector";
 // Stored ids for "what do you want to do here"; labels come from the copy.
@@ -57,8 +58,8 @@ export function JoinPage({ chosenRole }: { chosenRole: Role | undefined }) {
 
   const roleStep = { q: t.account.quiz.role, ok: !!role, body: (
     <div className="space-y-3">
-      <Big on={role === "artist"} onClick={() => { setRole("artist"); setI(1); }}><b className="font-display text-2xl">{t.account.quiz.artist}</b><br /><span className="text-sm opacity-75">{t.account.quiz.artistNote}</span></Big>
-      <Big on={role === "collector"} onClick={() => { setRole("collector"); setI(1); }}><b className="font-display text-2xl">{t.account.quiz.collector}</b><br /><span className="text-sm opacity-75">{t.account.quiz.collectorNote}</span></Big>
+      <QButton className="join-role join-role-artist" onClick={() => { setRole("artist"); setI(1); }}><span className="font-display block text-[28px] leading-tight">{t.account.quiz.artist}</span><span className="mt-2 block text-base leading-6">{t.account.quiz.artistNote}</span></QButton>
+      <QButton className="join-role" onClick={() => { setRole("collector"); setI(1); }}><span className="font-display block text-[28px] leading-tight">{t.account.quiz.collector}</span><span className="mt-2 block text-base leading-6">{t.account.quiz.collectorNote}</span></QButton>
     </div>) };
 
 
@@ -74,7 +75,7 @@ export function JoinPage({ chosenRole }: { chosenRole: Role | undefined }) {
       <Link to={legalPaths[lang].privacy} className="underline hover:text-deep-tomato">{legalInlineCopy[lang].privacyLabel}</Link>
     </p>
   );
-  const accountStep = {q:t.account.complete,ok:false,body:<>{newsletter}{user?<QButton className="btn-primary w-full" onClick={async()=>{try{await completeRegistration(registration);await refresh();setI(i+1);}catch(e){toast.error(e instanceof Error?e.message:t.account.error);}}}>{t.account.create}</QButton>:<Credentials registration={registration} photo={photoFile} next="/studio" onSuccess={()=>{void refresh();setI(i+1);}}/>}{legalNote}</>};
+  const accountStep = {q:t.account.complete,ok:false,body:<>{newsletter}{user?<QButton className={`${role === "artist" ? "btn-artist" : "btn-collector"} w-full`} onClick={async()=>{try{await completeRegistration(registration);await refresh();setI(i+1);}catch(e){toast.error(e instanceof Error?e.message:t.account.error);}}}>{t.account.create}</QButton>:<Credentials registration={registration} photo={photoFile} next="/studio" onSuccess={()=>{void refresh();setI(i+1);}}/>}{legalNote}</>};
   const artist = [
     { q: t.account.quiz.name, ok: !!name && !!handle, body: (<div className="space-y-3">
       <input className={inp} placeholder={t.account.quiz.namePlaceholder} value={name} onChange={(e) => setName(e.target.value)} />
@@ -121,8 +122,10 @@ export function JoinPage({ chosenRole }: { chosenRole: Role | undefined }) {
         <div className="flex items-center justify-between"><Link to={localePath("/", lang)} className="text-2xl"><Wordmark /></Link><span className="label text-stone">{i + 1} / {role ? steps.length : "—"}</span></div>
         <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-line"><div className="h-full rounded-full bg-tomato transition-all" style={{ width: `${((i + 1) / (role ? steps.length : 8)) * 100}%` }} /></div>
       </header>
-      <main key={i} className="mx-auto flex w-full max-w-lg flex-1 flex-col px-5 py-10 animate-in fade-in slide-in-from-right-4">
-        <h1 className="text-4xl leading-tight">{s.q}</h1>
+      <main key={i} className={`mx-auto w-full flex-1 px-5 py-10 animate-in fade-in slide-in-from-right-4 ${i === 0 ? "grid max-w-lg lg:max-w-[1040px] lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16 lg:pt-16" : "flex max-w-lg flex-col"}`}>
+        <div className="flex min-w-0 flex-1 flex-col">
+        <h1 className="page-heading">{s.q}</h1>
+        {i === 0 && <p className="mt-4 text-lg leading-7 text-stone">{designReviewCopy[lang].joinSubline}</p>}
         <div className="mt-8 flex-1">{s.body}</div>
         {showPop ? (
           <div role="dialog" aria-modal="false" aria-labelledby="room-pop-title" className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-lg rounded-3xl bg-ink p-5 text-wall animate-in fade-in slide-in-from-bottom-4">
@@ -134,16 +137,18 @@ export function JoinPage({ chosenRole }: { chosenRole: Role | undefined }) {
               <QButton aria-label={t.preview.close} title={t.preview.close} onClick={() => setPopOpen(false)} className="-mr-2 -mt-2 !h-11 !w-11 shrink-0 !p-0 text-wall"><X className="!size-5" /></QButton>
             </div>
             <div className="mt-4 flex gap-3">
-              {user ? <QButton onClick={() => void enterStudio()} className="btn-primary flex-1">{t.preview.popEdit}</QButton>
-                : <Link to="/auth" search={{ next: "/studio" }} className="btn btn-primary flex-1">{t.preview.popEdit}</Link>}
+              {user ? <QButton onClick={() => void enterStudio()} className="btn-artist flex-1">{t.preview.popEdit}</QButton>
+                : <Link to="/auth" search={{ next: "/studio" }} className="btn btn-artist flex-1">{t.preview.popEdit}</Link>}
               <QButton onClick={() => setPopOpen(false)} className="btn-ghost text-wall">{t.preview.popLater}</QButton>
             </div>
           </div>
         ) : <div className="sticky bottom-0 flex gap-3 bg-wall py-4">
           {i > 0 && <QButton onClick={() => setI(i - 1)} className="btn btn-ghost">{t.account.quiz.back}</QButton>}
-          {done ? user?<QButton onClick={()=>void enterStudio()} className="btn btn-primary flex-1">{t.account.quiz.studio}</QButton>:<Link to={localePath("/discover", lang)} className="btn btn-primary flex-1">{t.account.quiz.explore}</Link>
-            : i > 0 && <QButton disabled={!s.ok} onClick={() => setI(i + 1)} className="btn btn-primary flex-1 disabled:opacity-40">{t.account.quiz.next}</QButton>}
+          {done ? user?<QButton onClick={()=>void enterStudio()} className={`btn ${role === "artist" ? "btn-artist" : "btn-collector"} flex-1`}>{t.account.quiz.studio}</QButton>:<Link to={localePath("/discover", lang)} className="btn btn-collector flex-1">{t.account.quiz.explore}</Link>
+            : i > 0 && <QButton disabled={!s.ok} onClick={() => setI(i + 1)} className={`btn ${role === "artist" ? "btn-artist" : "btn-collector"} flex-1 disabled:opacity-40`}>{t.account.quiz.next}</QButton>}
         </div>}
+        </div>
+        {i === 0 && <aside aria-hidden="true" inert className="hidden lg:block"><div className="artframe rotate-[1.5deg]"><RoomPreview data={{ name: "Mara Quintero", handle: "mara", room: "blush", pieces: [{ id: "preview-1", title: "", ratio: 0.8, tone: "sage", shape: 0 }, { id: "preview-2", title: "", ratio: 1.25, tone: "sky", shape: 1 }, { id: "preview-3", title: "", ratio: 1, tone: "butter", shape: 2 }] }} height="h-[560px]" /></div></aside>}
       </main>
     </div>
   );

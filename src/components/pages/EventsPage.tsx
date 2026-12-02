@@ -51,7 +51,7 @@ export function EventsPage() {
   return (
     <Page>
       <div className="mx-auto max-w-3xl px-5 pt-10">
-        <h1 className="text-4xl">{t.events.title}</h1>
+        <h1 className="page-heading">{t.events.title}</h1>
         <p className="mt-2 text-stone">{t.events.intro}</p>
         <div className="mt-6 rounded-2xl border border-line bg-paper p-4 sm:p-5">
           <label className="relative block">

@@ -18,7 +18,7 @@ export function PieceCard({ p, showArtist = true }: { p: Piece; showArtist?: boo
   const to = lang === "es" ? "/es/a/$handle/p/$id" : "/a/$handle/p/$id";
   return (
     <div className="group block">
-      {p.media_type === "image" ? <Link to={to} params={{ handle: p.artist, id: p.id }}><MediaTile p={p}/></Link> : <MediaTile p={p}/>}
+      {p.media_type === "image" ? <Link className="artframe block" to={to} params={{ handle: p.artist, id: p.id }}><MediaTile p={p}/></Link> : <div className="artframe"><MediaTile p={p}/></div>}
       <div className="flex items-start justify-between gap-1"><Link className="min-w-0 flex-1" to={to} params={{ handle: p.artist, id: p.id }}>
       <div className="mt-2 flex flex-col items-start gap-1">
         <h3 className="text-base leading-tight">{p.title}</h3>
@@ -38,7 +38,7 @@ export function RoomCard({ a, language }: { a: Artist; language?:Language }) {
   const first = a.firstPiece;
   return (
     <Link to={lang === "es" ? "/es/a/$handle" : "/a/$handle"} params={{ handle: a.handle }} className={`room-${a.room} block rounded-2xl bg-room p-5 text-room-fg`}>
-      <div className="mx-auto w-3/5">{first ? <Art ratio={first.ratio} tone={first.tone} shape={first.shape} src={first.images[0]} /> : <Art ratio={1} tone={a.room} shape={0} src={a.photo ?? undefined} />}</div>
+      <div className="artframe mx-auto w-3/5">{first ? <Art ratio={first.ratio} tone={first.tone} shape={first.shape} src={first.images[0]} /> : <Art ratio={1} tone={a.room} shape={0} src={a.photo ?? undefined} />}</div>
       <h3 className="mt-5 text-2xl">{a.name}</h3>
       <p className="mt-1 text-sm opacity-80">{a.tagline}</p>
       <p className="label mt-4 opacity-70">{[...names,...specialties].join(" · ")}</p>

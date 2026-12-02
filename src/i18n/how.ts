@@ -21,6 +21,7 @@ const en = {
   artists: {
     kicker: "For artists",
     title: "Open your room and start selling",
+    buildNote: "Some of these are still being built: commission requests, WhatsApp sharing, checkout and payouts.",
     steps: [
       {
         title: "Open your room, free",
@@ -55,6 +56,7 @@ const en = {
   collectors: {
     kicker: "For collectors",
     title: "Find art you love and buy it safely",
+    buildNote: "Some of these are still being built: checkout, commission requests and collecting purchased pieces at events.",
     steps: [
       {
         title: "Walk into the rooms",
@@ -144,6 +146,7 @@ const es: typeof en = {
   artists: {
     kicker: "Para artistas",
     title: "Abrí tu sala y empezá a vender",
+    buildNote: "Todavía estamos construyendo algunas partes: solicitudes de encargo, compartir por WhatsApp, pago en línea y depósitos a artistas.",
     steps: [
       {
         title: "Abrí tu sala, gratis",
@@ -178,6 +181,7 @@ const es: typeof en = {
   collectors: {
     kicker: "Para coleccionistas",
     title: "Encontrá arte que te encante y adquirilo con seguridad",
+    buildNote: "Todavía estamos construyendo algunas partes: pago en línea, solicitudes de encargo y recoger obras adquiridas en eventos.",
     steps: [
       {
         title: "Entrá a las salas",

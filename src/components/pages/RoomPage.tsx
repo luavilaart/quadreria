@@ -182,8 +182,8 @@ export function RoomPage({
           {salon ? (
             <div className="flex flex-wrap items-end justify-center gap-x-6 gap-y-8">
               {work.map((p, i) => (
-                <div key={p.id} style={{ width: `${[38, 52, 30, 44][i % 4]}%`, marginTop: i % 2 ? 24 : 0 }} className="max-w-xs">
-                  <div className="rounded-lg bg-paper p-2"><MediaTile p={p}/></div><div className="flex items-start justify-between gap-2"><Link to={lang === "es" ? "/es/a/$handle/p/$id" : "/a/$handle/p/$id"} params={{handle:a.handle,id:p.id}} className="mt-2 block text-sm">{p.title}</Link><FavoriteButton piece={p.id}/></div><p className="mt-1 text-xs">{state.piece_styles.filter(s=>s.piece_id===p.id).map(s=>state.taxonomy.find(t=>t.id===s.style_id)).filter(t=>t?.status!=="hidden").map(t=>t?<span key={t.id} className="mr-2">{label(t,lang)}</span>:null)}</p>
+                <div key={p.id} style={{ width: `${[38, 52, 30, 44][i % 4]}%`, marginTop: i % 2 ? 24 : 0 }} className="salon-piece relative max-w-xs">
+                  <div className="artframe"><MediaTile p={p}/></div><div className="salon-caption flex items-start justify-between gap-2"><Link to={lang === "es" ? "/es/a/$handle/p/$id" : "/a/$handle/p/$id"} params={{handle:a.handle,id:p.id}} className="mt-2 block text-sm">{p.title}</Link><FavoriteButton piece={p.id}/></div><p className="mt-1 text-xs">{state.piece_styles.filter(s=>s.piece_id===p.id).map(s=>state.taxonomy.find(t=>t.id===s.style_id)).filter(t=>t?.status!=="hidden").map(t=>t?<span key={t.id} className="mr-2">{label(t,lang)}</span>:null)}</p>
                 </div>
               ))}
             </div>
@@ -203,12 +203,12 @@ export function RoomPage({
         </Section>}
 
 
-        <Section id="shop" title={t.room.shop}>
+        {showShop && <Section id="shop" title={t.room.shop}>
           <div className="no-scrollbar -mx-5 mb-6 flex gap-2 overflow-x-auto px-5">
             {collections.map((c) => <QButton key={c} aria-pressed={col === c} onClick={() => setCol(c)} className={`chip ${col === c ? "chip-on" : "text-ink hover:border-ink"}`}>{c||featureCopy[lang].all}</QButton>)}
           </div>
           <ShopGrid rows={shop} showArtist={false} filters={false} {...(collections.length === 1 ? { emptyMessage: pc.room.noPieces } : {})}/>
-        </Section>
+        </Section>}
 
         {services.length > 0 && <Section id="services" title={t.room.services}>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -312,10 +312,10 @@ function Section({ id, title, action, children }: { id: string; title: string; a
   if (!visible.includes(id)) return null;
   return (
     <section style={{order: order.indexOf(id)}} id={id} className="mx-auto w-full max-w-6xl scroll-mt-20 px-5 py-12">
-      <div className="mb-6 flex items-center justify-between"><h2 className="text-3xl">{title}</h2>{action}</div>
+      <div className="mb-6 flex items-center justify-between"><h2 className="section-heading">{title}</h2>{action}</div>
       {children}
     </section>
   );
 }
 
-function Empty() { const t = useT(); const {lang}=useTaxonomy(); return <Page><div className="mx-auto max-w-6xl px-5 py-16"><h1 className="text-4xl">{t.meta.roomMissing}</h1><Link to={localePath("/discover",lang)} className="btn btn-primary mt-6">{t.home.findArt}</Link></div></Page>; }
+function Empty() { const t = useT(); const {lang}=useTaxonomy(); return <Page><div className="mx-auto max-w-6xl px-5 py-16"><h1 className="text-4xl">{t.meta.roomMissing}</h1><Link to={localePath("/discover",lang)} className="btn btn-collector mt-6">{t.home.findArt}</Link></div></Page>; }

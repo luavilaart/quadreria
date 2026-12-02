@@ -54,4 +54,6 @@ use the editor.
 - Public bilingual views share page components; pathname determines language during SSR and navigation, so English and Spanish content remain crawlable at distinct URLs.
 - Public leaf heads use shared metadata helpers and explicit sitemap decisions; the sitemap inventories routes and paginates public data without privileged credentials to avoid missing or exposing content.
 - Footer video playback is intersection-controlled and resets to its poster under reduced motion to avoid offscreen playback and preserve accessibility.
+- Filled role CTAs use shared btn-artist/btn-collector utilities, and artwork frames use artframe so interaction and reduced-motion states stay consistent.
+- Home wall selection uses a browser-safe pure helper to keep approved-image selection and popularity/recency ordering testable without changing gallery reads.
 - Studio message reads share a column allowlist matching database grants; message sends clear IPs older than 30 days when scheduled cleanup is unavailable to keep spam identifiers private and bounded.

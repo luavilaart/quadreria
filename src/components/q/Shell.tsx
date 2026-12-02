@@ -38,8 +38,8 @@ export function SiteHeader() {
   const joinTo = localePath("/join", lang);
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-wall/95 text-ink backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-        <Link to={homeTo} className="inline-flex min-h-11 items-center text-2xl"><Wordmark /></Link>
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 py-3">
+        <Link to={homeTo} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap text-2xl"><Wordmark /></Link>
 
         {/* Desktop: the full row. */}
         <nav className="hidden items-center gap-4 text-sm sm:flex">
@@ -64,11 +64,11 @@ export function SiteHeader() {
         </nav>
 
         {/* Phone: Log in and Join stay visible; everything else sits behind the menu button. */}
-        <nav className="flex items-center gap-2 text-sm sm:hidden">
+        <nav className="flex items-center gap-1 text-sm sm:hidden">
           {!user && (
             <>
-              <Link to="/auth" search={{ next: "/" }} className={`${linkCls} inline-flex min-h-11 min-w-11 items-center justify-center px-1`}>{c.login}</Link>
-              <Link to={joinTo} className="btn btn-primary min-h-11 !px-4 !py-2 text-sm">{c.join}</Link>
+              <Link to="/auth" search={{ next: "/" }} className={`${linkCls} inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap px-1`}>{c.login}</Link>
+              <Link to={joinTo} className="btn btn-primary min-h-11 !px-3 !py-2 text-sm">{c.join}</Link>
             </>
           )}
           <DropdownMenu>
@@ -145,10 +145,10 @@ export function Page({ children }: { children: ReactNode }) {
 
 export function SectionTitle({ kicker, title, action }: { kicker?: string; title: string; action?: ReactNode }) {
   return (
-    <div className="mb-5 flex items-end justify-between gap-4">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
       <div>
         {kicker && <p className="label mb-1 text-deep-pink">{kicker}</p>}
-        <h2 className="text-2xl sm:text-3xl">{title}</h2>
+        <h2 className="section-heading">{title}</h2>
       </div>
       {action}
     </div>

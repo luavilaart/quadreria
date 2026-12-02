@@ -10,7 +10,7 @@ export function LegalPage({ docKey, lang }: { docKey: LegalDocKey; lang: Lang })
     <Page>
       <article className="mx-auto max-w-3xl px-5 pt-12 pb-8 sm:pt-16">
         <header>
-          <h1 className="font-display text-4xl leading-tight sm:text-5xl">{doc.title}</h1>
+          <h1 className="font-display page-heading">{doc.title}</h1>
           <p className="mt-3 text-sm text-stone">{doc.updated}</p>
           <div className="mt-8 space-y-4 text-base leading-relaxed text-ink sm:text-lg">
             {doc.intro.map((p) => (
@@ -22,7 +22,7 @@ export function LegalPage({ docKey, lang }: { docKey: LegalDocKey; lang: Lang })
         <div className="mt-12 space-y-10">
           {doc.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="font-display text-2xl sm:text-3xl">{section.heading}</h2>
+              <h2 className="font-display section-heading">{section.heading}</h2>
               <div className="mt-4 space-y-4 text-base leading-relaxed text-ink/90 sm:text-lg">
                 {section.blocks.map((block, idx) => (
                   <Block key={idx} block={block} inline={inline} />

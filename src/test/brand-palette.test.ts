@@ -41,8 +41,8 @@ describe("Brand palette: tomato + hot pink", () => {
     expect(contrast(token("ink"), token("pink-soft"))).toBeGreaterThanOrEqual(4.5); // menu hover and pink chips
   });
 
-  it("keeps collector interaction text readable on the requested lighter tomato", () => {
-    expect(contrast(token("ink"), [0.70, 0.17, 37])).toBeGreaterThanOrEqual(4.5);
+  it("keeps collector interaction cream text readable on deep tomato", () => {
+    expect(contrast(token("wall"), token("deep-tomato"))).toBeGreaterThanOrEqual(4.5);
   });
 
   it("keeps shapes visible (3:1 for icons and fills)", () => {

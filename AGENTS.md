@@ -57,3 +57,5 @@ use the editor.
 - Filled role CTAs use shared btn-artist/btn-collector utilities, and artwork frames use artframe so interaction and reduced-motion states stay consistent.
 - Home wall selection uses a browser-safe pure helper to keep approved-image selection and popularity/recency ordering testable without changing gallery reads.
 - Studio message reads share a column allowlist matching database grants; message sends clear IPs older than 30 days when scheduled cleanup is unavailable to keep spam identifiers private and bounded.
+
+- HeroVideo variants share visibility-controlled playback and a poster overlay for reduced motion; CTA pairs use container queries so narrow home columns stay stacked.

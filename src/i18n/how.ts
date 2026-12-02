@@ -3,7 +3,7 @@ import { useTaxonomy } from "@/components/q/TaxonomyProvider";
 /**
  * Copy for the How it works page. One object per language; Spanish uses vos.
  * A step with `soon` set describes something not built yet and shows a "Coming soon" tag.
- * Fees are not final: keep exact percentages off this page until they are.
+ * Plan presentation uses the existing public page percentages.
  */
 type Faq = [question: string, answer: string][];
 export type HowStep = { title: string; body: string; soon?: string };
@@ -106,6 +106,9 @@ const en = {
   },
   fees: {
     title: "What it costs",
+    plans: [{ name: "Free", rate: "10%" }, { name: "Pro", rate: "8%" }],
+    perSale: "per sale",
+    processing: "Payment processing fees are added at checkout. You only pay when you sell.",
     body: [
       "Opening a room is free, and browsing and saving are free for collectors.",
       "Free plan: 10% per sale. Pro plan: 8% per sale. Payment processing fees are added at checkout. You only pay when you sell.",
@@ -231,6 +234,9 @@ const es: typeof en = {
   },
   fees: {
     title: "Cuánto cuesta",
+    plans: [{ name: "Gratis", rate: "10%" }, { name: "Pro", rate: "8%" }],
+    perSale: "por venta",
+    processing: "Las tarifas de procesamiento del pago se agregan al pagar. Solo pagás cuando vendés.",
     body: [
       "Abrir una sala es gratis, y explorar y guardar obras es gratis para los coleccionistas.",
       "Plan Gratis: 10% por venta. Plan Pro: 8% por venta. Las tarifas de procesamiento del pago se agregan al pagar. Solo pagás cuando vendés.",

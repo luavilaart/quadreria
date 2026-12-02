@@ -52,3 +52,8 @@
 - [x] Unify artist/collector button states and artwork frames.
 - [x] Update bilingual Join, page type, Home, room Shop visibility, and How it works.
 - [x] Run tests, check EN/ES at 375px and 1440px, verify motion and button states, list changed files; do not publish.
+
+## Design review round 2 (December 2)
+- [x] Strengthen tomato button states without changing pink; resize page headings and adapt CTA pairs.
+- [x] Add embroidery banners and polish bilingual About and How it works layouts.
+- [x] Run tests and verify EN/ES pages at 375px and 1440px without publishing.

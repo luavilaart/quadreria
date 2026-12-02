@@ -58,6 +58,8 @@ const en = {
       "quadreria was founded by LGBTQ+ women, starting at home in Honduras.",
     ],
     founderPhoto: "Luciana, founder of quadreria",
+    founderLink: "Meet Luciana",
+    pullQuote: "Artists should earn a living from their art.",
     faqTitle: "Questions, answered",
     faq: [
       ["What does quadreria mean?", "It comes from the Italian quadro, a painting. A quadreria is a gallery of paintings: the rooms in old palaces where pictures hung wall to wall."],
@@ -142,6 +144,8 @@ const es: typeof en = {
       "quadreria fue fundada por mujeres LGBTQ+, empezando en casa, en Honduras.",
     ],
     founderPhoto: "Luciana, fundadora de quadreria",
+    founderLink: "Conocé a Luciana",
+    pullQuote: "Los artistas merecen vivir de su arte.",
     faqTitle: "Preguntas frecuentes",
     faq: [
       ["¿Qué significa quadreria?", "Viene del italiano quadro, una pintura. Una quadreria es una galería de pinturas: las salas de los palacios antiguos donde los cuadros colgaban de pared a pared."],

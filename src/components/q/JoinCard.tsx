@@ -20,7 +20,7 @@ export function JoinCard() {
   const discoverTo = localePath("/discover", lang);
   const joinTo = localePath("/join", lang);
   const base =
-    "group flex w-full items-center justify-between gap-4 rounded-full px-8 py-6 font-display text-2xl active:scale-[0.98] sm:py-7 sm:text-3xl";
+    "group flex w-full items-center justify-between gap-4 rounded-full px-8 py-6 font-display text-2xl active:scale-[0.97] sm:py-7 sm:text-3xl";
   if (user && role) {
     return (
       <div className="join-card-container"><nav aria-label={signed.label} className="join-card-pair">

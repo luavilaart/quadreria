@@ -94,6 +94,11 @@
 
 :root {
   --radius: 1rem;
+  /* Motion: every transition uses these. See .claude/skills/quadreria-motion. */
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --motion-fast: 150ms;  /* button press, colour changes */
+  --motion-base: 200ms;  /* lifts, arrows */
+  --motion-slow: 350ms;  /* art tilting on the wall */
   --wall: oklch(0.975 0.011 75);
   --ink: oklch(0.215 0.012 70);
   --tomato: oklch(0.645 0.18 37);
@@ -172,34 +177,34 @@
 @utility btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   border-radius: 9999px; padding: 0.8rem 1.4rem; font-weight: 500; font-size: 0.95rem;
-  transition: transform .15s ease, background-color .15s ease;
+  transition: transform var(--motion-fast) var(--ease-out), background-color var(--motion-fast) var(--ease-out);
   &:active { transform: scale(0.97); }
 }
 @utility btn-primary {
   background: var(--tomato); color: var(--ink);
-  transition: background-color 150ms ease-out, color 150ms ease-out;
+  transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
   &:hover, &:active, &:focus-visible, &[aria-pressed="true"], &[aria-selected="true"], &[data-state="on"], &[data-state="active"] { background: var(--deep-tomato); color: var(--wall); }
 }
 @utility btn-artist {
   background: var(--pink-strong); color: var(--wall);
-  transition: background-color 150ms ease-out, color 150ms ease-out;
+  transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
   &:hover, &:active, &:focus-visible, &[aria-pressed="true"], &[aria-selected="true"], &[data-state="on"], &[data-state="active"] { background: var(--pink); color: var(--ink); }
 }
 @utility btn-collector {
   background: var(--tomato); color: var(--ink);
-  transition: background-color 150ms ease-out, color 150ms ease-out;
+  transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
   &:hover, &:active, &:focus-visible, &[aria-pressed="true"], &[aria-selected="true"] { background: var(--deep-tomato); color: var(--wall); }
 }
-@utility artframe { background: var(--paper); padding: 8px; border-radius: 12px; box-shadow: var(--frame-shadow); transition: transform 200ms cubic-bezier(.2,.7,.2,1), box-shadow 200ms cubic-bezier(.2,.7,.2,1); }
+@utility artframe { background: var(--paper); padding: 8px; border-radius: 12px; box-shadow: var(--frame-shadow); transition: transform var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out); }
 .artframe:hover { transform: translateY(-3px); box-shadow: var(--frame-shadow-hover); }
 .artframe > .art, .artframe > img, .artframe > div { border-radius: 6px; overflow: hidden; }
 @utility page-heading { font-size: clamp(40px, 2.2vw + 24px, 56px); line-height: 1.04; }
 @utility section-heading { font-size: clamp(28px, 2.4vw + 12px, 44px); line-height: 1.1; }
-.join-role { display: block; width: 100%; min-height: 160px; padding: 28px; border-radius: 20px; border-left: 6px solid var(--collector); background: var(--room-butter); color: var(--ink); text-align: left; transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+.join-role { display: block; width: 100%; min-height: 160px; padding: 28px; border-radius: 20px; border-left: 6px solid var(--collector); background: var(--room-butter); color: var(--ink); text-align: left; transition: transform var(--motion-base) var(--ease-out), box-shadow var(--motion-base) var(--ease-out); }
 .join-role-artist { border-left-color: var(--artist); background: var(--room-blush); }
 .join-role:hover { transform: translateY(-2px); box-shadow: var(--frame-shadow); }
 .join-role:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .artframe, .artframe:hover, .join-role, .join-role:hover { transition: none; transform: none; } .btn-artist, .btn-collector, .btn-primary { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .artframe, .artframe:hover, .join-role, .join-role:hover { transition: none; transform: none; } .btn-artist, .btn-collector, .btn-primary { transition: none; } .btn, .btn:active { transition: none; transform: none; } }
 @utility btn-ghost { border: 1.5px solid currentColor; background: transparent; &:hover { background: color-mix(in oklab, currentColor 8%, transparent); } }
 @utility chip {
   min-height: 44px; min-width: 44px; flex-shrink: 0;
@@ -247,7 +252,7 @@
   .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
 }
 /* Art on the home wall tilts a little and lifts when you point at it. */
-.wall-tile { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+.wall-tile { transition: transform var(--motion-slow) var(--ease-out), box-shadow var(--motion-slow) var(--ease-out); }
 .wall-tile:hover, .wall-tile:focus-visible { transform: translateY(-6px) rotate(var(--tilt, -1deg)); box-shadow: 0 18px 30px -18px oklch(0.215 0.012 70 / .45); }
 @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } .wall-tile, .wall-tile:hover { transition: none; transform: none; } }
 
